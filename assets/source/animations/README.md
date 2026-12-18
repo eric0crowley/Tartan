@@ -1,11 +1,11 @@
-# Animation source archive — provenance warning
+# Animation source archive — provenance and regeneration
 
-`tartan.zip` is the user-provided source archive used by `scripts/export-rodin-mocap.py` to reproduce `out/mocap.bin`.
+`tartan.zip` is the project animation source archive used by `scripts/export-rodin-mocap.py` to reproduce the generated Mocap bank under ignored `out/`.
 
-- Source archive MD5: `f4e09a864754e35502b1eefcf3c3c702`
-- Source archive SHA-256: `5f05fdecdf78a6229d73981b44f710ea297979962e21437d53bc56fd95a5d85c`
-- It contains `animations-public/human_*.fbx`; no license/readme/terms were present in the archive.
-- The Google Drive file was owned by the same account as the project, but ownership alone does not prove third-party redistribution rights.
-- The GitHub repository is currently private. Keep it private; do not redistribute this archive or make the repository public until rights and attribution are verified.
+- Archive MD5: `f4e09a864754e35502b1eefcf3c3c702`
+- Archive SHA-256: `5f05fdecdf78a6229d73981b44f710ea297979962e21437d53bc56fd95a5d85c`
+- Contents include `animations-public/human_*.fbx`; there is no separate license/readme/terms file inside the ZIP.
+- The project owner explicitly confirms the project materials are theirs and authorizes public distribution. This is owner attestation; the ZIP itself does not supply independent license metadata.
+- The repo's license/provenance distinctions and upstream attribution are recorded in [`../../../docs/ASSET-PROVENANCE.md`](../../../docs/ASSET-PROVENANCE.md) and the root `LICENSE`.
 
-To use a different authorized source archive, set `TARTAN_ANIMATION_ZIP=/absolute/path/to/archive.zip`.
+To use another authorized archive, set `TARTAN_ANIMATION_ZIP=/absolute/path/to/archive.zip`.

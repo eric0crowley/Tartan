@@ -51,7 +51,7 @@ const rum='/cdn-cgi/rum'
 // Observe values actually sent to WebGL and tap the final mix in parallel
 // with the speakers. Keep the renderer, audio graph and frame clock live.
 function observe(){
-  const q=window.qa={progress:[],buffers:new Set(),voices:new Set()}
+  const q=window.qa={progress:[],buffers:new Set(),voices:new Set(),meters:new WeakMap()}
   const observer=new MutationObserver(()=>{
     const dial=document.querySelector('.tl-bar-wrap')
     if(dial)q.progress.push(+dial.getAttribute('aria-valuenow'))
@@ -89,8 +89,13 @@ function observe(){
     const result=connect.apply(this,arguments)
     if(destination===this.context.destination){
       q.context=this.context
-      q.meter=this.context.createAnalyser()
-      connect.call(this,q.meter)
+      let meter=q.meters.get(this.context)
+      if(!meter){
+        meter=this.context.createAnalyser()
+        q.meters.set(this.context,meter)
+      }
+      q.meter=meter
+      connect.call(this,meter)
     }
     return result
   }

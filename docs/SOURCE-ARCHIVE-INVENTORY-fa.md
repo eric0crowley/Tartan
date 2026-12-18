@@ -32,5 +32,6 @@
 - workspace با orientation در فایل‌های غیرتولیدی: ۱٬۱۹۳ فایل مشترک یکسان، ۱۸ متفاوت، ۹۱ فقط workspace و ۲ فقط orientation. تفاوت‌ها شامل تغییرات delivery/build، comfort camera، controls/menu، course pilot و browser tests است؛ این تغییرها در workspace هستند اما source commit/lineage ندارند.
 - دو checkpoint focus-clock و orientation در workspace موجودند. اختلافشان محدود به ۳ فایل محتوایی و ۲ فایل افزودهٔ orientation است؛ orientation checkpoint محتمل‌ترین نسخهٔ بعدی میان آن دو است، نه مرجع رسمی قطعی.
 - build فعلی از workspace موفق شد؛ audit+276 unit tests نیز موفق‌اند. این آزمون‌ها provenance یا browser playability را ثابت نمی‌کنند.
-- **هیچ آرشیوی حذف، بازنویسی یا به‌عنوان نسخهٔ نهایی انتخاب نشده است.**
-- کار باز: دریافت/استخراج archiveهای باقی‌مانده، ثبت manifest SHA-256 و تشخیص اینکه تفاوت‌های workspace با orientation تغییرهای تأییدشده‌اند یا کپی QA نامطمئن؛ دارایی‌های تکراری یا نامعلوم را وارد Git نکنیم.
+- **هیچ آرشیوی حذف، بازنویسی یا به‌عنوان نسخهٔ نهایی انتخاب نشده است.** این یادداشت دربارهٔ مقایسهٔ lineage نسخه‌هاست و نباید با نبود سورس در Git اشتباه شود؛ snapshot جاری در commit `ad134ff1574eceda9b81f5e7bccc788bdec3c53d` ثبت شده است.
+- **تغییر وضعیت حقوقی/توزیع (۲۰۲۶-۱۲-۱۸):** مالک پروژه صریحاً اعلام کرد که همهٔ مواد پروژه از جمله دارایی‌ها متعلق به اوست و عمومی‌سازی را مجاز دانست. این اظهارنظر مالک ثبت می‌شود، نه مجوزی که درون ZIP پیدا شده یا ممیزی حقوقی مستقل. جزئیات provenance و upstream attribution در `docs/ASSET-PROVENANCE.md` است.
+- کار باز: اگر لازم است دقیقاً معلوم شود کدام Drive archive والد/منبع کدام فایل HEAD است، استخراج آرشیوهای باقی‌مانده و مقایسهٔ manifest SHA-256 انجام شود. این lineage review نباید جایگزین یا مانع توسعهٔ شاخهٔ فعال شود.

@@ -20,3 +20,22 @@
 
 ### Provenance
 - Current product source remains untracked against a README-only Git base. Three checkpoints and two source ZIPs were compared; canonical source/release status remains unresolved. See `docs/SOURCE-ARCHIVE-INVENTORY-fa.md`.
+
+## 2026-12-18 — Current branch reconciliation and verification
+
+### Verified and corrected
+- Verified current branch `arena/2c40a94d-tartan`, HEAD `ad134ff1574eceda9b81f5e7bccc788bdec3c53d`, parent/base `72c927ef590088ca6f00a4b46426ca8402c3887b`. Base tree is README-only; current branch contains the committed 1,305-file game snapshot. `main` remains on the base. Earlier workspace-state text is superseded and annotated in `STATE.md`, `AUTONOMOUS_DEVELOPMENT_STATE.md`, and `docs/MASTER-GAME-REVIEW-fa.md`.
+- Repository is public and the active branch has been pushed. Project owner explicitly attested that project assets/materials are theirs and authorized public distribution; this is recorded as owner attestation, not independent legal verification. Added `docs/ASSET-PROVENANCE.md`; updated archive documentation to remove its obsolete “keep private” instruction while preserving the fact that the ZIP has no embedded license file and preserving upstream MIT attribution.
+- Corrected npm package identity/description from stale Brooklyn-at-dusk metadata to `tartan-new-dawn` and Tehran-based product description; lockfile updated.
+- `npm run audit`: 27 pass, 1 warning, 0 fail. `npm run test:unit`: 276/276 pass. Web app build succeeded.
+
+### Reproduced defects and first correction
+- `npm test` reproduced a desktop Chromium tab crash after about 384 seconds, after normal movement, jumping, orbit and zoom; failure occurred around pointer-lock capture. This does not reproduce the older 0.17 m displacement assertion, because Chromium crashes before that sample. The tab crash is not proven to be an app memory defect; SwiftShader and the test harness are in scope.
+- Corrected one definite test-harness resource issue: the audio observer previously allocated a new WebAudio analyser on every output connection. It now reuses one analyser per AudioContext. Full `npm test` rerun still crashed after about 367 seconds during the pointer-lock portion; therefore this harness fix is retained as a cleanup but is **not** claimed as the crash fix.
+- Rebuilt capture and re-ran expert course. Expert again stops at ring 12/17; trace shows it has reached ring 12 and is descending/swinging toward the next sphere, so the exact remaining failure must be diagnosed from target-relative movement/collision and input fidelity. Course windows/assertions unchanged.
+
+### Follow-up diagnostics
+- Full browser retry after the analyser reuse change still failed at pointer-lock with a Chromium tab crash (~367 s); the previous displacement assertion did not run. No app-side memory root cause is claimed.
+- With `TARTAN_SKIP_POINTER_LOCK=1`, desktop gameplay and all portrait/landscape touch assertions logged passing. The command hung in browser shutdown past 720 s; Chromium's SwiftShader GPU process measured ~1.2 GiB RSS at timeout. Environment/test-runtime resource pressure is plausible, not proven.
+- Ring-12 trace: expert pilot reaches the next elevated sphere horizontally but swings repeatedly below its 30 m center (Y about 0–8 m). An experimental pilot-only timed upswing release reached all 17 rings but took 181.9 s versus the unchanged 40–50 s acceptance range; reverted as a failed tuning. No checkpoint geometry, physics, or thresholds changed.
+- Final sequential `npm run verify`: audit 27 pass / 1 warning / 0 fail; unit tests 276/276. Web build and offline HTML build succeeded (14.21 MiB). `git diff --check` passed.
