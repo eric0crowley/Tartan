@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Local inputs and every generated file: the character model (out/scans/),
+# scene pack, audio, builds, screenshots and replays.
+out/
+
+# Local source archives and QA material fetched from Drive; never publish
+# until provenance, licensing, and a deliberate inclusion decision are reviewed.
+google_drive/
+
+# Cloudflare
+.wrangler/
+.dev.vars*
+
+# Python and OS clutter
+.venv/
+__pycache__/
+.DS_Store

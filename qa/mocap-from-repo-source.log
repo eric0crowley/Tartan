@@ -1,0 +1,57 @@
+  idle                #91 (human_000091.fbx)  1.97s  13fr fing=1 yawFix=  +0.0°    4.0 KiB
+  idle_cool           #41 (human_000040.fbx) 10.57s  38fr fing=0 yawFix=  +0.0°    5.1 KiB
+  idle_fan            #14 (human_000013.fbx)  7.00s  33fr fing=1 yawFix=  +0.0°   10.2 KiB
+  idle_watch          #64 (human_000063.fbx)  2.83s  18fr fing=1 yawFix=  +0.0°    5.6 KiB
+  perch               #81 (human_000080.fbx)  2.10s  18fr fing=1 yawFix=  +0.0°    5.6 KiB
+  sit                 #57 (human_000056.fbx)  1.17s   7fr fing=1 yawFix=  +0.0°    2.2 KiB
+  sit_polite          #85 (human_000085.fbx)  9.57s  34fr fing=0 yawFix=  +0.0°    4.6 KiB
+  walk                #54 (human_000053.fbx)  1.50s  21fr fing=0 yawFix=  +0.4°    2.8 KiB
+  run                 #50 (human_000049.fbx)  1.27s  19fr fing=0 yawFix=  -7.4°    2.6 KiB
+  sprint              #68 (human_000067.fbx)  1.07s  30fr fing=1 yawFix= -18.0°    9.3 KiB
+  sprint_ninja        #47 (human_000046.fbx)  0.63s  19fr fing=1 yawFix=  +5.5°    5.9 KiB
+  sneak               #74 (human_000073.fbx)  1.03s  14fr fing=0 yawFix= -42.9°    1.9 KiB
+  walk_hurt           #29 (human_000028.fbx)  0.63s  10fr fing=0 yawFix=  +8.7°    1.3 KiB
+  run_panic           #25 (human_000024.fbx)  0.63s  10fr fing=0 yawFix=  +6.6°    1.3 KiB
+  jump                #48 (human_000047.fbx)  0.90s  21fr fing=0 yawFix=  -7.4°    2.8 KiB
+  slide               #49 (human_000048.fbx)  1.53s  32fr fing=0 yawFix=  +3.1°    4.3 KiB
+  roll                #43 (human_000042.fbx)  1.40s  32fr fing=0 yawFix= +16.0°    4.3 KiB
+  dive_maxpayne       # 3 (human_000002.fbx)  2.37s  34fr fing=0 yawFix=  -7.3°    4.6 KiB
+  wall_crawl          #37 (human_000036.fbx)  2.33s  45fr fing=0 yawFix=  +0.0°    6.1 KiB
+  swim                #62 (human_000061.fbx)  4.53s  78fr fing=0 yawFix= -16.4°   10.5 KiB
+  walk_city           #89 (human_000089.fbx)  1.03s  28fr fing=1 yawFix=  +2.7°    8.7 KiB
+  run_light           #45 (human_000044.fbx)  0.63s  19fr fing=1 yawFix=  +0.0°    5.9 KiB
+  punch               # 5 (human_000004.fbx)  1.73s  22fr fing=1 yawFix=  +0.0°    6.8 KiB
+  punch_heavy         #22 (human_000021.fbx)  2.80s  29fr fing=1 yawFix=  +8.3°    9.0 KiB
+  guard               # 8 (human_000007.fbx)  2.03s  17fr fing=1 yawFix=  +0.0°    5.3 KiB
+  kick                #60 (human_000059.fbx)  1.43s  20fr fing=1 yawFix=  +0.0°    6.2 KiB
+  kick_push           #33 (human_000032.fbx)  2.20s  25fr fing=0 yawFix=  +0.0°    3.4 KiB
+  kick_low            #77 (human_000076.fbx)  1.50s  19fr fing=0 yawFix=  +0.0°    2.6 KiB
+  kick_hi             #84 (human_000084.fbx)  1.30s  18fr fing=0 yawFix=  +0.0°    2.4 KiB
+  kick_run            #32 (human_000031.fbx)  1.17s  17fr fing=0 yawFix= -20.8°    2.3 KiB
+  kick_jump           #19 (human_000018.fbx)  1.50s  21fr fing=0 yawFix= -16.8°    2.8 KiB
+  kick_spin           #36 (human_000035.fbx)  2.87s  33fr fing=0 yawFix=  +0.0°    4.4 KiB
+  helicopter          #18 (human_000017.fbx)  1.00s  16fr fing=0 yawFix=  +0.0°    2.2 KiB
+  hulk_smash          #39 (human_000038.fbx)  2.80s  35fr fing=0 yawFix=  -3.1°    4.7 KiB
+  land_3pt            #39 (human_000038.fbx)  2.35s  48fr fing=0 yawFix=  +0.0°    6.5 KiB
+  kipup               #35 (human_000034.fbx)  2.03s  27fr fing=0 yawFix=  +0.0°    3.6 KiB
+  hit_body            # 4 (human_000003.fbx)  1.40s  16fr fing=0 yawFix=  +0.0°    2.2 KiB
+  hit_guard_head      #27 (human_000026.fbx)  1.43s  18fr fing=1 yawFix=  +0.0°    5.6 KiB
+  hit_guard_shoulder  #34 (human_000033.fbx)  1.13s  13fr fing=0 yawFix=  +0.0°    1.8 KiB
+  hit_guard_back      #44 (human_000043.fbx)  1.67s  19fr fing=0 yawFix=  +0.0°    2.6 KiB
+  ko_gut              # 6 (human_000005.fbx)  4.93s  40fr fing=0 yawFix=  +0.0°    5.4 KiB
+  ko_hit              #12 (human_000011.fbx)  3.30s  31fr fing=0 yawFix=  +0.0°    4.2 KiB
+  ko_fall             #15 (human_000014.fbx)  4.40s  36fr fing=0 yawFix=  +0.0°    4.9 KiB
+  ko_back             #55 (human_000054.fbx)  3.10s  29fr fing=0 yawFix=  +0.0°    3.9 KiB
+  ko_faint            #61 (human_000060.fbx)  3.60s  30fr fing=0 yawFix=  +0.0°    4.0 KiB
+  ko_heavy            #69 (human_000068.fbx)  2.40s  23fr fing=0 yawFix=  +0.0°    3.1 KiB
+  ko_cinema           #75 (human_000074.fbx)  5.77s  47fr fing=0 yawFix=  -6.4°    6.3 KiB
+  ko_head             #82 (human_000081.fbx)  2.57s  24fr fing=0 yawFix=  +0.0°    3.2 KiB
+  dance_joy           #28 (human_000027.fbx)  4.47s  37fr fing=1 yawFix=  +0.0°   11.5 KiB
+  mj_spin             #40 (human_000039.fbx)  4.03s  41fr fing=0 yawFix=  +0.0°    5.5 KiB
+  dance_cool          #52 (human_000051.fbx) 11.97s  55fr fing=0 yawFix=  +0.0°    7.4 KiB
+  karaoke             #56 (human_000055.fbx) 13.97s  57fr fing=0 yawFix=  +0.0°    7.7 KiB
+  situps              #58 (human_000057.fbx)  2.23s  19fr fing=0 yawFix=  +0.0°    2.6 KiB
+  dance_foot          #63 (human_000062.fbx) 11.50s 254fr fing=1 yawFix=  +0.0°   78.9 KiB
+  dance_win           #67 (human_000066.fbx)  9.43s  48fr fing=0 yawFix=  +0.0°    6.5 KiB
+
+WROTE out/mocap.bin: 348.5 KiB (55 clips from 54 unique FBX files, header=9612B, maxCoreErr=0.5012°, maxFingErr=0.4494°, mixamoHipY=1.0427m)

@@ -1,0 +1,68 @@
+35.2s Link preview tags, share image, icons and the framed poster passed
+74.2s desktop ready 1 scene blocks /assets/index-627f0af7.js
+100.8s Summit start and pause menu passed
+desktop {
+  time: 5.85,
+  eye: [ 94.0000002182761, 443.5525490056416, 240.16205194332616 ],
+  paint: 1,
+  night: 0.6603836042686567,
+  skyNight: 0.6603836042686567,
+  focus: 6.572083608462883,
+  audio: 'running',
+  voices: 11,
+  text: 'سقوط از قله\n' +
+    '۰ / ۱۷\n' +
+    '0:01.77\n' +
+    'از حلقه‌های نورانی عبور کن\n' +
+    '‏۲۲۲ متر\n' +
+    '▲\n' +
+    'غرب\n' +
+    '◆\n' +
+    'مرکز\n' +
+    '═\n' +
+    'مرتفع\n' +
+    '∩\n' +
+    'پل\n' +
+    '◎\n' +
+    '41م\n' +
+    'WASD\n' +
+    'حرکت\n' +
+    'SHIFT\n' +
+    'دویدن\n' +
+    'E\n' +
+    'تارافکنی\n' +
+    'SPACE\n' +
+    'پرش\n' +
+    'Q\n' +
+    'تمرکز\n' +
+    'B\n' +
+    'بوست نینجا\n' +
+    'X\n' +
+    'ضربه\n' +
+    'J\n' +
+    'دفع/جاخالی\n' +
+    'K\n' +
+    '۵۲ حرکت\n' +
+    'ESC\n' +
+    'منو\n' +
+    '۱۵۱\n' +
+    'ک‌م/س\n' +
+    '۴۵۷م\n' +
+    'بهترین\n' +
+    '۰\n' +
+    '⚡\n' +
+    'جهش'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at trial (/home/user/Tartan/test/browser.mjs:259:16)
+    at async visit (/home/user/Tartan/test/browser.mjs:450:7)
+    at async file:///home/user/Tartan/test/browser.mjs:687:13 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3

@@ -1,0 +1,68 @@
+name: Build and verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Reproducible build and tests (Node 22 / Python 3.11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Required for deterministic local/share metadata in non-release builds.
+      TARTAN_SITE_ORIGIN: https://example.invalid
+      TARTAN_OFFLINE_OUT: ${{ runner.temp }}/tartan-new-dawn.html
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install isolated Python build dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check numpy soundfile
+
+      - name: Regenerate hero and curated animation bank
+        run: |
+          node scripts/make-procedural-rig.mjs
+          PATH="$PWD/.venv/bin:$PATH" python3 scripts/export-rodin-mocap.py
+
+      - name: Pack game assets and synthesize audio
+        run: |
+          npm run pack
+          PATH="$PWD/.venv/bin:$PATH" npm run sound:mp3
+
+      - name: Build web and offline products
+        run: |
+          npm run build
+          npm run build:offline
+
+      - name: Run asset audit
+        run: npm run audit
+
+      - name: Run unit tests
+        run: npm run test:unit

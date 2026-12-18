@@ -1,0 +1,59 @@
+46.3s Link preview tags, share image, icons and the framed poster passed
+desktop {
+  time: 3.233333333333316,
+  eye: [ 97.19691837472413, 461.2959375515886, 295.47313030834044 ],
+  paint: 1,
+  night: 0.593366246987291,
+  skyNight: 0.593366246987291,
+  focus: 5.658689995347619,
+  audio: undefined,
+  voices: 0,
+  text: 'تهران · طلوعی جدید\n' +
+    'تارتن\n' +
+    '\n' +
+    'طلوعی جدید\n' +
+    '\n' +
+    'منوی اصلی\n' +
+    'شروع بازی\n' +
+    'پرواز از قله آسمان‌خراش\n' +
+    '‹\n' +
+    'مراحل بازی\n' +
+    '۰/۶\n' +
+    'ذخیره / بارگذاری\n' +
+    'کارنامه (۰/۱۰)\n' +
+    'تنظیمات\n' +
+    'کنترل‌ها\n' +
+    'زمان آسمان\n' +
+    'چرخه ۲۴ ساعته\n' +
+    '۱۷:۴۷ · غروب · ۲۴ ساعته\n' +
+    'v1.0\n' +
+    '▲\n' +
+    'غرب\n' +
+    '◆\n' +
+    'مرکز\n' +
+    '═\n' +
+    'مرتفع\n' +
+    '∩\n' +
+    'پل\n' +
+    '◎\n' +
+    'حلقه\n' +
+    '۰\n' +
+    'ک‌م/س\n' +
+    '۰م\n' +
+    'بهترین\n' +
+    '۰\n' +
+    '⚡\n' +
+    'جهش'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 120000ms exceeded.
+    at visit (/home/user/Tartan/.cache/assessment/tartan/test/browser.mjs:410:16)
+    at async file:///home/user/Tartan/.cache/assessment/tartan/test/browser.mjs:676:13 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3

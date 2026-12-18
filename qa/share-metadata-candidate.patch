@@ -1,0 +1,79 @@
+--- a/scripts/build-app.mjs
++++ b/scripts/build-app.mjs
+@@ -7,6 +7,7 @@
+ import { resolve } from 'node:path'
+ import sharp from 'sharp'
+ import { framed, fullGame } from '../src/card.js'
++import { originForBuild, shareMetadata } from './share-metadata.mjs'
+ 
+ const mode = process.argv.includes('--capture') ? 'capture' : process.argv.includes('--edge') ? 'edge' : process.argv.includes('--test') ? 'test' : 'build'
+ const capture = mode === 'capture'
+@@ -23,14 +24,14 @@
+ const esc = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+ 
+ const site = {
+-  origin: 'https://swing.earthtojake.com',
++  origin: originForBuild(process.env.TARTAN_SITE_ORIGIN),
+   title: 'تارتن: طلوعی جدید',
+   description: 'A Persian-localized, third-person web-swinging game through a stylized Tehran skyline, with suit selection and aerial style scoring.',
+   image: 'share/card.jpg',
+   imageAlt: 'Rook swings on a line over a painted city at sunset, the sun low above the river and its bridge.',
+   icon: 'share/icon',
+   color: '#18152f',
+-  handle: '@earthtojake',
++  handle: process.env.TARTAN_TWITTER_HANDLE || '',
+   player: { width: 1200, height: 630 },
+ }
+ 
+@@ -194,7 +195,8 @@
+ let html = readFileSync('index.html', 'utf8')
+   .replace(/<link rel="stylesheet" href="\/src\/screen\.css">/, () => `<link rel="stylesheet" crossorigin href="./assets/${cssName}">`)
+   .replace(/<script type="module" src="\/src\/main\.js"><\/script>/, () => `<script type="module" crossorigin src="./assets/${jsName}"></script>`)
+-  .replace('</head>', () => `<style>
++  .replace('</head>', () => `${shareMetadata({...site, version})}
++<style>
+ #poster{position:fixed;inset:0;z-index:20;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;
+   background:${site.color} url(./share.jpg?v=${version}) center/cover no-repeat}
+ #poster span{display:flex;align-items:center;gap:.5em;padding:.55em 1.2em .55em 1em;border-radius:2em;
+--- /dev/null
++++ b/scripts/share-metadata.mjs
+@@ -0,0 +1,22 @@
++// Static social cards need an explicit, owned HTTPS origin. Never default to upstream.
++const esc = v => String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
++export function originForBuild(value) {
++  if (!value) throw Error('Set TARTAN_SITE_ORIGIN to the HTTPS origin of this deployment')
++  let url
++  try { url = new URL(value) } catch { throw Error('TARTAN_SITE_ORIGIN must be an HTTPS origin') }
++  if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash)
++    throw Error('TARTAN_SITE_ORIGIN must be an HTTPS origin without path, credentials, query or fragment')
++  return url.origin
++}
++export function shareMetadata({origin,title,description,imageAlt,version,handle}) {
++  origin = originForBuild(origin)
++  if (handle && !/^@[A-Za-z0-9_]{1,15}$/.test(handle)) throw Error('Invalid TARTAN_TWITTER_HANDLE')
++  const home=origin+'/', image=origin+'/share.jpg?v='+encodeURIComponent(version)
++  const lines=[['property','og:url',home],['property','og:title',title],['property','og:description',description],
++    ['property','og:type','website'],['property','og:image',image],['property','og:image:width','1200'],
++    ['property','og:image:height','630'],['property','og:image:alt',imageAlt],['name','twitter:title',title],
++    ['name','twitter:description',description],['name','twitter:image',image],['name','twitter:image:alt',imageAlt],
++    ['name','twitter:card',handle?'player':'summary_large_image']]
++  if(handle)lines.push(['name','twitter:site',handle],['name','twitter:creator',handle],['name','twitter:player',home],['name','twitter:player:width','1200'],['name','twitter:player:height','630'])
++  return `<link rel="canonical" href="${esc(home)}">\n`+lines.map(([type,key,value])=>`<meta ${type}="${esc(key)}" content="${esc(value)}">`).join('\n')
++}
+--- /dev/null
++++ b/test/shareMetadata.test.mjs
+@@ -0,0 +1,14 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {originForBuild,shareMetadata} from '../scripts/share-metadata.mjs'
++test('share origin is explicit, HTTPS and has no extra components',()=>{
++  for(const value of ['', 'http://example.test','https://example.test/a','https://u:p@example.test','https://example.test/?x=1','invalid']) assert.throws(()=>originForBuild(value))
++  assert.equal(originForBuild('https://example.test/'),'https://example.test')
++})
++test('share card escapes text and uses player only with a configured handle',()=>{
++ const cfg={origin:'https://example.test',title:'A & "B"',description:'<game>',imageAlt:'city',version:'12',handle:''}
++ const h=shareMetadata(cfg)
++ assert.match(h,/A &amp; &quot;B&quot;/);assert.match(h,/&lt;game>/);assert.match(h,/summary_large_image/);assert.doesNotMatch(h,/twitter:player|twitter:site/)
++ assert.match(shareMetadata({...cfg,handle:'@test'}),/content="player"/)
++ assert.throws(()=>shareMetadata({...cfg,handle:'@not valid'}))
++})

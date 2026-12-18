@@ -1,0 +1,61 @@
+36.4s Link preview tags, share image, icons and the framed poster passed
+desktop {
+  time: 12.733333333333333,
+  eye: [ 94.24988714217851, 464.2744301856243, 298.7869913772258 ],
+  paint: 1,
+  night: 0.7541051893827563,
+  skyNight: 0.7541051893827563,
+  focus: 5.655523281167335,
+  audio: 'running',
+  voices: 9,
+  text: 'ضربه\n' +
+    'X / کلیک\n' +
+    'ضربهٔ ویژه\n' +
+    '⇧X / راست\n' +
+    'دفع / جاخالی\n' +
+    'J\n' +
+    'تمرکز زمان\n' +
+    '⇧J\n' +
+    'رقص\n' +
+    'G\n' +
+    '۵۲ حرکت\n' +
+    'K\n' +
+    '◇\n' +
+    'میدان تمرین قله\n' +
+    'با اولین ضربه تمرین را آغاز کن\n' +
+    '▲\n' +
+    'غرب\n' +
+    '◆\n' +
+    'مرکز\n' +
+    '═\n' +
+    'مرتفع\n' +
+    '∩\n' +
+    'پل\n' +
+    '◎\n' +
+    'حلقه\n' +
+    'پرش\n' +
+    'تمرکز\n' +
+    'تار\n' +
+    '۰\n' +
+    'ک‌م/س\n' +
+    '۴۷۹م\n' +
+    'بهترین\n' +
+    '۰\n' +
+    '⚡\n' +
+    'جهش'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('.ink-controls.keys') to be visible
+
+    at visit (/home/user/Tartan/test/browser.mjs:434:65)
+    at async file:///home/user/Tartan/test/browser.mjs:687:13 {
+  log: [ "  - waiting for locator('.ink-controls.keys') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3

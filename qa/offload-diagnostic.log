@@ -1,0 +1,16 @@
+
+> swing@1.0.0 test:offload
+> node scripts/build-app.mjs --capture && node test/offload.mjs
+
+Built multi-file out/capture/ in 2617 ms (index-571143ec.js, index-68dc035f.css, workshop-worker-df6204f7.js)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserType.launch: Failed to launch chromium because executable doesn't exist at /tmp/chromium
+    at /home/user/Tartan/test/offload.mjs:41:30 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.22.3
