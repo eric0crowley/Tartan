@@ -31,8 +31,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Prepare Android SDK
+        run: |
+          echo "Android SDK root: ${ANDROID_HOME:-not set}"
+          command -v sdkmanager
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Install web dependencies
         working-directory: static-edition
         run: npm ci
