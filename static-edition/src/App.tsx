@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
 import { ArrowDown, ArrowUp, ChevronLeft, CornerDownLeft, Gamepad2, MapPin, Maximize, Minimize, Play, Settings, Timer, Volume2, VolumeX, X } from 'lucide-react'
 import Logo from './Logo'
 import '@fontsource/vazirmatn/arabic-400.css'
@@ -23,10 +24,11 @@ const musicAsset=import.meta.env.VITE_TARTAN_MUSIC||'./game/assets/rooftops-6215
 const motes = Array.from({length:36},(_,i)=>({left:`${(i*73)%99}%`,bottom:`${(i*i*17)%45}%`,animationDelay:`-${i*.63}s`,animationDuration:`${6+i%8}s`}))
 export default function App(){
   const [selected,select] = useState(0)
+  const nativeApp=Capacitor.isNativePlatform()
   const [panel,setPanel] = useState('')
-  const [mode,setMode] = useState('')
+  const [mode,setMode] = useState(nativeApp?'play':'')
   const [launchId,setLaunchId] = useState(0)
-  const [phase,setPhase] = useState('menu')
+  const [phase,setPhase] = useState(nativeApp?'loading':'menu')
   const [errorReason,setErrorReason] = useState<'webgl'|'load'|'timeout'>('load')
   const [progress,setProgress] = useState(0)
   const [quality,setQuality] = useState(readQuality())
@@ -78,7 +80,7 @@ export default function App(){
   })
   return <>
     <audio ref={music} src={musicAsset} loop preload="none"/>
-    {mode&&<iframe key={launchId} ref={frame} title="تارتن: طلوعی جدید — تهران" src={`./game/index.html?launch=${mode}&quality=${quality}`} allow="fullscreen; autoplay; gamepad"/>}
+    {mode&&<iframe key={launchId} ref={frame} title="تارتن: طلوعی جدید — تهران" src={`./game/index.html${mode==='trial'?`?launch=trial&quality=${quality}`:''}`} onLoad={()=>{if(mode!=='trial')setPhase('playing')}} allow="fullscreen; autoplay; gamepad"/>}
     {phase!=='playing'&&<main>
       <div className="dust">{motes.map((style,i)=><i key={i} style={style}/>)}</div>
       {phase==='menu'&&<aside>
