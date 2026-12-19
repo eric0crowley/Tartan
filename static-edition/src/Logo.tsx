@@ -1,4 +1,4 @@
-export default function Logo(){return <header aria-label="Tartan: New Dawn">
+export default function Logo(){return <header aria-label="تارتن: طلوعی تازه">
   <svg viewBox="0 0 506 103" aria-hidden="true">
     <defs>
       <filter id="wear" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".38 .55" numOctaves="3" seed="8"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="6" intercept="-1.38"/><feFuncG type="linear" slope="6" intercept="-1.38"/><feFuncB type="linear" slope="6" intercept="-1.38"/></feComponentTransfer></filter>
@@ -13,5 +13,5 @@ export default function Logo(){return <header aria-label="Tartan: New Dawn">
       <path d="M388 100V0H414L445 54V0H470V100H444L413 47V100Z"/>
     </g></g>
   </svg>
-  <div className="subtitle"><i/>New Dawn<i/></div>
+  <div className="subtitle"><i/>طلوعی تازه<i/></div>
 </header>}

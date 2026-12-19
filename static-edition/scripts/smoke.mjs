@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict'
+import { readFile, access } from 'node:fs/promises'
+import { join } from 'node:path'
+
+const root = new URL('../', import.meta.url).pathname
+const html = await readFile(join(root, 'dist/index.html'), 'utf8')
+const launcher = await readFile(join(root, 'src/App.tsx'), 'utf8')
+const gameHtml = await readFile(join(root, 'public/game/index.html'), 'utf8')
+const gameScript = gameHtml.match(/assets\/(index-[\w-]+\.js)/)?.[1]
+assert.ok(gameScript, 'game HTML references its main script')
+const game = await readFile(join(root, 'public/game/assets', gameScript), 'utf8')
+
+assert.match(html, /lang="fa"\s+dir="rtl"/, 'built launcher declares Persian RTL')
+assert.match(html, /طلوعی تازه/, 'built launcher contains the Persian title')
+assert.match(launcher, /e\.origin!==location\.origin/, 'launcher only accepts same-origin iframe messages')
+for (const message of ['progress', 'ready', 'failed', 'home']) {
+  assert.ok(game.includes(`tartan:"${message}"`), `game sends the ${message} bridge event`)
+}
+assert.ok(game.includes('get("launch")'), 'game responds to the launch query parameter')
+assert.ok(game.includes('startRace()'), 'time trial can start from the launcher')
+await access(join(root, 'public/game/LICENSE'))
+await access(join(root, 'dist/game/index.html'))
+console.log('Static edition smoke checks passed.')

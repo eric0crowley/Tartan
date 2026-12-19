@@ -8,6 +8,7 @@ import '@fontsource/vazirmatn/arabic-700.css'
 function read(key:string){try{return localStorage.getItem(key)}catch{return null}}
 function write(key:string,value:string){try{localStorage.setItem(key,value)}catch{/* private mode */}}
 function prefs(){try{return JSON.parse(read('tartan_new_dawn_v1')||'{}')||{}}catch{return {}}}
+function readQuality(){const value=read('swing-quality');return value==='high'||value==='low'?value:'auto'}
 const choices = ['شروع بازی','مسابقهٔ زمان‌دار','راهنما','تنظیمات']
 const icons = [Play,Timer,Gamepad2,Settings]
 const controls = [
@@ -26,7 +27,7 @@ export default function App(){
   const [mode,setMode] = useState('')
   const [phase,setPhase] = useState('menu')
   const [progress,setProgress] = useState(0)
-  const [quality,setQuality] = useState(read('swing-quality') || 'auto')
+  const [quality,setQuality] = useState(readQuality())
   const [sound,setSound] = useState(prefs().preferSound!==false)
   const [full,setFull] = useState(false)
   const [device,setDevice] = useState(matchMedia('(pointer:coarse)').matches?2:0)
@@ -34,7 +35,7 @@ export default function App(){
   const dialog=useRef<HTMLDialogElement>(null)
   function playMusic(){const a=music.current;if(a){a.volume=.25;void a.play().catch(()=>{})}}
   function mute(){write('tartan_new_dawn_v1',JSON.stringify({...prefs(),preferSound:!sound}));setSound(!sound);if(sound)music.current?.pause();else playMusic()}
-  function home(){setMode('');setPhase('menu');setProgress(0);setSound(prefs().preferSound!==false);setQuality(read('swing-quality')||'auto');if(prefs().preferSound!==false)playMusic()}
+  function home(){setMode('');setPhase('menu');setProgress(0);setSound(prefs().preferSound!==false);setQuality(readQuality());if(prefs().preferSound!==false)playMusic()}
   function open(i:number){
     select(i)
     if(i>=2){setPanel(choices[i]);dialog.current?.showModal();if(sound)playMusic();return}
