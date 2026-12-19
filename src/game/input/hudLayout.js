@@ -11,6 +11,9 @@ export const HUD_WIDGETS = [
   { id: 'speed', label: 'سرعت‌سنج', selector: '#tartan-hud' },
   { id: 'map',   label: 'نقشه',     selector: '.ink-route .map' },
   { id: 'stick', label: 'جوستیک',   selector: '.ink-controls .stick', isStick: true },
+  { id: 'strike', label: 'ضربه تار', selector: '#tartan-strike-btn' },
+  { id: 'hp',     label: 'سلامتی',   selector: '#tartan-hp' },
+  { id: 'kills',  label: 'پهپاد',    selector: '#tartan-kills' },
 ]
 
 export const DEFAULT_ENTRY = Object.freeze({ dx: 0, dy: 0, scale: 1, opacity: 1 })

@@ -50,37 +50,39 @@ export async function city(ctx,progress){
   const pigments=proof?.has('proof')&&proof.has('originalColors') ? null : palette(ctx)
   const order=[manhattan,bridge,river,riverMasts,tehran,blocks,landmark,street,trees,uptown,rail,foundry,roofs,
     links,tank,studio,garden,utility,rigging,details,hoists,loft,vapor,borough,downtown,heights,mills,el,sidewalk]
-  const districtLabels={
-    manhattan:'ساخت بافت کلان‌شهر مرکزی…',
-    bridge:'ساخت پل معلق و عرشه…',
-    river:'آماده‌سازی رودخانه و اسکله…',
-    riverMasts:'ساخت شناورها و دکل‌ها…',
-    tehran:'ساخت افق البرز و دماوند…',
-    blocks:'ساخت برج‌ها و ساختمان‌ها…',
-    landmark:'ساخت بناهای شاخص…',
-    street:'ساخت خیابان‌ها و خودروها…',
-    trees:'کاشت درختان و فضاهای سبز…',
-    uptown:'ساخت برج قله و سکوی آغاز…',
-    rail:'ساخت خطوط قطار شهری…',
-    foundry:'ساخت محله کارگاه‌ها…',
-    roofs:'افزودن جزئیات پشت‌بام‌ها…',
-    links:'ساخت گذرگاه‌ها و ارتباطات…',
-    tank:'ساخت مخازن آب و تاسیسات…',
-    studio:'ساخت استودیوها و کارگاه‌ها…',
-    garden:'ساخت باغ‌بام‌ها و حیاط‌ها…',
-    utility:'ساخت تجهیزات شهری…',
-    rigging:'نصب کابل‌ها و دکل‌ها…',
-    details:'افزودن جزئیات معماری…',
-    hoists:'نصب جرثقیل‌های بامی…',
-    loft:'افزودن پرواز پرندگان…',
-    vapor:'افزودن بخار و اتمسفر خیابان…',
-    borough:'ساخت محله‌ها و تابلوهای فارسی…',
-    downtown:'ساخت مرکز تجاری جنوب…',
-    heights:'ساخت بلندی‌ها و برج‌های دور…',
-    mills:'ساخت محله قدیمی غربی…',
-    el:'ساخت خط متروی هوایی…',
-    sidewalk:'تکمیل پیاده‌روها و مبلمان…',
-  }
+  // Keyed by the builder function reference (not its .name) so the lookup
+  // survives minification — the same reference lives in `order` and here.
+  const districtLabels=new Map([
+    [manhattan,'ساخت بافت کلان‌شهر مرکزی…'],
+    [bridge,'ساخت پل معلق و عرشه…'],
+    [river,'آماده‌سازی رودخانه و اسکله…'],
+    [riverMasts,'ساخت شناورها و دکل‌ها…'],
+    [tehran,'ساخت افق البرز و دماوند…'],
+    [blocks,'ساخت برج‌ها و ساختمان‌ها…'],
+    [landmark,'ساخت بناهای شاخص…'],
+    [street,'ساخت خیابان‌ها و خودروها…'],
+    [trees,'کاشت درختان و فضاهای سبز…'],
+    [uptown,'ساخت برج قله و سکوی آغاز…'],
+    [rail,'ساخت خطوط قطار شهری…'],
+    [foundry,'ساخت محله کارگاه‌ها…'],
+    [roofs,'افزودن جزئیات پشت‌بام‌ها…'],
+    [links,'ساخت گذرگاه‌ها و ارتباطات…'],
+    [tank,'ساخت مخازن آب و تاسیسات…'],
+    [studio,'ساخت استودیوها و کارگاه‌ها…'],
+    [garden,'ساخت باغ‌بام‌ها و حیاط‌ها…'],
+    [utility,'ساخت تجهیزات شهری…'],
+    [rigging,'نصب کابل‌ها و دکل‌ها…'],
+    [details,'افزودن جزئیات معماری…'],
+    [hoists,'نصب جرثقیل‌های بامی…'],
+    [loft,'افزودن پرواز پرندگان…'],
+    [vapor,'افزودن بخار و اتمسفر خیابان…'],
+    [borough,'ساخت محله‌ها و تابلوهای فارسی…'],
+    [downtown,'ساخت مرکز تجاری جنوب…'],
+    [heights,'ساخت بلندی‌ها و برج‌های دور…'],
+    [mills,'ساخت محله قدیمی غربی…'],
+    [el,'ساخت خط متروی هوایی…'],
+    [sidewalk,'تکمیل پیاده‌روها و مبلمان…'],
+  ])
   ctx.readbacks=[]
   const sent=new WeakSet()
   // Some districts build in workers while the main thread builds the others.
@@ -134,7 +136,7 @@ export async function city(ctx,progress){
       start=performance.now()
     }
     // Always yield cleanly per district when workers are absent so the UI paints every step
-    if(progress)await progress((i+1)/order.length,districtLabels[order[i].name]||'')
+    if(progress)await progress((i+1)/order.length,districtLabels.get(order[i])||'')
   }
   // The capture build reports the collision shapes, to compare build paths.
   if(proof)ctx.collision=fingerprint(JSON.stringify(ctx.shapes))

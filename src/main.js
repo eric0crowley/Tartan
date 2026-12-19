@@ -32,7 +32,7 @@ import {
 import { acrobatic } from './game/acrobatic.js'
 import { storage } from './game/storage.js'
 import { createFX } from './game/fx.js'
-import { createCompass } from './game/compass.js'
+
 import { createAchievements } from './game/achievements.js'
 import { renderLocalRecords } from './game/recordsPanel.js'
 import { LANDMARKS } from './game/landmarks.js'
@@ -186,7 +186,6 @@ function realtime(ctx, game) {
     else if (kind === 'ko') fx.killFlash()
     else if (kind === 'impact') fx.shockwave('#ffd166', 0.46)
   }
-  const compass = createCompass()
   const updrafts = createUpdrafts(ctx.scene, {
     onTrigger() {
       if (sound.enabled) sound.effect((audio, out) => playUpdraftSound(audio, out))
@@ -444,7 +443,7 @@ function realtime(ctx, game) {
       resume()
     },
     startNewGame({ wipeRecords } = {}) {
-      if (wipeRecords) achievements.reload()
+      achievements.reload()
       hasEnteredGame = true
       menuOpen = false
       sound.start()
@@ -596,7 +595,6 @@ function realtime(ctx, game) {
     })
     mainMenu?.updateClock(game.time.summary, game.time.modeLabel)
     aerial.setHidden(menuOpen || photoMode)
-    compass.update(game, menuOpen || photoMode, true)
     sound.update(game.listen())
     pending = 0
     lastStep = prev = performance.now()
@@ -701,7 +699,6 @@ function realtime(ctx, game) {
     game.render(n ? n * beat : elapsed, menuOpen || photoMode || ui.hide, elapsed)
     if (photoMode) photoChallenges.update(ctx.camera)
     ui.menu.setAttached?.(!!game.motor.action.anchor)
-    compass.update(game, menuOpen || photoMode || ui.hide)
     fx.draw(Math.min(0.05, elapsed || beat), {
       speedKmh: aerial.speedKmh,
       boost: game.boostGlow,

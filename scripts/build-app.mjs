@@ -228,20 +228,7 @@ let html = readFileSync('index.html', 'utf8')
     game.src=${JSON.stringify(`./assets/${jsName}`)}
     document.head.append(game)
   }
-  if(!(${framed})())start()
-  else{
-    document.body.insertAdjacentHTML('afterbegin',${JSON.stringify(fullGame(site.origin))})
-    const poster=document.createElement('button')
-    poster.type='button'
-    poster.id='poster'
-    poster.innerHTML='<span>برای بازی ضربه بزنید</span>'
-    poster.onclick=()=>{
-      if(self.origin==='null')return void open('/','_blank','noopener')
-      poster.remove()
-      start()
-    }
-    document.body.append(poster)
-  }
+  start()
 }
 </script>
 </body>`)

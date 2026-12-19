@@ -51,45 +51,49 @@ test('ACHIEVEMENTS defines 10 strict, unique Persian milestones', () => {
   }
 })
 
-test('stat & movement thresholds reject premature unlocks and trigger at exact target', () => {
+test('achievements reject premature unlocks and trigger exactly at the per-session target', () => {
   resetAll()
   const ach = createAchievements()
-  storage.set('totalSwings', 149)
-  storage.set('totalAirTime', 599)
-  ach.noteStats({ speedKmh: 239, comboPoints: 11999 })
+  // Huge lifetime totals must NOT unlock anything — that was the old barrage bug.
+  storage.set('totalSwings', 9999)
+  storage.set('totalAirTime', 9999)
+  storage.set('maxSpeedKmh', 999)
+  storage.set('bestTrickPoints', 999999)
+  ach.noteStats({ swings: 149, airTime: 599, maxSpeed: 249, comboPoints: 14999 })
   assert.equal(ach.count(), 0)
 
-  storage.set('totalSwings', 150)
-  storage.set('totalAirTime', 600)
-  ach.noteStats({ speedKmh: 240, comboPoints: 12000 })
-  for (const id of ['web_150', 'air_600', 'speed_240', 'combo_12000']) {
+  ach.noteStats({ swings: 150, airTime: 600, maxSpeed: 250, comboPoints: 15000 })
+  for (const id of ['web_150', 'air_600', 'speed_250', 'combo_15000']) {
     assert.equal(ach.has(id), true, `expected ${id}`)
   }
 
-  for (let i = 0; i < 59; i++) ach.noteBoost()
-  assert.equal(ach.has('boost_60'), false)
+  for (let i = 0; i < 39; i++) ach.noteBoost()
+  assert.equal(ach.has('boost_40'), false)
   ach.noteBoost()
-  assert.equal(ach.has('boost_60'), true)
+  assert.equal(ach.has('boost_40'), true)
 
-  for (let i = 0; i < 9; i++) ach.noteUpdraft()
-  assert.equal(ach.has('updraft_10'), false)
+  for (let i = 0; i < 14; i++) ach.noteUpdraft()
+  assert.equal(ach.has('updraft_15'), false)
   ach.noteUpdraft()
-  assert.equal(ach.has('updraft_10'), true)
+  assert.equal(ach.has('updraft_15'), true)
   ach.dispose()
 })
 
-test('totalUpdrafts persists across reload and photo_all requires all 6', () => {
+test('achievements reset per session (no lifetime carry-over) and photo_all needs all 6', () => {
   resetAll()
   const a1 = createAchievements()
   for (let i = 0; i < 6; i++) a1.noteUpdraft()
   a1.notePhoto(5, 6)
   assert.equal(a1.has('photo_all'), false)
-  assert.equal(a1.has('updraft_10'), false)
+  assert.equal(a1.has('updraft_15'), false)
   a1.dispose()
 
+  // A fresh session starts from zero — the 6 updrafts from a1 must NOT carry over.
   const a2 = createAchievements()
-  for (let i = 0; i < 4; i++) a2.noteUpdraft()
-  assert.equal(a2.has('updraft_10'), true)
+  for (let i = 0; i < 6; i++) a2.noteUpdraft()
+  assert.equal(a2.has('updraft_15'), false)
+  for (let i = 0; i < 9; i++) a2.noteUpdraft()
+  assert.equal(a2.has('updraft_15'), true)
   a2.notePhoto(6, 6)
   assert.equal(a2.has('photo_all'), true)
   a2.dispose()

@@ -39,12 +39,45 @@ body.hud-editing #tartan-hud,
 body.hud-editing #tartan-boost,
 body.hud-editing .ink-route,
 body.hud-editing .ink-route .map,
-body.hud-editing .ink-controls .stick {
+body.hud-editing .ink-controls .stick,
+body.hud-editing #tartan-strike-btn,
+body.hud-editing #tartan-hp,
+body.hud-editing #tartan-kills {
   display: flex !important;
   visibility: visible !important;
   opacity: var(--hud-alpha, 1) !important;
 }
 body.hud-editing .ink-route .map { display: block !important; }
+/* Combat HUD nodes (ضربه تار / سلامتی / پهپاد) only exist inside the combat
+   system, so when it is disabled their real DOM nodes are absent. Spawn ghost
+   stand-ins so they remain movable in the editor; the saved layout is later
+   applied to the real nodes once combat returns. */
+body.hud-editing .hud-phantom {
+  position: fixed !important;
+  display: flex !important;
+  visibility: visible !important;
+  opacity: var(--hud-alpha, 1) !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px dashed rgba(70, 224, 212, 0.85);
+  background: rgba(14, 20, 36, 0.94);
+  color: #d8f5f1;
+  font: 800 12px/1.2 'Vazirmatn', sans-serif;
+  direction: rtl;
+  white-space: nowrap;
+  pointer-events: auto !important;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 950 !important;
+  box-shadow: 0 0 0 4px rgba(10, 14, 28, 0.35), 0 0 18px rgba(70, 224, 212, 0.25) !important;
+}
+body.hud-editing #tartan-strike-btn.hud-phantom { right: calc(env(safe-area-inset-right, 0px) + 162px); bottom: calc(env(safe-area-inset-bottom, 0px) + 178px); border-color: #ff8e99; color: #ffd8dd; }
+body.hud-editing #tartan-hp.hud-phantom { top: 14px; left: 130px; width: 154px; }
+body.hud-editing #tartan-kills.hud-phantom { top: 56px; right: calc(env(safe-area-inset-right, 0px) + 12px); }
 body.hud-editing .ink-controls .stick { display: grid !important; opacity: calc(var(--hud-alpha, 1) * 0.82) !important; }
 body.hud-editing .ink-controls .pad,
 body.hud-editing .ink-controls .play { pointer-events: none !important; }
@@ -301,6 +334,7 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
   let backdrop = null
   let bar = null
   let chips = new Map()
+  const phantoms = []  // ghost combat widgets spawned when their real nodes are absent
   let drag = null
   let guideX = null, guideY = null, statusTimer = 0
   const pulse = () => { try { navigator.vibrate?.(10) } catch {} }
@@ -501,6 +535,8 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     }
     chips.forEach(c => c.remove())
     chips.clear()
+    for (const el of phantoms) el.remove()
+    phantoms.length = 0
     backdrop?.remove()
     bar?.remove()
     guideX?.remove()
@@ -595,6 +631,24 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
       </div>
     `
     document.body.append(bar)
+
+    // The combat widgets (ضربه تار / سلامتی / پهپاد) may have no real DOM node
+    // yet (combat is disabled), so give the editor ghost stand-ins it can
+    // position. Their layout is saved like any other widget and applied to the
+    // real nodes whenever combat comes back.
+    for (const ph of [
+      { selector: '#tartan-strike-btn', label: 'ضربه تار' },
+      { selector: '#tartan-hp', label: 'سلامتی' },
+      { selector: '#tartan-kills', label: 'پهپاد' },
+    ]) {
+      if (document.querySelector(ph.selector)) continue
+      const ghost = document.createElement('div')
+      ghost.id = ph.selector.slice(1)
+      ghost.className = 'hud-phantom'
+      ghost.textContent = ph.label
+      document.body.append(ghost)
+      phantoms.push(ghost)
+    }
 
     for (const w of HUD_WIDGETS) {
       const el = getWidgetEl(w.id)
