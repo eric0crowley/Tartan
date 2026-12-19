@@ -72,6 +72,8 @@ index d1c68c1..ffed118 100644
 +++ b/src/screen.css
 @@ -1333,3 +1333,6 @@ canvas {
    #tartan-main-menu .mm-hint { font-size: 10px; margin-top: 4px; }
-   #tartan-hud .tartan-speed,#tartan-hud .tartan-best{background:linear-gradient(110deg,#10141bec,#13171edb);border-radius:2px;border:1px solid #ffffff26;border-right:3px solid #ff672f;padding:8px 14px;box-shadow:0 4px 15px #0003}
+   #tartan-main-menu .dl-footer { font-size: 10px; padding-top: 2px; }
+ }
++#tartan-hud .tartan-speed,#tartan-hud .tartan-best{background:linear-gradient(110deg,#10141bec,#13171edb);border-radius:2px;border:1px solid #ffffff26;border-right:3px solid #ff672f;padding:8px 14px;box-shadow:0 4px 15px #0003}
 +#tartan-hud .tartan-speed small{color:#ff9669;letter-spacing:1px}
 +#tartan-hud.fast .tartan-speed{border-color:#ff7537;box-shadow:0 0 20px #ff622744}
