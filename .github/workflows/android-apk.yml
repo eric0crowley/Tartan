@@ -11,7 +11,7 @@ on:
       - '.github/workflows/android-apk.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -56,10 +56,22 @@ jobs:
             echo "::error title=Gradle failure::$reason"
           fi
           exit "$result"
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: tartan-android-debug-apk
           path: static-edition/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish direct APK download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=static-edition/android/app/build/outputs/apk/debug/app-debug.apk
+          tag="tartan-android-debug-${GITHUB_SHA::7}"
+          gh release create "$tag" "$apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Tartan Android APK (${GITHUB_SHA::7})" \
+            --notes "Debug install build for commit $GITHUB_SHA. For testing only; not signed for public release." \
+            --prerelease
