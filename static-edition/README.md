@@ -4,7 +4,7 @@
 
 ## منشأ و مجوز
 
-`public/game/` خروجی build کامپایل‌شدهٔ Tartan از commit `2f82ea3c70264d03533472e2e891418fa7454c63` است. `public/game/LICENSE` همراه خروجی نگهداری شده است. تغییرات لازم برای میزبانی static در `tartan-static.patch` هستند؛ patch روی snapshot حاضر اعمال نشده و به‌تنهایی اعتبارسنجی runtime نشده است. دارایی‌های launcher در ZIP منبع همراه بودند؛ فایل Dawn در این بسته از همان آرشیو آمده است.
+`public/game/` خروجی کامل build کامپایل‌شدهٔ Tartan (شامل فایل صحنهٔ لازم در `public/game/scene/`) از commit `2f82ea3c70264d03533472e2e891418fa7454c63` است. `public/game/LICENSE` همراه خروجی نگهداری شده است. تغییرات لازم برای میزبانی static در `tartan-static.patch` هستند؛ patch روی snapshot حاضر اعمال نشده و به‌تنهایی اعتبارسنجی runtime نشده است. دارایی‌های launcher در ZIP منبع همراه بودند؛ فایل Dawn در این بسته از همان آرشیو آمده است.
 
 ## ملاحظهٔ امنیتی
 

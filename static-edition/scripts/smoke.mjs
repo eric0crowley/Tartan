@@ -9,6 +9,12 @@ const gameHtml = await readFile(join(root, 'public/game/index.html'), 'utf8')
 const gameScript = gameHtml.match(/assets\/(index-[\w-]+\.js)/)?.[1]
 assert.ok(gameScript, 'game HTML references its main script')
 const game = await readFile(join(root, 'public/game/assets', gameScript), 'utf8')
+const sceneFiles = [...new Set([...game.matchAll(/scene\/([a-f0-9]{16}-\d+)/g)].map(match => match[1]))]
+assert.ok(sceneFiles.length, 'game bundle references at least one scene block')
+for (const scene of sceneFiles) {
+  const block = await readFile(join(root, 'public/game/scene', scene))
+  assert.ok(block.length > 0, `scene block ${scene} is present`)
+}
 
 assert.match(html, /lang="fa"\s+dir="rtl"/, 'built launcher declares Persian RTL')
 assert.match(html, /طلوعی تازه/, 'built launcher contains the Persian title')
