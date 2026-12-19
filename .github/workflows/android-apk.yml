@@ -49,11 +49,11 @@ jobs:
           ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
           result=${PIPESTATUS[0]}
           if [[ $result -ne 0 ]]; then
-            echo '::group::Gradle failure details'
-            tail -n 30 "$RUNNER_TEMP/gradle-build.log" | while IFS= read -r line; do
-              echo "::error title=Gradle output::$line"
-            done
-            echo '::endgroup::'
+            reason="$(grep -A 4 -E '^\* What went wrong:' "$RUNNER_TEMP/gradle-build.log" | paste -sd ' ' -)"
+            if [[ -z "$reason" ]]; then
+              reason="$(grep -E '^(FAILURE:|Execution failed|Could not |No matching|A problem occurred)' "$RUNNER_TEMP/gradle-build.log" | tail -n 3 | paste -sd ' ' -)"
+            fi
+            echo "::error title=Gradle failure::$reason"
           fi
           exit "$result"
       - name: Upload APK
