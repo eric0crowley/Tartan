@@ -43,7 +43,19 @@ jobs:
         run: npm run build && npx cap sync android
       - name: Build debug APK
         working-directory: static-edition/android
-        run: ./gradlew --no-daemon assembleDebug
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+          result=${PIPESTATUS[0]}
+          if [[ $result -ne 0 ]]; then
+            echo '::group::Gradle failure details'
+            tail -n 30 "$RUNNER_TEMP/gradle-build.log" | while IFS= read -r line; do
+              echo "::error title=Gradle output::$line"
+            done
+            echo '::endgroup::'
+          fi
+          exit "$result"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
