@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تارتن: طلوعی جدید</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#141129">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تارتن">
+<meta name="description" content="تارتن: طلوعی جدید — بازی اکشن و تارافکنی سه‌بعدی WebGL اختصاصی موبایل">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/src/screen.css">
+</head>
+<body>
+<canvas id="scene" aria-label="تارتن: طلوعی جدید"></canvas>
+<div id="dawn" hidden>
+    <div class="dawn-brand">
+      <h1 class="dawn-title">تارتن</h1>
+      <p class="dawn-sub">طلوعی جدید</p>
+    </div>
+  <svg viewBox="0 0 256 112" id="dawn-progress" role="progressbar" aria-label="در حال آماده‌سازی شهر"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <defs>
+      <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffe998"/><stop offset=".55" stop-color="#ff8e5e"/><stop offset="1" stop-color="#22c7be"/>
+      </linearGradient>
+      <pattern id="dots" width="4.3" height="4.3" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r=".96" fill="#46e0d4"/>
+      </pattern>
+    </defs>
+    <g class="sun">
+      <circle cx="128" cy="52" r="34" fill="url(#ember)"/>
+      <circle cx="128" cy="52" r="34" fill="url(#dots)" opacity=".22"/>
+    </g>
+    <!-- Clean futuristic city skyline silhouette -->
+    <path fill="#141129" d="M0 112V86h28V68h14v18h8V58h12v28h6V72h10v14h12V54h14v32h10V70h10v16h12V60h16v26h12V48h14v38h10V72h14v14h14V60h12v26h18v26z"/>
+    <path fill="#334c66" d="M18 87l220-2v2l-220 2z"/>
+    <path class="progress" fill="#46e0d4" d="M18 85l220-1v3l-220 1z"/>
+  </svg>
+  <div id="dawn-message" role="status">در حال بیدار کردن شهر…</div>
+  <button type="button" hidden>تلاش دوباره</button>
+  <noscript>برای اجرای «تارتن: طلوعی جدید» جاوااسکریپت را فعال کنید.</noscript>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+expert: left at ring 6/17, stopped at 240,46,403 (سقوط از قله 5.5, فراز رودخانه 17.3, بام‌های غرب 47.7, قلب کلان‌شهر -, پل بزرگ -)
+  splits 5.5 14 17.3 38.2 47.7 68.5
+  after the drop: 78% of the time under 70 m, 46 m above the ground on average
+  moves zip 5, point 2, launch 2, corner 3
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: expert did not finish: it stopped at ring 6
+
+'left' !== 'done'
+
+    at file:///home/user/Tartan/test/course.mjs:176:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'left',
+  expected: 'done',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

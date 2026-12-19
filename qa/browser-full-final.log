@@ -1,0 +1,25 @@
+34.0s Link preview tags, share image, icons and the framed poster passed
+72.9s desktop ready 1 scene blocks /assets/index-627f0af7.js
+96.0s Summit start and pause menu passed
+143.5s Start ring, two rings by keyboard, timer, pause and restart passed
+143.5s Both MP3s decoded and playing from the first key
+171.1s Fullscreen entered and exited
+182.8s Pause, mute and visual options passed
+215.6s Walk, default, sprint in m/s 2.54 7.53 17.19
+254.8s Jump, dive, right-drag orbit and wheel zoom passed
+Browser tab crashed
+desktop null
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target crashed 
+    at eye (/home/user/Tartan/test/browser.mjs:174:22)
+    at desktop (/home/user/Tartan/test/browser.mjs:597:24)
+    at async visit (/home/user/Tartan/test/browser.mjs:454:19)
+    at async file:///home/user/Tartan/test/browser.mjs:695:13 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.22.3

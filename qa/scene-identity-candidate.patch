@@ -1,0 +1,6 @@
+--- a/src/delivery.js
++++ b/src/delivery.js
+@@
+-  const tab=__EDGE__?await identity():null
++  // Worker-served builds require authenticated POSTs; capture builds read their local static scene.
++  const tab=typeof __CAPTURE__!=='undefined'&&__CAPTURE__?null:await identity()

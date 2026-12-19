@@ -1,0 +1,35 @@
+
+> swing@1.0.0 audit
+> node scripts/audit.mjs
+
+
+Tartan Quality Audit — PASS (score: 0.98 | 27 pass, 1 warn, 0 fail)
+  ✅ [deps.no-barlow] No unused @fontsource/barlow* deps in package.json
+  ✅ [fonts.no-barlow-refs] Pure Vazirmatn typography across src/
+  ✅ [fonts.woff2-only] Only .woff2 referenced in src/
+  ✅ [audio.mp3-only] rooftops.mp3/crossings.mp3=true, stale .adpcm=0
+  ✅ [budget.offline-html] 14.21 MiB (budget <= 15.00 MiB) [out/offline/index.html]
+  ✅ [budget.offline-css-inline] inlined offline CSS 213.8 KiB (budget <= 260 KiB, includes woff2 fonts)
+  ✅ [budget.build-js] main JS 6.01 MiB (budget <= 6.50 MiB)
+  ✅ [budget.build-css-web] out/build/ CSS 52.4 KiB (budget <= 260 KiB, external font files)
+  ✅ [budget.build-woff2-only] Zero legacy .woff files in out/build/assets/
+  ✅ [reflexion.no-ui-pad] No invalid ui.pad access in src/main.js
+  ✅ [reflexion.landscape-drawer-54vh] .dl-drawer.dl-missions capped at 54vh in landscape media query
+  ✅ [reflexion.hide-kbd-on-touch] Keyboard keycap badges hidden on coarse touch pointers
+  ✅ [l10n.signup-localized] src/game/signup.js fully localized to Persian
+  ✅ [l10n.no-known-english-leaks] Zero known English UI leaks in active src/
+  ✅ [hygiene.no-risky-patterns] No debugger/localhost/blocking-dialog calls in src/
+  ⚠️ [maintainability.large-files] src/world/street/walk.js(1629L), src/world/street/concrete.js(1606L), src/player/acrobat.js(1539L), src/player/movement.js(1306L), src/game/motor.js(1286L), src/world/river/schooner.js(1255L), src/world/faDict.js(1230L), src/world/borough/rooms/work.js(1035L), src/world/street/lamps.js(970L), src/world/borough/rooms/homes.js(945L), src/main.js(838L), src/game/camera.js(833L), src/player/rodinMocap.js(818L), src/game/motion/parkour.js(757L), src/world/street/motors/paint.js(756L)
+  ✅ [scene.3d-neon-assembly] 3D anodized neon housing + cached halo materials active
+  ✅ [asset.pack-bin] pack.bin 2.19 MiB (<=2.80 raw to preserve <=15 MiB base64 HTML), meshopt=true, quant=true, hero=true, webpTextures=4/4
+  ✅ [modules.p3-wired] updrafts, ghost, photoChallenges, recordsPanel wired in src/main.js
+  ✅ [modules.combat-disabled-clean] Enemy sentry drones disabled cleanly in src/main.js pending redesign
+  ✅ [asset.mocap-trmocp01] 55 52-bone TRMOCP01 slots (348.5 KiB, user picks from tartan-blender-93.html)
+  ✅ [reflexion.hud-chip-collision-guard] pauseUnderMap & gripUnderJump chip collision guards active
+  ✅ [reflexion.minimap-always-on] Minimap stays visible in free roam, ready & active races
+  ✅ [l10n.caps-persianized] Vector caps() sign painter routes through the shared shaped faBox()
+  ✅ [l10n.label-measure-fa] Canvas label() painters measure Persian faMeasure() width across ink/post/playbills
+  ✅ [l10n.no-3d-latin-relief] Herald and mint relief use shaped Persian glyph meshes
+  ✅ [l10n.deep-persian-signage] Deep Persian signage sweep active across shops, market, kilns, press/type, fresco, rail & Iranian plates
+  ✅ [agent.harness-docs] AGENTS.md=true, docs/AGENT_LOOP.md=true
+

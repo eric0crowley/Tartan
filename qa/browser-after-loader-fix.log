@@ -1,0 +1,62 @@
+32.8s Link preview tags, share image, icons and the framed poster passed
+desktop {
+  time: 4.883233333333322,
+  eye: [ 97.50719664777431, 461.29886733670634, 294.2999527860192 ],
+  paint: 1,
+  night: 0.6179476329835104,
+  skyNight: 0.6179476329835104,
+  focus: 5.658689995347619,
+  audio: undefined,
+  voices: 0,
+  text: 'تهران · طلوعی جدید\n' +
+    'تارتن\n' +
+    '\n' +
+    'طلوعی جدید\n' +
+    '\n' +
+    'منوی اصلی\n' +
+    'شروع بازی\n' +
+    'پرواز از قله آسمان‌خراش\n' +
+    '‹\n' +
+    'مراحل بازی\n' +
+    '۰/۶\n' +
+    'ذخیره / بارگذاری\n' +
+    'کارنامه (۰/۱۰)\n' +
+    'تنظیمات\n' +
+    'کنترل‌ها\n' +
+    'زمان آسمان\n' +
+    'چرخه ۲۴ ساعته\n' +
+    '۱۷:۵۲ · غروب · ۲۴ ساعته\n' +
+    'v1.0\n' +
+    '▲\n' +
+    'غرب\n' +
+    '◆\n' +
+    'مرکز\n' +
+    '═\n' +
+    'مرتفع\n' +
+    '∩\n' +
+    'پل\n' +
+    '◎\n' +
+    'حلقه\n' +
+    '۰\n' +
+    'ک‌م/س\n' +
+    '۰م\n' +
+    'بهترین\n' +
+    '۰\n' +
+    '⚡\n' +
+    'جهش'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('.ink-controls.keys') to be visible
+
+    at visit (/home/user/Tartan/test/browser.mjs:432:65)
+    at async file:///home/user/Tartan/test/browser.mjs:685:13 {
+  log: [ "  - waiting for locator('.ink-controls.keys') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3

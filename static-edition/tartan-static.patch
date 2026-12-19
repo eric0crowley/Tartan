@@ -1,0 +1,79 @@
+diff --git a/scripts/build-app.mjs b/scripts/build-app.mjs
+index 3fc6c5c..6c9fa6b 100644
+--- a/scripts/build-app.mjs
++++ b/scripts/build-app.mjs
+@@ -228,7 +228,7 @@ let html = readFileSync('index.html', 'utf8')
+     game.src=${JSON.stringify(`./assets/${jsName}`)}
+     document.head.append(game)
+   }
+-  if(!(${framed})())start()
++  if(true)start()
+   else{
+     document.body.insertAdjacentHTML('afterbegin',${JSON.stringify(fullGame(site.origin))})
+     const poster=document.createElement('button')
+diff --git a/src/delivery.js b/src/delivery.js
+index 0ac4867..3fcf3c1 100644
+--- a/src/delivery.js
++++ b/src/delivery.js
+@@ -32,7 +32,7 @@ export async function loadPack(parts,progress){
+   }
+   const file=new ArrayBuffer(parts.reduce((sum,p)=>sum+p.length,0))
+   // Worker-served builds require authenticated POSTs; capture builds read their local static scene.
+-  const tab=typeof __CAPTURE__!=='undefined'&&__CAPTURE__?null:await identity()
++  const tab=null
+   let read=0,next=0
+   async function load(){
+     while(next<parts.length){
+diff --git a/src/main.js b/src/main.js
+index 47ecfb9..9a90c75 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -130,10 +130,12 @@ const mainMenu = !proof ? createMainMenu({
+ }) : null
+ 
+ function progress(value, stage) {
++  parent.postMessage({tartan:'progress',value},'*')
+   mainMenu?.setProgress(value, stage)
+ }
+ 
+ function failed(reason, error) {
++  parent.postMessage({tartan:'failed'},'*')
+   if (error) report?.error(error)
+   report?.stage('failed')
+   mainMenu?.failHide?.()
+@@ -315,7 +317,7 @@ function realtime(ctx, game) {
+       menuOpen = true
+       game.enterMenuOrbit()
+       sync()
+-      mainMenu?.show('home')
++      if(params.has('launch')) { autoSaveNow(); parent.postMessage({tartan:'home'},'*') } else mainMenu?.show('home')
+     },
+     photoMode() {
+       photoMode = state.photoMode = true
+@@ -614,6 +616,15 @@ function realtime(ctx, game) {
+   fit()
+   sync()
+   mainMenu?.markReady()
++  if (params.has('launch')) {
++    mainMenu.hide()
++    mainMenu.root.hidden = true
++    const save = saveManager.getLatestSave()
++    if (params.get('launch') === 'trial') activeController.startRace()
++    else if (save) activeController.loadAndEnter(save.id)
++    else activeController.startNewGame()
++    parent.postMessage({tartan:'ready'},'*')
++  }
+ 
+   function paint(now) {
+     if (lost) return
+diff --git a/src/screen.css b/src/screen.css
+index d1c68c1..ffed118 100644
+--- a/src/screen.css
++++ b/src/screen.css
+@@ -1333,3 +1333,6 @@ canvas {
+   #tartan-main-menu .mm-hint { font-size: 10px; margin-top: 4px; }
+   #tartan-main-menu .dl-footer { font-size: 10px; padding-top: 2px; }
+ }
++#tartan-hud .tartan-speed,#tartan-hud .tartan-best{background:linear-gradient(110deg,#10141bec,#13171edb);border-radius:2px;border:1px solid #ffffff26;border-right:3px solid #ff672f;padding:8px 14px;box-shadow:0 4px 15px #0003}
++#tartan-hud .tartan-speed small{color:#ff9669;letter-spacing:1px}
++#tartan-hud.fast .tartan-speed{border-color:#ff7537;box-shadow:0 0 20px #ff622744}

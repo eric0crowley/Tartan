@@ -1,0 +1,15 @@
+--- a/src/game/actionHud.js
++++ b/src/game/actionHud.js
+@@ -45,10 +45,10 @@
+ #tartan-touch-combat{
+   --tt-size:54px;
+   bottom:calc(clamp(84px,17vh,142px) + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));
+-  z-index:42;display:none;grid-template-columns:repeat(3,var(--tt-size));gap:7px;
++  z-index:42;display:none;grid-template-columns:repeat(3,var(--tt-size));gap:7px;pointer-events:none;
+ }
+ .tt-btn{
+-  width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;
++  width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;pointer-events:auto;
+   border-color:rgba(112,224,215,.52);background:rgba(9,16,26,.70);
+   backdrop-filter:blur(7px);box-shadow:0 5px 16px rgba(0,0,0,.37);
+ }

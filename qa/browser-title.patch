@@ -1,0 +1,48 @@
+--- a/test/browser.mjs
++++ b/test/browser.mjs
+@@ -104,7 +104,7 @@
+ 
+ async function checkDelivery(page,main,responses){
+   const html=await main.text()
+-  assert.match(html,/<title>swing city<\/title>/)
++  assert.match(html,/<title>تارتن: طلوعی جدید<\/title>/)
+   assert.doesNotMatch(html,/\/scene\/|\.(?:glb|gltf|bin|fbx)\b/i)
+   assert.equal(main.headers()['x-content-type-options'],'nosniff')
+   const downloaded=responses.filter(res=>blocks.includes(pathOf(res)))
+@@ -290,15 +290,16 @@
+       const html=await response.text(),tags={}
+       for(const [,key,content] of html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)">/g))tags[key]=content
+       tags.canonical=html.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
+-      assert.match(html,/<title>swing city<\/title>/,path)
++      assert.match(html,/<title>تارتن: طلوعی جدید<\/title>/,path)
+       return tags
+     }
+     const tags=await metas('/')
++    assert(tags['og:url'],'Missing og:url in share metadata')
+     const origin=new URL(tags['og:url']).origin
+     assert.match(origin,/^https:\/\/[^/]+$/,'Share origin '+origin)
+     for(const key of ['description','og:title','og:description','og:type','og:image:alt','twitter:title',
+       'twitter:description','twitter:image:alt'])assert(tags[key],key)
+-    assert.equal(tags['og:title'],'swing city')
++    assert.equal(tags['og:title'],'تارتن: طلوعی جدید')
+     assert.equal(tags['og:type'],'website')
+     assert.equal(tags['og:image:width'],'1200')
+     assert.equal(tags['og:image:height'],'630')
+@@ -320,7 +321,7 @@
+     while(at<bytes.length&&![0xc0,0xc1,0xc2].includes(bytes[at+1]))at+=2+bytes.readUInt16BE(at+2)
+     assert.deepEqual([bytes.readUInt16BE(at+7),bytes.readUInt16BE(at+5)],[1200,630])
+     const manifest=await (await page.request.get(new URL('/manifest.webmanifest',root).href)).json()
+-    assert.equal(manifest.name,'swing city')
++    assert.equal(manifest.name,'تارتن: طلوعی جدید')
+     // Every icon is an opaque PNG of its stated size; favicon.ico holds 16, 32 and 48 px.
+     const png=async path=>{
+       const bytes=await (await page.request.get(new URL(path,root).href)).body()
+@@ -398,7 +399,7 @@
+     await page.addInitScript(observe)
+     const main=await page.goto(root.href)
+     assert(main.ok())
+-    assert.equal(await page.title(),'swing city')
++    assert.equal(await page.title(),'تارتن: طلوعی جدید')
+     await page.waitForFunction(()=>document.querySelector('#dawn.ready,#dawn.error'))
+     assert.deepEqual(errors,[])
+     assert.equal(await page.locator('#dawn-message').textContent(),'')

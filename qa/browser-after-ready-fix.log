@@ -1,0 +1,42 @@
+35.9s Link preview tags, share image, icons and the framed poster passed
+desktop {
+  time: undefined,
+  eye: undefined,
+  paint: undefined,
+  night: undefined,
+  skyNight: undefined,
+  focus: undefined,
+  audio: undefined,
+  voices: 0,
+  text: 'تارتن\n' +
+    '\n' +
+    'طلوعی جدید\n' +
+    '\n' +
+    'ساخت برج‌ها و خیابان‌ها…\n' +
+    '۴۱٪\n' +
+    '\n' +
+    'برای تاب‌خوردن، دکمه‌ی «تار» را نگه دار و با کشیدن انگشت زاویه‌ی پرتاب را جهت بده.\n' +
+    '\n' +
+    'گرافیک: خودکار'
+}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'در حال بیدار کردن شهر…'
+- ''
+
+    at visit (file:///home/user/Tartan/test/browser.mjs:422:12)
+    at async file:///home/user/Tartan/test/browser.mjs:686:13 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'در حال بیدار کردن شهر…',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

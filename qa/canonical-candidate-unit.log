@@ -1,0 +1,1646 @@
+
+> swing@1.0.0 test:unit
+> node scripts/run-tests.mjs
+
+TAP version 13
+# Subtest: ACHIEVEMENTS defines 10 strict, unique Persian milestones
+ok 1 - ACHIEVEMENTS defines 10 strict, unique Persian milestones
+  ---
+  duration_ms: 1.050927
+  type: 'test'
+  ...
+# Subtest: stat & movement thresholds reject premature unlocks and trigger at exact target
+ok 2 - stat & movement thresholds reject premature unlocks and trigger at exact target
+  ---
+  duration_ms: 1.005674
+  type: 'test'
+  ...
+# Subtest: totalUpdrafts persists across reload and photo_all requires all 6
+ok 3 - totalUpdrafts persists across reload and photo_all requires all 6
+  ---
+  duration_ms: 0.400115
+  type: 'test'
+  ...
+# Subtest: night_gold rejects bronze-at-night + gold-by-day false positive and unlocks on real night gold
+ok 4 - night_gold rejects bronze-at-night + gold-by-day false positive and unlocks on real night gold
+  ---
+  duration_ms: 0.493094
+  type: 'test'
+  ...
+# Subtest: explorer_all needs 5 districts and campaign_master requires gold on all 6 missions
+ok 5 - explorer_all needs 5 districts and campaign_master requires gold on all 6 missions
+  ---
+  duration_ms: 0.52033
+  type: 'test'
+  ...
+# (node:9124) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: standing, loading and looking do not create a player, and idle time is excluded
+ok 6 - standing, loading and looking do not create a player, and idle time is excluded
+  ---
+  duration_ms: 5.19765
+  type: 'test'
+  ...
+# Subtest: count accepted moves once, including buffered jumps and new anchors, with no input traces
+ok 7 - count accepted moves once, including buffered jumps and new anchors, with no input traces
+  ---
+  duration_ms: 0.464176
+  type: 'test'
+  ...
+# Subtest: dropped frames count real active time and simulated distance independently
+ok 8 - dropped frames count real active time and simulated distance independently
+  ---
+  duration_ms: 30.513345
+  type: 'test'
+  ...
+# Subtest: reload, UTC day and expiry separate sessions and preserve the ID only within its lifetime
+ok 9 - reload, UTC day and expiry separate sessions and preserve the ID only within its lifetime
+  ---
+  duration_ms: 0.526431
+  type: 'test'
+  ...
+# Subtest: cumulative packets survive lost, duplicated, and reordered writes
+ok 10 - cumulative packets survive lost, duplicated, and reordered writes
+  ---
+  duration_ms: 18.015549
+  type: 'test'
+  ...
+# Subtest: collector has no public reads and rejects malformed, external or oversized reports
+ok 11 - collector has no public reads and rejects malformed, external or oversized reports
+  ---
+  duration_ms: 4.261153
+  type: 'test'
+  ...
+# Subtest: the assist is off until switched on, and the browser remembers
+ok 12 - the assist is off until switched on, and the browser remembers
+  ---
+  duration_ms: 0.857721
+  type: 'test'
+  ...
+# (node:9143) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: no record without a race, and none while it runs
+ok 13 - no record without a race, and none while it runs
+  ---
+  duration_ms: 5.065475
+  type: 'test'
+  ...
+# Subtest: a finished run sends one record with every split and its time
+ok 14 - a finished run sends one record with every split and its time
+  ---
+  duration_ms: 4.236785
+  type: 'test'
+  ...
+# Subtest: a restart, leaving the course and a timeout each end the attempt where it stood
+ok 15 - a restart, leaving the course and a timeout each end the attempt where it stood
+  ---
+  duration_ms: 0.583592
+  type: 'test'
+  ...
+# Subtest: no input for a minute ends the attempt at the last input, and play going on replaces it
+ok 16 - no input for a minute ends the attempt at the last input, and play going on replaces it
+  ---
+  duration_ms: 10.030252
+  type: 'test'
+  ...
+# Subtest: a hidden page sends a beacon, once, and the attempt carries on if play does
+ok 17 - a hidden page sends a beacon, once, and the attempt carries on if play does
+  ---
+  duration_ms: 1.324253
+  type: 'test'
+  ...
+# Subtest: attempts count within a play session, and wait for its IDs
+ok 18 - attempts count within a play session, and wait for its IDs
+  ---
+  duration_ms: 0.335534
+  type: 'test'
+  ...
+# Subtest: a run reset without a restart is still reported, and misses are counted
+ok 19 - a run reset without a restart is still reported, and misses are counted
+  ---
+  duration_ms: 0.216164
+  type: 'test'
+  ...
+# Subtest: the tracker only reads the race
+ok 20 - the tracker only reads the race
+  ---
+  duration_ms: 0.277077
+  type: 'test'
+  ...
+# Subtest: an attempt is stored once, with hashed IDs that join its play session
+ok 21 - an attempt is stored once, with hashed IDs that join its play session
+  ---
+  duration_ms: 38.982169
+  type: 'test'
+  ...
+# Subtest: the Worker turns away anything that is not an attempt
+ok 22 - the Worker turns away anything that is not an attempt
+  ---
+  duration_ms: 19.045219
+  type: 'test'
+  ...
+# Subtest: a record that waited is replaced by a later one, never the other way
+ok 23 - a record that waited is replaced by a later one, never the other way
+  ---
+  duration_ms: 12.571708
+  type: 'test'
+  ...
+# Subtest: without its table the Worker drops attempts quietly; other failures answer 503
+ok 24 - without its table the Worker drops attempts quietly; other failures answer 503
+  ---
+  duration_ms: 5.338908
+  type: 'test'
+  ...
+# Subtest: attempts older than the play window are pruned as new ones arrive
+ok 25 - attempts older than the play window are pruned as new ones arrive
+  ---
+  duration_ms: 2.703503
+  type: 'test'
+  ...
+# (node:9155) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: board: a finished run goes on under a suggested name, which is kept for the next
+ok 26 - board: a finished run goes on under a suggested name, which is kept for the next
+  ---
+  duration_ms: 52.536761
+  type: 'test'
+  ...
+# Subtest: board: a run the board could not take waits, and goes under a name changed meanwhile
+ok 27 - board: a run the board could not take waits, and goes under a name changed meanwhile
+  ---
+  duration_ms: 9.197841
+  type: 'test'
+  ...
+# Subtest: boost is invariant under a quarter-turn of velocity and camera
+ok 28 - boost is invariant under a quarter-turn of velocity and camera
+  ---
+  duration_ms: 1.065705
+  type: 'test'
+  ...
+# Subtest: boost preserves launch and airborne vertical bounds
+ok 29 - boost preserves launch and airborne vertical bounds
+  ---
+  duration_ms: 0.354807
+  type: 'test'
+  ...
+# Subtest: boost retune records the new physics without resetting the course board
+ok 30 - boost retune records the new physics without resetting the course board
+  ---
+  duration_ms: 0.160146
+  type: 'test'
+  ...
+# Subtest: a page is framed when its top window is another one
+ok 31 - a page is framed when its top window is another one
+  ---
+  duration_ms: 0.845094
+  type: 'test'
+  ...
+# Subtest: the link opens the main page in a new tab
+ok 32 - the link opens the main page in a new tab
+  ---
+  duration_ms: 0.521087
+  type: 'test'
+  ...
+# Subtest: a thumb lands on the nearest button, well outside its drawn edge
+ok 33 - a thumb lands on the nearest button, well outside its drawn edge
+  ---
+  duration_ms: 1.155933
+  type: 'test'
+  ...
+# Subtest: a thumb on Swing stays on Swing, however far it drags
+ok 34 - a thumb on Swing stays on Swing, however far it drags
+  ---
+  duration_ms: 9.051073
+  type: 'test'
+  ...
+# Subtest: sliding from Jump or Dive onto Swing changes over without lifting
+ok 35 - sliding from Jump or Dive onto Swing changes over without lifting
+  ---
+  duration_ms: 0.249728
+  type: 'test'
+  ...
+# Subtest: a press is felt where the device can, unless switched off or motion is reduced
+ok 36 - a press is felt where the device can, unless switched off or motion is reduced
+  ---
+  duration_ms: 1.099024
+  type: 'test'
+  ...
+# Subtest: findLockTarget selects the nearest living drone within range
+ok 37 - findLockTarget selects the nearest living drone within range
+  ---
+  duration_ms: 1.258073
+  type: 'test'
+  ...
+# Subtest: web-strike deals normal damage, boost one-shots, and kills persist counter
+ok 38 - web-strike deals normal damage, boost one-shots, and kills persist counter
+  ---
+  duration_ms: 0.743949
+  type: 'test'
+  ...
+# Subtest: EMP telegraph damages player, zero HP triggers respawn, and out-of-combat regenerates
+ok 39 - EMP telegraph damages player, zero HP triggers respawn, and out-of-combat regenerates
+  ---
+  duration_ms: 0.875295
+  type: 'test'
+  ...
+# Subtest: DRONE_SPAWNS defines 8 labeled Persian patrol stations
+ok 40 - DRONE_SPAWNS defines 8 labeled Persian patrol stations
+  ---
+  duration_ms: 0.306957
+  type: 'test'
+  ...
+# Subtest: onTelegraph fires before EMP hit and dead drones are excluded from alive list
+ok 41 - onTelegraph fires before EMP hit and dead drones are excluded from alive list
+  ---
+  duration_ms: 0.302578
+  type: 'test'
+  ...
+# Subtest: consecutive kills build combo multiplier and expire after window
+ok 42 - consecutive kills build combo multiplier and expire after window
+  ---
+  duration_ms: 1.221778
+  type: 'test'
+  ...
+# Subtest: each step down in detail draws a bay of the elevated line far cheaper
+ok 43 - each step down in detail draws a bay of the elevated line far cheaper
+  ---
+  duration_ms: 15.211383
+  type: 'test'
+  ...
+# Subtest: the elevated line keeps a tall clear street under it
+ok 44 - the elevated line keeps a tall clear street under it
+  ---
+  duration_ms: 0.248961
+  type: 'test'
+  ...
+# Subtest: the inland trains keep a fixed number of slots
+ok 45 - the inland trains keep a fixed number of slots
+  ---
+  duration_ms: 0.47956
+  type: 'test'
+  ...
+# Subtest: an inland train runs from one car barn to the other without a jump
+ok 46 - an inland train runs from one car barn to the other without a jump
+  ---
+  duration_ms: 31.803105
+  type: 'test'
+  ...
+# Subtest: the bearing of a point puts it in the middle of the picture
+ok 47 - the bearing of a point puts it in the middle of the picture
+  ---
+  duration_ms: 1.627514
+  type: 'test'
+  ...
+# Subtest: facing the mark is an eased turn that ends with it centred
+ok 48 - facing the mark is an eased turn that ends with it centred
+  ---
+  duration_ms: 64.623373
+  type: 'test'
+  ...
+# Subtest: the turn goes the shorter way round
+ok 49 - the turn goes the shorter way round
+  ---
+  duration_ms: 3.420756
+  type: 'test'
+  ...
+# Subtest: a mark past the limit of the tilt takes the view to the limit
+ok 50 - a mark past the limit of the tilt takes the view to the limit
+  ---
+  duration_ms: 1.588878
+  type: 'test'
+  ...
+# Subtest: a hand on the view takes it back from the turn at once
+ok 51 - a hand on the view takes it back from the turn at once
+  ---
+  duration_ms: 6.74073
+  type: 'test'
+  ...
+# Subtest: a hands-free coast leaves the mark in view a while, then follows the flight again
+ok 52 - a hands-free coast leaves the mark in view a while, then follows the flight again
+  ---
+  duration_ms: 20.951097
+  type: 'test'
+  ...
+# Subtest: with no mark there is nothing to face, and the view does not move
+ok 53 - with no mark there is nothing to face, and the view does not move
+  ---
+  duration_ms: 5.386755
+  type: 'test'
+  ...
+# Subtest: the figure holds twelve drawings a second at any display rate
+ok 54 - the figure holds twelve drawings a second at any display rate
+  ---
+  duration_ms: 11.377188
+  type: 'test'
+  ...
+# Subtest: on ones every frame is a new drawing
+ok 55 - on ones every frame is a new drawing
+  ---
+  duration_ms: 0.504074
+  type: 'test'
+  ...
+# Subtest: legs keep their footing on the roof while the upper body is held
+ok 56 - legs keep their footing on the roof while the upper body is held
+  ---
+  duration_ms: 1.106792
+  type: 'test'
+  ...
+# Subtest: a catch, a release and a landing are keyed on their own frame
+ok 57 - a catch, a release and a landing are keyed on their own frame
+  ---
+  duration_ms: 0.468795
+  type: 'test'
+  ...
+# Subtest: landings are graded by the fall and the speed along the roof
+ok 58 - landings are graded by the fall and the speed along the roof
+  ---
+  duration_ms: 0.244538
+  type: 'test'
+  ...
+# Subtest: each move the motor names is drawn by one set of poses
+ok 59 - each move the motor names is drawn by one set of poses
+  ---
+  duration_ms: 0.533462
+  type: 'test'
+  ...
+# Subtest: landings and flourishes are heard
+ok 60 - landings and flourishes are heard
+  ---
+  duration_ms: 26.461508
+  type: 'test'
+  ...
+# Subtest: pulled onto a perch she is in the crouch at once, with no breath in before it
+ok 61 - pulled onto a perch she is in the crouch at once, with no breath in before it
+  ---
+  duration_ms: 0.77294
+  type: 'test'
+  ...
+# Subtest: the shape held between two lines never freezes
+ok 62 - the shape held between two lines never freezes
+  ---
+  duration_ms: 3.863948
+  type: 'test'
+  ...
+# Subtest: the held shape is three-quarters on at the top and lies into a fast, flat flight
+ok 63 - the held shape is three-quarters on at the top and lies into a fast, flat flight
+  ---
+  duration_ms: 0.766552
+  type: 'test'
+  ...
+# Subtest: a leap off any tall roof is on ones within two seconds
+ok 64 - a leap off any tall roof is on ones within two seconds
+  ---
+  duration_ms: 7.629546
+  type: 'test'
+  ...
+# Subtest: walking, standing and slow swings stay on twos and never drop to threes
+ok 65 - walking, standing and slow swings stay on twos and never drop to threes
+  ---
+  duration_ms: 4.349468
+  type: 'test'
+  ...
+# Subtest: the speed of an ordinary swing keeps a run on ones but does not start one
+ok 66 - the speed of an ordinary swing keeps a run on ones but does not start one
+  ---
+  duration_ms: 7.308253
+  type: 'test'
+  ...
+# Subtest: touching the city costs flow at once
+ok 67 - touching the city costs flow at once
+  ---
+  duration_ms: 4.037292
+  type: 'test'
+  ...
+# Subtest: the rate has two thresholds and does not flicker between them
+ok 68 - the rate has two thresholds and does not flicker between them
+  ---
+  duration_ms: 7.638612
+  type: 'test'
+  ...
+# Subtest: a step up lands on a catch or a release
+ok 69 - a step up lands on a catch or a release
+  ---
+  duration_ms: 0.392972
+  type: 'test'
+  ...
+# Subtest: threes are for a wall or a hard fall, and for no more than the impact
+ok 70 - threes are for a wall or a hard fall, and for no more than the impact
+  ---
+  duration_ms: 3.202277
+  type: 'test'
+  ...
+# Subtest: flow drains on foot, faster standing still, and good moves add to it
+ok 71 - flow drains on foot, faster standing still, and good moves add to it
+  ---
+  duration_ms: 4.145378
+  type: 'test'
+  ...
+# Subtest: speed alone holds ones, and the peak has to be earned and kept
+ok 72 - speed alone holds ones, and the peak has to be earned and kept
+  ---
+  duration_ms: 4.674587
+  type: 'test'
+  ...
+# Subtest: the pose hold draws at the rate the flow asks for
+ok 73 - the pose hold draws at the rate the flow asks for
+  ---
+  duration_ms: 2.095318
+  type: 'test'
+  ...
+# Subtest: the drums come in with the peak, on the bar the score is playing
+ok 74 - the drums come in with the peak, on the bar the score is playing
+  ---
+  duration_ms: 41.399398
+  type: 'test'
+  ...
+# Subtest: the block is laid out by the std140 rules
+ok 75 - the block is laid out by the std140 rules
+  ---
+  duration_ms: 1.703455
+  type: 'test'
+  ...
+# Subtest: the block and the plain uniforms it replaces agree
+ok 76 - the block and the plain uniforms it replaces agree
+  ---
+  duration_ms: 0.849155
+  type: 'test'
+  ...
+# Subtest: a shader gives up its own declarations of the shared values and keeps the rest
+ok 77 - a shader gives up its own declarations of the shared values and keeps the rest
+  ---
+  duration_ms: 0.774045
+  type: 'test'
+  ...
+# Subtest: the textures that keep their own units are the ones every surface reads
+ok 78 - the textures that keep their own units are the ones every surface reads
+  ---
+  duration_ms: 0.361852
+  type: 'test'
+  ...
+# Subtest: without a graphics context the plain uniforms stay
+ok 79 - without a graphics context the plain uniforms stay
+  ---
+  duration_ms: 0.324643
+  type: 'test'
+  ...
+# Subtest: gamepad haptics pulse once per transition on catch, corner whip, launch, and hard landing
+ok 80 - gamepad haptics pulse once per transition on catch, corner whip, launch, and hard landing
+  ---
+  duration_ms: 1.489676
+  type: 'test'
+  ...
+# Subtest: gamepad haptics stay silent when keyboard/touch is active and never throw when unsupported
+ok 81 - gamepad haptics stay silent when keyboard/touch is active and never throw when unsupported
+  ---
+  duration_ms: 0.370136
+  type: 'test'
+  ...
+# Subtest: the page selects nothing and shows no callout or tap highlight
+ok 82 - the page selects nothing and shows no callout or tap highlight
+  ---
+  duration_ms: 1.164233
+  type: 'test'
+  ...
+# Subtest: fields and editable text still take text
+ok 83 - fields and editable text still take text
+  ---
+  duration_ms: 0.227792
+  type: 'test'
+  ...
+# Subtest: a long press is cancelled on the game, and left to fields and links
+ok 84 - a long press is cancelled on the game, and left to fields and links
+  ---
+  duration_ms: 1.544176
+  type: 'test'
+  ...
+# Subtest: pages and files at another address move home, path and query kept
+ok 85 - pages and files at another address move home, path and query kept
+  ---
+  duration_ms: 26.455147
+  type: 'test'
+  ...
+# Subtest: the home itself and a site without a home are served as before
+ok 86 - the home itself and a site without a home are served as before
+  ---
+  duration_ms: 3.080749
+  type: 'test'
+  ...
+# Subtest: what a game posts is answered where it arrives
+ok 87 - what a game posts is answered where it arrives
+  ---
+  duration_ms: 1.620584
+  type: 'test'
+  ...
+# Subtest: clampWidget constrains offset, scale and opacity safely
+ok 88 - clampWidget constrains offset, scale and opacity safely
+  ---
+  duration_ms: 1.406404
+  type: 'test'
+  ...
+# Subtest: normalizeHudLayout fills missing widgets cleanly
+ok 89 - normalizeHudLayout fills missing widgets cleanly
+  ---
+  duration_ms: 0.33582
+  type: 'test'
+  ...
+# Subtest: presets are valid, normalized and leftHand mirrors stick zone
+ok 90 - presets are valid, normalized and leftHand mirrors stick zone
+  ---
+  duration_ms: 1.390354
+  type: 'test'
+  ...
+# Subtest: separate landscape and portrait HUD profiles migrate and persist independently
+ok 91 - separate landscape and portrait HUD profiles migrate and persist independently
+  ---
+  duration_ms: 0.74411
+  type: 'test'
+  ...
+# Subtest: the lead heads for the mark, the shorter way round
+ok 92 - the lead heads for the mark, the shorter way round
+  ---
+  duration_ms: 1.182083
+  type: 'test'
+  ...
+# Subtest: coming up to a mark the lead opens toward the one after, and still flies through this one
+ok 93 - coming up to a mark the lead opens toward the one after, and still flies through this one
+  ---
+  duration_ms: 0.468355
+  type: 'test'
+  ...
+# Subtest: the turn is paced: eased away, capped, eased in, and never past the mark
+ok 94 - the turn is paced: eased away, capped, eased in, and never past the mark
+  ---
+  duration_ms: 0.703534
+  type: 'test'
+  ...
+# Subtest: a hand keeps the view for a moment, then the lead eases back
+ok 95 - a hand keeps the view for a moment, then the lead eases back
+  ---
+  duration_ms: 0.193895
+  type: 'test'
+  ...
+# Subtest: with a block in the way the lead goes round it, by the nearer side
+ok 96 - with a block in the way the lead goes round it, by the nearer side
+  ---
+  duration_ms: 0.373474
+  type: 'test'
+  ...
+# Subtest: the tilt holds the mark in its band, and is otherwise left alone
+ok 97 - the tilt holds the mark in its band, and is otherwise left alone
+  ---
+  duration_ms: 0.211407
+  type: 'test'
+  ...
+# Subtest: with the assist on, the view comes round to the mark with the stick held
+ok 98 - with the assist on, the view comes round to the mark with the stick held
+  ---
+  duration_ms: 27.248836
+  type: 'test'
+  ...
+# Subtest: with the assist off the stick held leaves the view where it is
+ok 99 - with the assist off the stick held leaves the view where it is
+  ---
+  duration_ms: 12.999378
+  type: 'test'
+  ...
+# Subtest: with the assist on and no race, the view comes round behind the flight
+ok 100 - with the assist on and no race, the view comes round behind the flight
+  ---
+  duration_ms: 29.494474
+  type: 'test'
+  ...
+# Subtest: a drag takes the view at once, keeps it, and the lead eases back after
+ok 101 - a drag takes the view at once, keeps it, and the lead eases back after
+  ---
+  duration_ms: 13.784086
+  type: 'test'
+  ...
+# Subtest: a turn to face the mark hands the view back to the lead
+ok 102 - a turn to face the mark hands the view back to the lead
+  ---
+  duration_ms: 1.903596
+  type: 'test'
+  ...
+# Subtest: a block between the player and the mark turns the lead down the street
+ok 103 - a block between the player and the mark turns the lead down the street
+  ---
+  duration_ms: 16.075694
+  type: 'test'
+  ...
+# Subtest: leading, the view tilts to a sphere high above or far below, and no further
+ok 104 - leading, the view tilts to a sphere high above or far below, and no further
+  ---
+  duration_ms: 18.742095
+  type: 'test'
+  ...
+# Subtest: on a wall the view is the climb's, and straight over the mark it is let go
+ok 105 - on a wall the view is the climb's, and straight over the mark it is let go
+  ---
+  duration_ms: 4.301179
+  type: 'test'
+  ...
+# Subtest: a race ring ahead and below stays inside the frame on a long fall
+ok 106 - a race ring ahead and below stays inside the frame on a long fall
+  ---
+  duration_ms: 108.484869
+  type: 'test'
+  ...
+# Subtest: a race column ahead stays on screen with the skyline through a dive
+ok 107 - a race column ahead stays on screen with the skyline through a dive
+  ---
+  duration_ms: 58.633834
+  type: 'test'
+  ...
+# Subtest: the race turns the eye only, and gives way to a hand on the view
+ok 108 - the race turns the eye only, and gives way to a hand on the view
+  ---
+  duration_ms: 64.045397
+  type: 'test'
+  ...
+# Subtest: a mark passed, changed or left far overhead moves the view gently
+ok 109 - a mark passed, changed or left far overhead moves the view gently
+  ---
+  duration_ms: 53.303066
+  type: 'test'
+  ...
+# Subtest: speed does not carry the eye away from the figure on a tall screen
+ok 110 - speed does not carry the eye away from the figure on a tall screen
+  ---
+  duration_ms: 9.817353
+  type: 'test'
+  ...
+# Subtest: a ring above the flight line tips the view up to it
+ok 111 - a ring above the flight line tips the view up to it
+  ---
+  duration_ms: 36.498711
+  type: 'test'
+  ...
+# Subtest: a ring to fly through shows over the figure on the way in
+ok 112 - a ring to fly through shows over the figure on the way in
+  ---
+  duration_ms: 15.772098
+  type: 'test'
+  ...
+# Subtest: past one ring, the next one far below comes out from behind the figure
+ok 113 - past one ring, the next one far below comes out from behind the figure
+  ---
+  duration_ms: 13.997001
+  type: 'test'
+  ...
+# Subtest: running off an edge over a mark far below, the eye does not lurch ahead of her
+ok 114 - running off an edge over a mark far below, the eye does not lurch ahead of her
+  ---
+  duration_ms: 6.89957
+  type: 'test'
+  ...
+# Subtest: hanging over a mark far below, the eye stays off a plan view
+ok 115 - hanging over a mark far below, the eye stays off a plan view
+  ---
+  duration_ms: 24.772436
+  type: 'test'
+  ...
+# Subtest: a mark far off and almost straight below shows under her shoes, not behind her
+ok 116 - a mark far off and almost straight below shows under her shoes, not behind her
+  ---
+  duration_ms: 14.947683
+  type: 'test'
+  ...
+# Subtest: past one ring, the next one off to the side is found by the player's own turn
+ok 117 - past one ring, the next one off to the side is found by the player's own turn
+  ---
+  duration_ms: 23.181947
+  type: 'test'
+  ...
+# Subtest: under a low deck the eye comes down with the figure
+ok 118 - under a low deck the eye comes down with the figure
+  ---
+  duration_ms: 53.42881
+  type: 'test'
+  ...
+# (node:9273) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: live: counts browsers in play in the last 75 seconds, once each
+ok 119 - live: counts browsers in play in the last 75 seconds, once each
+  ---
+  duration_ms: 26.508737
+  type: 'test'
+  ...
+# Subtest: live: one count per location every ten seconds, and never older than ten seconds
+ok 120 - live: one count per location every ten seconds, and never older than ten seconds
+  ---
+  duration_ms: 10.725022
+  type: 'test'
+  ...
+# Subtest: live: reads only the last moments through the play_recent index, and works without it
+ok 121 - live: reads only the last moments through the play_recent index, and works without it
+  ---
+  duration_ms: 16.248583
+  type: 'test'
+  ...
+# Subtest: live: no database, another method or a failing database
+ok 122 - live: no database, another method or a failing database
+  ---
+  duration_ms: 5.538806
+  type: 'test'
+  ...
+# Subtest: live: the Worker answers /play/live wherever it is asked, home or not
+ok 123 - live: the Worker answers /play/live wherever it is asked, home or not
+  ---
+  duration_ms: 1.29551
+  type: 'test'
+  ...
+# Subtest: pill: shown from 100 players, and read aloud as a way to the board
+ok 124 - pill: shown from 100 players, and read aloud as a way to the board
+  ---
+  duration_ms: 0.361508
+  type: 'test'
+  ...
+# Subtest: pill: the count, or nothing when it cannot be had
+ok 125 - pill: the count, or nothing when it cannot be had
+  ---
+  duration_ms: 1.22923
+  type: 'test'
+  ...
+# Subtest: pill: asks every thirty seconds while the tab is on show, and stops while it is hidden
+ok 126 - pill: asks every thirty seconds while the tab is on show, and stops while it is hidden
+  ---
+  duration_ms: 12.028621
+  type: 'test'
+  ...
+# Subtest: pill: folds a few seconds in, or sooner as the first-visit line goes or the race clock comes up
+ok 127 - pill: folds a few seconds in, or sooner as the first-visit line goes or the race clock comes up
+  ---
+  duration_ms: 0.60607
+  type: 'test'
+  ...
+# Subtest: gameplay gaits keep left/right toe-off aligned through both blend boundaries
+ok 128 - gameplay gaits keep left/right toe-off aligned through both blend boundaries
+  ---
+  duration_ms: 1.448949
+  type: 'test'
+  ...
+# Subtest: real motor + Rodin feet stay planted across walk, jog and Naruto paces
+ok 129 - real motor + Rodin feet stay planted across walk, jog and Naruto paces
+  ---
+  duration_ms: 200.283027
+  type: 'test'
+  ...
+# Subtest: tram motion is excluded from the step clock and advects the toe plant
+ok 130 - tram motion is excluded from the step clock and advects the toe plant
+  ---
+  duration_ms: 39.377373
+  type: 'test'
+  ...
+# Subtest: graded treads sample height at the boot rather than at the collision root
+ok 131 - graded treads sample height at the boot rather than at the collision root
+  ---
+  duration_ms: 26.035789
+  type: 'test'
+  ...
+# Subtest: real jumps, impacts, vaults, climbs and swim select traversal takes
+ok 132 - real jumps, impacts, vaults, climbs and swim select traversal takes
+  ---
+  duration_ms: 94.074977
+  type: 'test'
+  ...
+# Subtest: surge blends into ordinary air; AFK cycles and foot dance reaches its finish
+ok 133 - surge blends into ordinary air; AFK cycles and foot dance reaches its finish
+  ---
+  duration_ms: 122.174051
+  type: 'test'
+  ...
+# Subtest: releasing a sprint selects skid with a finite pose, then returns to idle
+ok 134 - releasing a sprint selects skid with a finite pose, then returns to idle
+  ---
+  duration_ms: 15.892678
+  type: 'test'
+  ...
+# Subtest: quality levels scale every effect and low machines start lower
+ok 135 - quality levels scale every effect and low machines start lower
+  ---
+  duration_ms: 3.15562
+  type: 'test'
+  ...
+# Subtest: no level lifts the shade or veils the far city
+ok 136 - no level lifts the shade or veils the far city
+  ---
+  duration_ms: 0.839239
+  type: 'test'
+  ...
+# Subtest: one gain can be changed alone and the base rendering turns the print off
+ok 137 - one gain can be changed alone and the base rendering turns the print off
+  ---
+  duration_ms: 1.463349
+  type: 'test'
+  ...
+# Subtest: the layered air carries its gain and the hour of the day
+ok 138 - the layered air carries its gain and the hour of the day
+  ---
+  duration_ms: 0.328341
+  type: 'test'
+  ...
+# Subtest: a shaft of light adds its colour and marks only the scenery behind it
+ok 139 - a shaft of light adds its colour and marks only the scenery behind it
+  ---
+  duration_ms: 0.620315
+  type: 'test'
+  ...
+# Subtest: a flourish lands on the screen, ages and ends
+ok 140 - a flourish lands on the screen, ages and ends
+  ---
+  duration_ms: 0.427308
+  type: 'test'
+  ...
+# Subtest: a hard landing draws its frame, then holds it
+ok 141 - a hard landing draws its frame, then holds it
+  ---
+  duration_ms: 0.777761
+  type: 'test'
+  ...
+# Subtest: the hold lasts a fixed time, so a slow screen holds fewer frames
+ok 142 - the hold lasts a fixed time, so a slow screen holds fewer frames
+  ---
+  duration_ms: 0.349176
+  type: 'test'
+  ...
+# Subtest: a reset drops the hold and every accent in flight
+ok 143 - a reset drops the hold and every accent in flight
+  ---
+  duration_ms: 0.532762
+  type: 'test'
+  ...
+# Subtest: racing pace draws fainter speed strokes than a dive and a slower swing none
+ok 144 - racing pace draws fainter speed strokes than a dive and a slower swing none
+  ---
+  duration_ms: 1.549923
+  type: 'test'
+  ...
+# Subtest: a run at its peak draws the speed strokes at any pace, above pace alone and below a dive
+ok 145 - a run at its peak draws the speed strokes at any pace, above pace alone and below a dive
+  ---
+  duration_ms: 2.502634
+  type: 'test'
+  ...
+# Subtest: the player sets off the accents unless the game takes them over
+ok 146 - the player sets off the accents unless the game takes them over
+  ---
+  duration_ms: 0.380863
+  type: 'test'
+  ...
+# Subtest: the print is shed as the picture shrinks and returns as it grows back
+ok 147 - the print is shed as the picture shrinks and returns as it grows back
+  ---
+  duration_ms: 0.292292
+  type: 'test'
+  ...
+# Subtest: river masts stand clear of the boat lanes and the air tram
+ok 148 - river masts stand clear of the boat lanes and the air tram
+  ---
+  duration_ms: 0.956056
+  type: 'test'
+  ...
+# Subtest: every hawser hangs well above the water and joins near neighbours
+ok 149 - every hawser hangs well above the water and joins near neighbours
+  ---
+  duration_ms: 0.425098
+  type: 'test'
+  ...
+# Subtest: the pause card contains Resume, 5 core actions, warp strip, and settings in order
+ok 150 - the pause card contains Resume, 5 core actions, warp strip, and settings in order
+  ---
+  duration_ms: 2.034773
+  type: 'test'
+  ...
+# Subtest: each setting is a labelled Persian switch or choice that shows its state
+ok 151 - each setting is a labelled Persian switch or choice that shows its state
+  ---
+  duration_ms: 1.067663
+  type: 'test'
+  ...
+# Subtest: a setting is one entry in the list
+ok 152 - a setting is one entry in the list
+  ---
+  duration_ms: 0.426002
+  type: 'test'
+  ...
+# Subtest: each setting shows only to the players it is for, where the device can do it
+ok 153 - each setting shows only to the players it is for, where the device can do it
+  ---
+  duration_ms: 0.54336
+  type: 'test'
+  ...
+# Subtest: the settings icons are circular discs of equal width and height
+ok 154 - the settings icons are circular discs of equal width and height
+  ---
+  duration_ms: 0.414704
+  type: 'test'
+  ...
+# Subtest: the menu includes Persian warp controls and HUD editor entry
+ok 155 - the menu includes Persian warp controls and HUD editor entry
+  ---
+  duration_ms: 0.165742
+  type: 'test'
+  ...
+# Subtest: roofs fall in bands of height above the street
+ok 156 - roofs fall in bands of height above the street
+  ---
+  duration_ms: 1.381372
+  type: 'test'
+  ...
+# Subtest: footprints keep standing blocks, lowest first, with their height above the street
+ok 157 - footprints keep standing blocks, lowest first, with their height above the street
+  ---
+  duration_ms: 0.604007
+  type: 'test'
+  ...
+# Subtest: the map in free roam keeps the plan, the player and north, and no checkpoint
+ok 158 - the map in free roam keeps the plan, the player and north, and no checkpoint
+  ---
+  duration_ms: 39.500202
+  type: 'test'
+  ...
+# Subtest: TRMOCP01 bank contains all curated slots and the two supplemental gaits with valid unit quats
+ok 159 - TRMOCP01 bank contains all curated slots and the two supplemental gaits with valid unit quats
+  ---
+  duration_ms: 34.639679
+  type: 'test'
+  ...
+# Subtest: words: short lists of lower-case words, the anywhere ones long enough to be safe
+ok 160 - words: short lists of lower-case words, the anywhere ones long enough to be safe
+  ---
+  duration_ms: 2.108389
+  type: 'test'
+  ...
+# Subtest: words: each one is refused alone, in caps, stretched and inside a longer name as a word
+ok 161 - words: each one is refused alone, in caps, stretched and inside a longer name as a word
+  ---
+  duration_ms: 15.618183
+  type: 'test'
+  ...
+# Subtest: names: swear words as a whole name or a word of one, through leetspeak and separators
+ok 162 - names: swear words as a whole name or a word of one, through leetspeak and separators
+  ---
+  duration_ms: 1.307678
+  type: 'test'
+  ...
+# Subtest: names: slurs and hate terms are refused anywhere, even run into other words
+ok 163 - names: slurs and hate terms are refused anywhere, even run into other words
+  ---
+  duration_ms: 0.596994
+  type: 'test'
+  ...
+# Subtest: names: words no real name holds are refused inside a word, and v reads as u
+ok 164 - names: words no real name holds are refused inside a word, and v reads as u
+  ---
+  duration_ms: 0.588621
+  type: 'test'
+  ...
+# Subtest: names: a spared real word stays only at the start of a word, and what follows is still checked
+ok 165 - names: a spared real word stays only at the start of a word, and what follows is still checked
+  ---
+  duration_ms: 4.978175
+  type: 'test'
+  ...
+# Subtest: names: v read as u leaves real names with a v alone
+ok 166 - names: v read as u leaves real names with a v alone
+  ---
+  duration_ms: 0.588986
+  type: 'test'
+  ...
+# Subtest: names: real names and words that hold a short bad word stay fine
+ok 167 - names: real names and words that hold a short bad word stay fine
+  ---
+  duration_ms: 1.617616
+  type: 'test'
+  ...
+# Subtest: names: today's board names all stay
+ok 168 - names: today's board names all stay
+  ---
+  duration_ms: 1.607205
+  type: 'test'
+  ...
+# Subtest: names: every name the game suggests passes
+ok 169 - names: every name the game suggests passes
+  ---
+  duration_ms: 24.985656
+  type: 'test'
+  ...
+# Subtest: names: a refused word asks for another name
+ok 170 - names: a refused word asks for another name
+  ---
+  duration_ms: 0.323458
+  type: 'test'
+  ...
+# Subtest: thermal wind updrafts are placed in safe finite air volumes
+ok 171 - thermal wind updrafts are placed in safe finite air volumes
+  ---
+  duration_ms: 0.998787
+  type: 'test'
+  ...
+# Subtest: photo challenge spots cover core city skyline viewpoints
+ok 172 - photo challenge spots cover core city skyline viewpoints
+  ---
+  duration_ms: 0.20365
+  type: 'test'
+  ...
+# Subtest: Tehran neon signage localization maps common labels to Persian
+ok 173 - Tehran neon signage localization maps common labels to Persian
+  ---
+  duration_ms: 1.508826
+  type: 'test'
+  ...
+# Subtest: meshes keep their shared geometry and materials, and their draw order
+ok 174 - meshes keep their shared geometry and materials, and their draw order
+  ---
+  duration_ms: 6.137344
+  type: 'test'
+  ...
+# Subtest: shared objects travel by name
+ok 175 - shared objects travel by name
+  ---
+  duration_ms: 0.667017
+  type: 'test'
+  ...
+# Subtest: plain data, maps and sets come back whole
+ok 176 - plain data, maps and sets come back whole
+  ---
+  duration_ms: 0.312768
+  type: 'test'
+  ...
+# Subtest: a function or a foreign instance cannot be sent
+ok 177 - a function or a foreign instance cannot be sent
+  ---
+  duration_ms: 0.916819
+  type: 'test'
+  ...
+# Subtest: faText localizes rail stations, freight yard, spaced lettering, fares, and Tehran streets without Latin leaks
+ok 178 - faText localizes rail stations, freight yard, spaced lettering, fares, and Tehran streets without Latin leaks
+  ---
+  duration_ms: 4.084911
+  type: 'test'
+  ...
+# Subtest: no raw cursive English SVG paths or 3D Latin stroke-alphabet tables remain in patched sign painters
+ok 179 - no raw cursive English SVG paths or 3D Latin stroke-alphabet tables remain in patched sign painters
+  ---
+  duration_ms: 0.472624
+  type: 'test'
+  ...
+# Subtest: mixed digit sets and already-localized signs keep their joined wording
+ok 180 - mixed digit sets and already-localized signs keep their joined wording
+  ---
+  duration_ms: 0.177878
+  type: 'test'
+  ...
+# Subtest: ink tracing keeps a separate dot and a transparent counter
+ok 181 - ink tracing keeps a separate dot and a transparent counter
+  ---
+  duration_ms: 0.799225
+  type: 'test'
+  ...
+# Subtest: a fast device stays at full quality and never resizes
+ok 182 - a fast device stays at full quality and never resizes
+  ---
+  duration_ms: 6.326099
+  type: 'test'
+  ...
+# Subtest: a fill-bound device trades resolution, then features, for frame rate
+ok 183 - a fill-bound device trades resolution, then features, for frame rate
+  ---
+  duration_ms: 11.6796
+  type: 'test'
+  ...
+# Subtest: a display capped at 30 Hz is given full quality back
+ok 184 - a display capped at 30 Hz is given full quality back
+  ---
+  duration_ms: 4.771214
+  type: 'test'
+  ...
+# Subtest: a frame bound by the main thread keeps its resolution
+ok 185 - a frame bound by the main thread keeps its resolution
+  ---
+  duration_ms: 5.022243
+  type: 'test'
+  ...
+# Subtest: a phone-class device starts lean and can go bare, not above lean
+ok 186 - a phone-class device starts lean and can go bare, not above lean
+  ---
+  duration_ms: 4.813962
+  type: 'test'
+  ...
+# Subtest: quality comes back after a heavy stretch, with growing patience
+ok 187 - quality comes back after a heavy stretch, with growing patience
+  ---
+  duration_ms: 2.227313
+  type: 'test'
+  ...
+# Subtest: a level that cannot hold is retried less and less often
+ok 188 - a level that cannot hold is retried less and less often
+  ---
+  duration_ms: 7.512526
+  type: 'test'
+  ...
+# Subtest: fixed modes pin the level and the pixel budget
+ok 189 - fixed modes pin the level and the pixel budget
+  ---
+  duration_ms: 1.007608
+  type: 'test'
+  ...
+# Subtest: a device bound by its main thread sheds detail and keeps its shading
+ok 190 - a device bound by its main thread sheds detail and keeps its shading
+  ---
+  duration_ms: 9.417256
+  type: 'test'
+  ...
+# Subtest: High keeps full detail, and Low may shed it
+ok 191 - High keeps full detail, and Low may shed it
+  ---
+  duration_ms: 0.495336
+  type: 'test'
+  ...
+# Subtest: a held effort stays put for measurements
+ok 192 - a held effort stays put for measurements
+  ---
+  duration_ms: 0.240152
+  type: 'test'
+  ...
+# (node:9358) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: names: length, letters, folding and tidy typing
+ok 193 - names: length, letters, folding and tidy typing
+  ---
+  duration_ms: 13.045747
+  type: 'test'
+  ...
+# Subtest: names: blocklist sees through case, repeats, leetspeak and separators
+ok 194 - names: blocklist sees through case, repeats, leetspeak and separators
+  ---
+  duration_ms: 1.383144
+  type: 'test'
+  ...
+# Subtest: without a database every route answers 204 and stores nothing
+ok 195 - without a database every route answers 204 and stores nothing
+  ---
+  duration_ms: 22.226488
+  type: 'test'
+  ...
+# Subtest: a finished run goes on both boards with its rank, once
+ok 196 - a finished run goes on both boards with its rank, once
+  ---
+  duration_ms: 28.322633
+  type: 'test'
+  ...
+# Subtest: a better time replaces the entry, a slower one only updates the name
+ok 197 - a better time replaces the entry, a slower one only updates the name
+  ---
+  duration_ms: 13.744109
+  type: 'test'
+  ...
+# Subtest: ranks count faster entries, the top is capped at fifty and ties keep their order
+ok 198 - ranks count faster entries, the top is capped at fifty and ties keep their order
+  ---
+  duration_ms: 115.441498
+  type: 'test'
+  ...
+# Subtest: the board shows each name once, at its best time, and ranks count names
+ok 199 - the board shows each name once, at its best time, and ranks count names
+  ---
+  duration_ms: 13.341572
+  type: 'test'
+  ...
+# Subtest: a hidden row leaves its name's other rows, and a tie goes to the time set first
+ok 200 - a hidden row leaves its name's other rows, and a tie goes to the time set first
+  ---
+  duration_ms: 17.284094
+  type: 'test'
+  ...
+# Subtest: the list is fifty names however many browsers share them, and a time beyond it counts names
+ok 201 - the list is fifty names however many browsers share them, and a time beyond it counts names
+  ---
+  duration_ms: 5.706256
+  type: 'test'
+  ...
+# Subtest: each board says how many names it holds, as it lists them
+ok 202 - each board says how many names it holds, as it lists them
+  ---
+  duration_ms: 5.701091
+  type: 'test'
+  ...
+# Subtest: the count is kept with the shared lists, and lists cached without one are read again
+ok 203 - the count is kept with the shared lists, and lists cached without one are read again
+  ---
+  duration_ms: 4.350299
+  type: 'test'
+  ...
+# Subtest: the count reads as the top of the board, or every name when they all fit
+ok 204 - the count reads as the top of the board, or every name when they all fit
+  ---
+  duration_ms: 0.354187
+  type: 'test'
+  ...
+# Subtest: the board says how many browsers have started a race, as last counted on the schedule
+ok 205 - the board says how many browsers have started a race, as last counted on the schedule
+  ---
+  duration_ms: 16.247895
+  type: 'test'
+  ...
+# Subtest: the count rides with the shared lists, and the board stands without it
+ok 206 - the count rides with the shared lists, and the board stands without it
+  ---
+  duration_ms: 6.128964
+  type: 'test'
+  ...
+# Subtest: the Worker recounts on its schedule, and does nothing without a database
+ok 207 - the Worker recounts on its schedule, and does nothing without a database
+  ---
+  duration_ms: 4.258426
+  type: 'test'
+  ...
+# Subtest: the line reads out of every player who has started a race, never fewer than the board holds
+ok 208 - the line reads out of every player who has started a race, never fewer than the board holds
+  ---
+  duration_ms: 0.306225
+  type: 'test'
+  ...
+# Subtest: the results card says out of how many, only when the server says
+ok 209 - the results card says out of how many, only when the server says
+  ---
+  duration_ms: 0.132194
+  type: 'test'
+  ...
+# Subtest: hidden entries and banned names or browsers never show
+ok 210 - hidden entries and banned names or browsers never show
+  ---
+  duration_ms: 16.014129
+  type: 'test'
+  ...
+# Subtest: a reserved name is refused unless the database lists the player for it
+ok 211 - a reserved name is refused unless the database lists the player for it
+  ---
+  duration_ms: 28.291851
+  type: 'test'
+  ...
+# Subtest: a refused word keeps the run: the same run goes on under another name
+ok 212 - a refused word keeps the run: the same run goes on under another name
+  ---
+  duration_ms: 5.644517
+  type: 'test'
+  ...
+# Subtest: a run must have the shape of a run, and its ticket must be this board's
+ok 213 - a run must have the shape of a run, and its ticket must be this board's
+  ---
+  duration_ms: 14.077848
+  type: 'test'
+  ...
+# Subtest: every genuine run goes on the board: novice, expert, sloppy, slow phone, long wait, first-timer
+ok 214 - every genuine run goes on the board: novice, expert, sloppy, slow phone, long wait, first-timer
+  ---
+  duration_ms: 15.138425
+  type: 'test'
+  ...
+# Subtest: one browser cannot post in a burst, with or without the rate limiter binding
+ok 215 - one browser cannot post in a burst, with or without the rate limiter binding
+  ---
+  duration_ms: 8.987619
+  type: 'test'
+  ...
+# Subtest: a player can rename their entries, within the same rules
+ok 216 - a player can rename their entries, within the same rules
+  ---
+  duration_ms: 6.226374
+  type: 'test'
+  ...
+# Subtest: board reads share a short edge cache, and only a time beyond the list is counted
+ok 217 - board reads share a short edge cache, and only a time beyond the list is counted
+  ---
+  duration_ms: 4.242402
+  type: 'test'
+  ...
+# Subtest: play counts take every ring start, finish and share, and an older database still takes them
+ok 218 - play counts take every ring start, finish and share, and an older database still takes them
+  ---
+  duration_ms: 5.047458
+  type: 'test'
+  ...
+# Subtest: the board keeps its key when the movement changes, and so do the floors
+ok 219 - the board keeps its key when the movement changes, and so do the floors
+  ---
+  duration_ms: 2.206554
+  type: 'test'
+  ...
+# Subtest: a run records the physics it was set on, and keeps the board without it
+ok 220 - a run records the physics it was set on, and keeps the board without it
+  ---
+  duration_ms: 34.212235
+  type: 'test'
+  ...
+# Subtest: only a missing physics column falls back; any other failure answers busy
+ok 221 - only a missing physics column falls back; any other failure answers busy
+  ---
+  duration_ms: 2.618501
+  type: 'test'
+  ...
+# Subtest: boards and tickets made before a physics change still work after it
+ok 222 - boards and tickets made before a physics change still work after it
+  ---
+  duration_ms: 4.559578
+  type: 'test'
+  ...
+# Subtest: the game shows the all-time board
+ok 223 - the game shows the all-time board
+  ---
+  duration_ms: 4.660351
+  type: 'test'
+  ...
+# Subtest: roam: after a finish and free roam, nothing of the course is left until a restart
+ok 224 - roam: after a finish and free roam, nothing of the course is left until a restart
+  ---
+  duration_ms: 3.591334
+  type: 'test'
+  ...
+# Subtest: roam: facing the course turns nothing when there is no course
+ok 225 - roam: facing the course turns nothing when there is no course
+  ---
+  duration_ms: 29.931285
+  type: 'test'
+  ...
+# Subtest: the score loops on a bar line, and eight bars of overdub divide it
+ok 226 - the score loops on a bar line, and eight bars of overdub divide it
+  ---
+  duration_ms: 5.015814
+  type: 'test'
+  ...
+# Subtest: every bass note is one the checkpoint bells can ring over
+ok 227 - every bass note is one the checkpoint bells can ring over
+  ---
+  duration_ms: 6.964757
+  type: 'test'
+  ...
+# Subtest: the overdubs are eight bars long and leave headroom
+ok 228 - the overdubs are eight bars long and leave headroom
+  ---
+  duration_ms: 803.290682
+  type: 'test'
+  ...
+# Subtest: the score makes way for the quartet, which keeps its own time
+ok 229 - the score makes way for the quartet, which keeps its own time
+  ---
+  duration_ms: 0.711043
+  type: 'test'
+  ...
+# Subtest: the drums join the score where the audio clock has it
+ok 230 - the drums join the score where the audio clock has it
+  ---
+  duration_ms: 46.253488
+  type: 'test'
+  ...
+# Subtest: the main page must always be frameable by X
+ok 231 - the main page must always be frameable by X
+  ---
+  duration_ms: 38.705
+  type: 'test'
+  ...
+# Subtest: nothing else may be framed
+ok 232 - nothing else may be framed
+  ---
+  duration_ms: 4.759112
+  type: 'test'
+  ...
+# Subtest: the page is revalidated
+ok 233 - the page is revalidated
+  ---
+  duration_ms: 0.889763
+  type: 'test'
+  ...
+# Subtest: icons, manifest and share image have their types and caches
+ok 234 - icons, manifest and share image have their types and caches
+  ---
+  duration_ms: 3.335197
+  type: 'test'
+  ...
+# Subtest: everything else is still missing
+ok 235 - everything else is still missing
+  ---
+  duration_ms: 1.953825
+  type: 'test'
+  ...
+# Subtest: the form checks the address before sending: trimmed, lower case, and plainly an address
+ok 236 - the form checks the address before sending: trimmed, lower case, and plainly an address
+  ---
+  duration_ms: 1.154468
+  type: 'test'
+  ...
+# Subtest: the body has exactly the address, where it was entered, the play ID when there is one, and the hidden field
+ok 237 - the body has exactly the address, where it was entered, the play ID when there is one, and the hidden field
+  ---
+  duration_ms: 3.462792
+  type: 'test'
+  ...
+# Subtest: each answer has its own words, and nothing else gets more than the general one
+ok 238 - each answer has its own words, and nothing else gets more than the general one
+  ---
+  duration_ms: 25.333072
+  type: 'test'
+  ...
+# Subtest: a sign-up is remembered in one key, and the play ID is read but never made
+ok 239 - a sign-up is remembered in one key, and the play ID is read but never made
+  ---
+  duration_ms: 0.483429
+  type: 'test'
+  ...
+# Subtest: the form is built in only with SIGNUP=on, and only then is there an address to post to
+ok 240 - the form is built in only with SIGNUP=on, and only then is there an address to post to
+  ---
+  duration_ms: 0.636748
+  type: 'test'
+  ...
+# Subtest: sound starts on, and one switch turns it off and on, kept in one setting
+ok 241 - sound starts on, and one switch turns it off and on, kept in one setting
+  ---
+  duration_ms: 9.244801
+  type: 'test'
+  ...
+# Subtest: a browser that muted the sound or the music starts muted
+ok 242 - a browser that muted the sound or the music starts muted
+  ---
+  duration_ms: 0.466537
+  type: 'test'
+  ...
+# Subtest: summit robots, including their recoil, stay on the real 460 m deck
+ok 243 - summit robots, including their recoil, stay on the real 460 m deck
+  ---
+  duration_ms: 18.816305
+  type: 'test'
+  ...
+# Subtest: sparring is opt-in and a normal melee contact can score only one target
+ok 244 - sparring is opt-in and a normal melee contact can score only one target
+  ---
+  duration_ms: 12.803271
+  type: 'test'
+  ...
+# Subtest: timed parry is distinct from guarding, and the next contact cashes in the counter once
+ok 245 - timed parry is distinct from guarding, and the next contact cashes in the counter once
+  ---
+  duration_ms: 3.460222
+  type: 'test'
+  ...
+# Subtest: an early guard blocks without a counter; a missed defense drops the running combo
+ok 246 - an early guard blocks without a counter; a missed defense drops the running combo
+  ---
+  duration_ms: 8.418707
+  type: 'test'
+  ...
+# Subtest: the spin finisher sweeps the arena once, with KO, respawn and combo expiry
+ok 247 - the spin finisher sweeps the arena once, with KO, respawn and combo expiry
+  ---
+  duration_ms: 9.784275
+  type: 'test'
+  ...
+# Subtest: bullet-time dive can launch the motor from a real support and land again
+ok 248 - bullet-time dive can launch the motor from a real support and land again
+  ---
+  duration_ms: 7.798498
+  type: 'test'
+  ...
+# Subtest: accepted strikes play the curated attack windows; a preview never owns a damage profile
+ok 249 - accepted strikes play the curated attack windows; a preview never owns a damage profile
+  ---
+  duration_ms: 38.559272
+  type: 'test'
+  ...
+# Subtest: the Persian move catalog and the style rank ladder are complete
+ok 250 - the Persian move catalog and the style rank ladder are complete
+  ---
+  duration_ms: 0.525841
+  type: 'test'
+  ...
+# Subtest: each flip takes between half a second and eight tenths
+ok 251 - each flip takes between half a second and eight tenths
+  ---
+  duration_ms: 0.909019
+  type: 'test'
+  ...
+# Subtest: the front flip and the back flip go round opposite ways
+ok 252 - the front flip and the back flip go round opposite ways
+  ---
+  duration_ms: 0.185377
+  type: 'test'
+  ...
+# Subtest: a flip starts only with the air to finish it
+ok 253 - a flip starts only with the air to finish it
+  ---
+  duration_ms: 0.227076
+  type: 'test'
+  ...
+# Subtest: Vibration off silences the gamepad, and on lets it rumble
+ok 254 - Vibration off silences the gamepad, and on lets it rumble
+  ---
+  duration_ms: 1.247795
+  type: 'test'
+  ...
+# Subtest: the menu asks the pad whether it can rumble
+ok 255 - the menu asks the pad whether it can rumble
+  ---
+  duration_ms: 0.356344
+  type: 'test'
+  ...
+# (node:9428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: the client sends each stage once, with the load time and failures
+ok 256 - the client sends each stage once, with the load time and failures
+  ---
+  duration_ms: 29.352212
+  type: 'test'
+  ...
+# Subtest: a page left while loading sends what it reached
+ok 257 - a page left while loading sends what it reached
+  ---
+  duration_ms: 0.501388
+  type: 'test'
+  ...
+# Subtest: messages lose addresses, queries and non-printable text
+ok 258 - messages lose addresses, queries and non-printable text
+  ---
+  duration_ms: 0.33372
+  type: 'test'
+  ...
+# Subtest: GPU names reduce to a family
+ok 259 - GPU names reduce to a family
+  ---
+  duration_ms: 0.487144
+  type: 'test'
+  ...
+# Subtest: the Worker keeps tallies only
+ok 260 - the Worker keeps tallies only
+  ---
+  duration_ms: 3.382436
+  type: 'test'
+  ...
+# Subtest: the Worker refuses anything else
+ok 261 - the Worker refuses anything else
+  ---
+  duration_ms: 5.578772
+  type: 'test'
+  ...
+# Subtest: a flood of invented messages is capped, and old days are swept
+ok 262 - a flood of invented messages is capped, and old days are swept
+  ---
+  duration_ms: 113.940871
+  type: 'test'
+  ...
+# Subtest: the inland quarter can be entered between its outer avenues
+ok 263 - the inland quarter can be entered between its outer avenues
+  ---
+  duration_ms: 8.992086
+  type: 'test'
+  ...
+# Subtest: the old far edge still holds beside the inland quarter
+ok 264 - the old far edge still holds beside the inland quarter
+  ---
+  duration_ms: 7.202209
+  type: 'test'
+  ...
+# Subtest: the mills open the inland quarter out to the western edge
+ok 265 - the mills open the inland quarter out to the western edge
+  ---
+  duration_ms: 7.851636
+  type: 'test'
+  ...
+# Subtest: the inland quarter is closed on both sides
+ok 266 - the inland quarter is closed on both sides
+  ---
+  duration_ms: 1.497621
+  type: 'test'
+  ...
+# Subtest: a diagonal into the inner corner cannot slip around it
+ok 267 - a diagonal into the inner corner cannot slip around it
+  ---
+  duration_ms: 2.347024
+  type: 'test'
+  ...
+# Subtest: the western corner of the old edge and the mills holds
+ok 268 - the western corner of the old edge and the mills holds
+  ---
+  duration_ms: 2.14832
+  type: 'test'
+  ...
+# Subtest: you can come back out of the inland quarter and across the city
+ok 269 - you can come back out of the inland quarter and across the city
+  ---
+  duration_ms: 1.445513
+  type: 'test'
+  ...
+# Subtest: the smaller cities keep their limits
+ok 270 - the smaller cities keep their limits
+  ---
+  duration_ms: 0.579326
+  type: 'test'
+  ...
+1..270
+# tests 270
+# suites 0
+# pass 270
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7256.946469

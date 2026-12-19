@@ -1,0 +1,22 @@
+novice: left at ring 0/17, stopped at 71,280,190 (سقوط از قله -, فراز رودخانه -, بام‌های غرب -, قلب کلان‌شهر -, پل بزرگ -)
+  splits 
+  after the drop: 0% of the time under 70 m, 0 m above the ground on average
+  moves none
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: novice did not finish: it stopped at ring 0
+
+'left' !== 'done'
+
+    at file:///home/user/Tartan/test/course.mjs:178:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'left',
+  expected: 'done',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

@@ -1,0 +1,18 @@
+35.9s Link preview tags, share image, icons and the framed poster passed
+78.2s desktop ready 1 scene blocks /assets/index-627f0af7.js
+105.3s Summit start and pause menu passed
+156.7s Start ring, two rings by keyboard, timer, pause and restart passed
+156.7s Both MP3s decoded and playing from the first key
+177.5s Fullscreen entered and exited
+196.3s Pause, mute and visual options passed
+230.1s Walk, default, sprint in m/s 2.54 7.53 16.56
+276.2s Jump, dive, right-drag orbit and wheel zoom passed
+280.5s Pointer lock skipped by TARTAN_SKIP_POINTER_LOCK
+288.3s desktop passed locally SHA-256 627f0af7fa6936d04903febf4080b5bcd85a0a8cf193bea04f1da875bf04b84a
+355.4s touch ready 1 scene blocks /assets/index-627f0af7.js
+372.6s Summit start and pause menu passed
+453.1s Two-thumb run and swing, jump, dive, pause and reset passed
+536.7s Touch zip and corner flick passed in portrait
+693.0s Touch zip and corner flick passed in landscape
+715.0s Touch orbit, pinch, rotation and race controls passed
+718.8s touch passed locally SHA-256 627f0af7fa6936d04903febf4080b5bcd85a0a8cf193bea04f1da875bf04b84a

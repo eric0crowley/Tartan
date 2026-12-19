@@ -1,0 +1,1335 @@
+/* «تارتن: طلوعی جدید» — Mobile-dedicated global styling */
+:root {
+  --tartan-bg: #141129;
+  --tartan-teal: #46e0d4;
+  --tartan-teal-dim: #1c8588;
+  --tartan-gold: #ffd166;
+  --tartan-peach: #ff9c6e;
+  --tartan-glass: rgba(16, 19, 38, 0.72);
+  --tartan-border: rgba(70, 224, 212, 0.28);
+  --tartan-text: #f5f2ff;
+  --tartan-muted: #bfb8d4;
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html,dialog {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+a,img,svg {
+  -webkit-user-drag: none;
+}
+
+input,textarea,[contenteditable]:not([contenteditable="false"]) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--tartan-bg);
+  color: var(--tartan-text);
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Loading & Dawn Splash */
+#dawn {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 3vh, 26px);
+  padding: env(safe-area-inset-top, 16px) env(safe-area-inset-right, 20px) env(safe-area-inset-bottom, 20px) env(safe-area-inset-left, 20px);
+  background: radial-gradient(circle at 50% 42%, #291c45 0%, #141129 68%, #0c0a1a 100%);
+  color: var(--tartan-text);
+  text-align: center;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#dawn[hidden], #tartan-main-menu[hidden], #tartan-loading[hidden] {
+  display: none !important;
+}
+
+#dawn.ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dawn-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dawn-title {
+  margin: 0;
+  font-size: clamp(38px, 9vw, 62px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff5dc 0%, #46e0d4 52%, #ffd166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(70, 224, 212, 0.25));
+}
+
+.dawn-sub {
+  margin: 0;
+  font-size: clamp(15px, 3.8vw, 20px);
+  font-weight: 600;
+  color: var(--tartan-gold);
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+
+#dawn-progress {
+  width: min(74vw, 310px);
+  overflow: visible;
+}
+
+#dawn-progress .progress {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: scaleX(var(--fraction, 0));
+  transition: transform .18s ease-out;
+}
+
+#dawn-progress .sun {
+  animation: sunrise 2.4s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes sunrise {
+  from { transform: translateY(34px); opacity: 0.3; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+#dawn-message {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tartan-muted);
+  min-height: 1.4em;
+}
+
+#dawn.error #dawn-progress { opacity: 0.3; }
+#dawn button {
+  font: 700 15px/1 'Vazirmatn', sans-serif;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--tartan-teal), #2bb6c2);
+  color: #0b1622;
+  cursor: pointer;
+  padding: 12px 28px;
+  box-shadow: 0 8px 24px rgba(70, 224, 212, 0.32);
+}
+
+/* Mobile-First Title Screen (floats transparently over the live 3D dawn city!) */
+#tartan-title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding:
+    calc(env(safe-area-inset-top, 16px) + 22px)
+    calc(env(safe-area-inset-right, 18px) + 12px)
+    calc(env(safe-area-inset-bottom, 18px) + 18px)
+    calc(env(safe-area-inset-left, 18px) + 12px);
+  background: linear-gradient(180deg, rgba(16, 13, 34, 0.45) 0%, rgba(16, 13, 34, 0.08) 42%, rgba(12, 10, 26, 0.72) 100%);
+  transition: opacity .35s ease, transform .35s ease;
+  direction: rtl;
+}
+
+#tartan-title-overlay.hide {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.title-top {
+  text-align: center;
+  text-shadow: 0 6px 28px rgba(10, 8, 24, 0.85);
+}
+
+.title-top .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: rgba(16, 19, 38, 0.65);
+  border: 1px solid var(--tartan-border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tartan-teal);
+  backdrop-filter: blur(8px);
+}
+
+.title-top h1 {
+  margin: 0;
+  font-size: clamp(42px, 11vw, 68px);
+  font-weight: 900;
+  line-height: 1.02;
+  background: linear-gradient(135deg, #fff6df 0%, #46e0d4 58%, #ffd166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-top p {
+  margin: 4px 0 0;
+  font-size: clamp(14px, 3.8vw, 18px);
+  font-weight: 700;
+  color: #ffe3b0;
+}
+
+.title-bottom {
+  width: min(92vw, 390px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.title-suits {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.title-suit-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+
+.title-suit-dot[aria-pressed="true"] {
+  border-color: var(--tartan-gold);
+  transform: scale(1.16);
+  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.28), 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.title-cta {
+  height: 54px;
+  border: none;
+  border-radius: 16px;
+  font: 800 17px/1 'Vazirmatn', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+  transition: transform .12s ease, filter .15s ease;
+}
+
+.title-cta:active { transform: scale(0.96); }
+
+.title-cta.primary {
+  background: linear-gradient(135deg, #46e0d4 0%, #24b3c4 100%);
+  color: #0b1624;
+  box-shadow: 0 10px 28px rgba(70, 224, 212, 0.38);
+}
+
+.title-cta.secondary {
+  height: 46px;
+  background: rgba(16, 19, 38, 0.72);
+  color: #fff2d6;
+  border: 1px solid rgba(255, 209, 102, 0.42);
+  backdrop-filter: blur(10px);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.title-hint {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(235, 232, 248, 0.78);
+}
+
+/* Mobile-First Top Speed & Best Combo HUD */
+#tartan-hud {
+  position: fixed;
+  z-index: 6;
+  top: calc(env(safe-area-inset-top, 10px) + 10px);
+  right: calc(env(safe-area-inset-right, 12px) + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+#tartan-hud.hidden { opacity: 0; }
+
+.tartan-speed, .tartan-best {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: var(--tartan-glass);
+  border: 1px solid var(--tartan-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(8, 7, 20, 0.38);
+}
+
+.tartan-speed b {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  transition: color .18s;
+}
+
+#tartan-hud.fast .tartan-speed {
+  border-color: rgba(255, 209, 102, 0.65);
+  box-shadow: 0 6px 22px rgba(255, 160, 70, 0.28);
+}
+
+#tartan-hud.fast .tartan-speed b { color: var(--tartan-gold); }
+
+.tartan-speed small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tartan-teal);
+  direction: ltr;
+}
+
+.tartan-speed .alt-val {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffd166;
+  padding-right: 7px;
+  margin-right: 4px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  line-height: 1;
+}
+
+.tartan-best {
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 10px;
+}
+
+.tartan-best span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--tartan-muted);
+  line-height: 1.1;
+}
+
+.tartan-best b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--tartan-gold);
+  line-height: 1.1;
+}
+
+/* Aerial Combo Banner */
+#tartan-combo {
+  position: fixed;
+  z-index: 6;
+  top: calc(env(safe-area-inset-top, 12px) + 58px);
+  left: 50%;
+  transform: translate(-50%, -6px) scale(0.92);
+  min-width: 170px;
+  max-width: 72vw;
+  padding: 8px 16px 10px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(16, 20, 42, 0.86), rgba(20, 48, 62, 0.86));
+  border: 1px solid rgba(70, 224, 212, 0.45);
+  box-shadow: 0 10px 26px rgba(6, 10, 24, 0.5);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity .2s ease, transform .2s cubic-bezier(.18, .9, .3, 1.3);
+}
+
+#tartan-combo.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+#tartan-combo.pop {
+  animation: comboPop .22s cubic-bezier(.18, .9, .3, 1.4);
+}
+
+@keyframes comboPop {
+  0% { transform: translate(-50%, 0) scale(0.92); }
+  55% { transform: translate(-50%, -2px) scale(1.08); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+
+.combo-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#tartan-combo b {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff6df;
+}
+
+#tartan-combo em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 900;
+  color: #0b1624;
+  background: var(--tartan-gold);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+#tartan-combo small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tartan-teal);
+}
+
+#tartan-combo .combo-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tartan-gold), var(--tartan-teal));
+  transform-origin: right center;
+}
+
+/* Landscape phone refinements */
+@media (max-height: 460px) and (orientation: landscape) {
+  .title-top h1 { font-size: 38px; }
+  .title-bottom { flex-direction: row; flex-wrap: wrap; justify-content: center; width: min(88vw, 560px); }
+  .title-suits { width: 100%; margin-bottom: 2px; }
+  .title-cta { flex: 1 1 180px; height: 46px; font-size: 15px; }
+  .title-hint { width: 100%; }
+  #tartan-combo { top: calc(env(safe-area-inset-top, 6px) + 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dawn-progress .sun, #tartan-combo.pop { animation: none; }
+}
+
+/* ============================================================================
+   AAA Upgrade Styles: VFX Canvas, Compass, Boost Energy Ring, Toast, Photo Mode
+   ============================================================================ */
+#tartan-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.title-suit-label {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #46e0d4;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Minimal translucent azimuth compass with subtle degree ticks */
+#tartan-compass {
+  position: fixed;
+  z-index: 6;
+  top: calc(env(safe-area-inset-top, 10px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(56vw, 240px);
+  height: 28px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 18px) center bottom / 100% 5px no-repeat,
+    rgba(12, 16, 34, 0.68);
+  border: 1px solid rgba(70, 224, 212, 0.30);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+
+#tartan-compass.hidden { opacity: 0; }
+
+.compass-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.compass-center {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 7px;
+  transform: translateX(-50%);
+  background: #ffd166;
+  border-radius: 1px;
+}
+
+.compass-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -9px;
+  margin-left: -20px;
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  line-height: 1;
+  color: var(--pin-col, #46e0d4);
+  font-family: 'Vazirmatn', sans-serif;
+  transition: opacity .15s ease;
+}
+
+.compass-pin i {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.compass-pin b {
+  font-size: 8px;
+  font-weight: 700;
+  color: #f3effa;
+  white-space: nowrap;
+}
+
+.compass-ring { filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.65)); }
+.compass-ring b { color: #ffd166; }
+
+/* Rechargeable «جهش تارتن» (Web Boost) action button */
+#tartan-boost {
+  position: fixed;
+  z-index: 8;
+  right: calc(env(safe-area-inset-right, 14px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 16px) + 278px);
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(12, 18, 36, 0.72);
+  backdrop-filter: blur(8px);
+  color: #c8f9f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.62;
+  transition: opacity .2s, transform .12s, box-shadow .2s;
+}
+
+#tartan-boost.hidden { opacity: 0 !important; pointer-events: none; }
+
+#tartan-boost.ready {
+  opacity: 1;
+  box-shadow: 0 0 18px rgba(70, 224, 212, 0.45), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+#tartan-boost.pulse {
+  animation: boostPop .28s cubic-bezier(.18, .9, .3, 1.4);
+}
+
+@keyframes boostPop {
+  0% { transform: scale(0.86); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+#tartan-boost svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+#tartan-boost circle {
+  fill: none;
+  stroke-width: 3.6;
+}
+
+#tartan-boost circle.bg { stroke: rgba(255, 255, 255, 0.14); }
+#tartan-boost circle.ring {
+  stroke: #46e0d4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .08s linear;
+}
+#tartan-boost.ready circle.ring { stroke: #ffd166; }
+
+#tartan-boost .ico { font-size: 17px; line-height: 1; position: relative; }
+#tartan-boost em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff6df;
+  position: relative;
+}
+
+/* Sliding achievement unlock toast — positioned cleanly BELOW combo banner! */
+#tartan-toast {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(env(safe-area-inset-bottom, 12px) + 14px);
+  left: 50%;
+  transform: translate(-50%, 16px) scale(0.94);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(12, 16, 32, 0.88);
+  border: 1px solid rgba(255, 209, 102, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .26s cubic-bezier(.18, .9, .3, 1.2);
+}
+
+#tartan-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+#tartan-toast .t-ico { font-size: 16px; line-height: 1; }
+#tartan-toast small { display: block; font-size: 9px; color: #ffd166; font-weight: 700; line-height: 1.1; }
+#tartan-toast b { display: block; font-size: 11.5px; color: #fff; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+@media (min-width: 721px) {
+  #tartan-toast { bottom: 78px; }
+}
+
+/* Photo Mode exit pill */
+#tartan-photo-exit {
+  position: fixed;
+  z-index: 35;
+  bottom: calc(env(safe-area-inset-bottom, 16px) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 224, 212, 0.55);
+  background: rgba(12, 16, 34, 0.72);
+  color: #fff6df;
+  font: 700 13px/1 'Vazirmatn', sans-serif;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+/* Portrait narrow screen adjustments so compass never collides with speed pill or pause */
+@media (max-width: 440px) {
+  #tartan-compass {
+    top: calc(env(safe-area-inset-top, 10px) + 56px);
+    width: 236px;
+    height: 26px;
+  }
+  #tartan-combo {
+    top: calc(env(safe-area-inset-top, 12px) + 92px);
+  }
+  body:has(.ink-route:not([hidden])) #tartan-combo {
+    top: calc(env(safe-area-inset-top, 12px) + 178px);
+  }
+  body:has(.ink-route .hint:not([hidden])) #tartan-combo {
+    top: calc(env(safe-area-inset-top, 12px) + 216px);
+  }
+  #tartan-toast {
+    bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+  }
+  #tartan-boost {
+    right: calc(env(safe-area-inset-right, 12px) + 10px);
+    bottom: calc(env(safe-area-inset-bottom, 14px) + 278px);
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* Landscape phone Boost placement safely clear of grip, jump, and dive buttons */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tartan-boost {
+    right: calc(env(safe-area-inset-right, 12px) + 156px);
+    bottom: calc(env(safe-area-inset-bottom, 10px) + 104px);
+    width: 52px;
+    height: 52px;
+  }
+  #tartan-compass {
+    top: calc(env(safe-area-inset-top, 8px) + 10px);
+    width: 256px;
+    height: 28px;
+  }
+  #tartan-combo {
+    top: calc(env(safe-area-inset-top, 8px) + 46px);
+  }
+  #tartan-toast {
+    bottom: calc(env(safe-area-inset-bottom, 10px) + 10px);
+  }
+}
+
+/* ==================== CINEMATIC LOADING SCREEN ==================== */
+#tartan-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+#tartan-loading.done {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+#tartan-loading .tl-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 68% 36%, rgba(255, 168, 72, 0.24), transparent 44%),
+    radial-gradient(circle at 22% 70%, rgba(70, 224, 212, 0.16), transparent 46%),
+    linear-gradient(168deg, #090b16 0%, #141226 48%, #211524 78%, #0b0d17 100%);
+}
+#tartan-loading .tl-horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 36vh;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 140, 58, 0.08) 46%, rgba(7, 8, 16, 0.92) 100%);
+  pointer-events: none;
+}
+#tartan-loading .tl-embers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#tartan-loading .tl-embers i {
+  position: absolute;
+  bottom: -14px;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(0.4px);
+  animation-name: tlFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes tlFloat {
+  0%   { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+  14%  { opacity: 0.78; }
+  80%  { opacity: 0.35; }
+  100% { transform: translateY(-96vh) translateX(26px) scale(1.1); opacity: 0; }
+}
+#tartan-loading .tl-center {
+  position: relative;
+  z-index: 2;
+  width: min(88vw, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+}
+#tartan-loading .tl-crest {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 0 22px rgba(255, 184, 76, 0.42));
+  animation: tlPulse 2.8s ease-in-out infinite;
+}
+@keyframes tlPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+#tartan-loading h1 {
+  margin: 4px 0 0;
+  font-size: clamp(44px, 11vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff6e6;
+  text-shadow: 0 8px 34px rgba(255, 152, 62, 0.45), 0 2px 0 rgba(0, 0, 0, 0.7);
+}
+#tartan-loading .tl-sub {
+  margin: 0 0 18px;
+  font-size: clamp(14px, 3.6vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffb85c;
+}
+#tartan-loading .tl-bar-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#tartan-loading .tl-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #efe9dc;
+}
+#tartan-loading .tl-pct {
+  color: #ffd166;
+  font-size: 13px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#tartan-loading .tl-track {
+  position: relative;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+#tartan-loading .tl-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #46e0d4 0%, #ffb85c 62%, #ffe69a 100%);
+  box-shadow: 0 0 14px rgba(255, 184, 76, 0.72);
+  transition: width 0.28s ease;
+}
+#tartan-loading .tl-tip {
+  margin: 14px 0 0;
+  min-height: 36px;
+  max-width: 360px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(235, 229, 214, 0.78);
+  transition: opacity 0.22s ease;
+}
+#tartan-loading .tl-tip.swap { opacity: 0; }
+#tartan-loading .tl-qbtn {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 3;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(12, 14, 24, 0.58);
+  color: #e8e2d5;
+  font: 700 11px/1 'Vazirmatn', sans-serif;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+/* ==================== DYING LIGHT LIVE 3D MAIN MENU ==================== */
+#tartan-main-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: auto;
+  overflow: hidden;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  transition: opacity 0.34s ease, transform 0.34s ease;
+}
+#tartan-main-menu.hide {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+/* Subtle left-side scrim ONLY — right half stays 100% open to the live orbiting 3D hero! */
+#tartan-main-menu .dl-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 18, 0.86) 0%, rgba(10, 11, 20, 0.56) 30%, rgba(10, 11, 20, 0.14) 52%, transparent 70%),
+    linear-gradient(180deg, rgba(8, 10, 18, 0.28) 0%, transparent 24%, transparent 78%, rgba(8, 10, 18, 0.42) 100%);
+}
+
+/* Keep the menu rail anchored on the LEFT side (Dying Light style) while hero stands RIGHT */
+#tartan-main-menu .dl-stage {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(460px, 56vw);
+  z-index: 1;
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(22px, env(safe-area-inset-top)) max(18px, 3vw) max(18px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#tartan-main-menu .dl-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 1px;
+  padding-inline-start: 4px;
+  max-width: 336px;
+}
+#tartan-main-menu .dl-kicker {
+  direction: ltr;
+  font: 700 10px/1 'Vazirmatn', system-ui, sans-serif;
+  letter-spacing: 0.26em;
+  color: rgba(255, 198, 106, 0.85);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+#tartan-main-menu .dl-brand h1 {
+  margin: 2px 0 0;
+  font-size: clamp(36px, 5.2vw, 56px);
+  font-weight: 900;
+  line-height: 0.98;
+  color: #fff6e6;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.82), 0 0 26px rgba(255, 152, 58, 0.28);
+}
+#tartan-main-menu .dl-brand p {
+  margin: 0;
+  font-size: clamp(13px, 1.8vw, 17px);
+  font-weight: 700;
+  color: #ffb85c;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+/* Iconic Dying Light vertical rail + stacked razor-sharp menu list */
+#tartan-main-menu .dl-content {
+  margin: auto 0;
+  padding: 12px 0;
+}
+#tartan-main-menu .dl-menu {
+  direction: ltr;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+#tartan-main-menu .dl-rail {
+  width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 15, 22, 0.82);
+  border-left: 2px solid #f0a435;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+}
+#tartan-main-menu .dl-rail span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 800 11px/1 'Vazirmatn', sans-serif;
+  letter-spacing: 0.08em;
+  color: rgba(255, 240, 212, 0.78);
+  white-space: nowrap;
+}
+#tartan-main-menu .dl-items {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: min(260px, 68vw);
+  max-width: 300px;
+}
+#tartan-main-menu .dl-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 14px 7px 18px;
+  background: rgba(12, 14, 22, 0.28);
+  border: none;
+  border-right: 3px solid transparent;
+  color: #f4efe3;
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+#tartan-main-menu .dl-item .dl-label {
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+#tartan-main-menu .dl-item:hover,
+#tartan-main-menu .dl-item:focus-visible {
+  background: rgba(255, 176, 66, 0.18);
+  border-right-color: #ffbc57;
+  color: #fff;
+  transform: translateX(-4px);
+  outline: none;
+}
+#tartan-main-menu .dl-item:active { transform: translateX(-2px) scale(0.99); }
+
+/* Signature glowing amber Dying Light PRIMARY bar */
+#tartan-main-menu .dl-item.primary {
+  padding: 10px 16px 10px 32px;
+  margin-bottom: 4px;
+  background: linear-gradient(270deg, #ef9a25 0%, #f7be4b 72%, rgba(247, 190, 75, 0.85) 100%);
+  border-right: 4px solid #fff2c6;
+  color: #141008;
+  text-shadow: none;
+  box-shadow: 0 8px 26px rgba(240, 152, 34, 0.42);
+}
+#tartan-main-menu .dl-item.primary .dl-label {
+  font-size: clamp(16px, 2.3vw, 20px);
+  font-weight: 900;
+}
+#tartan-main-menu .dl-item.primary .dl-sub {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(20, 16, 8, 0.78);
+}
+#tartan-main-menu .dl-item.primary .dl-arrow {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-style: normal;
+  font-size: 26px;
+  font-weight: 900;
+  color: #141008;
+}
+#tartan-main-menu .dl-item.primary:hover,
+#tartan-main-menu .dl-item.primary:focus-visible {
+  background: linear-gradient(270deg, #ffaa33 0%, #ffcf64 100%);
+  transform: translateX(-5px);
+}
+#tartan-main-menu .dl-time-btn,
+#tartan-main-menu .dl-stage-btn {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#tartan-main-menu .dl-time-btn {
+  margin-top: 4px;
+  background: rgba(14, 18, 32, 0.56);
+  border-right: 3px solid rgba(70, 224, 212, 0.55);
+}
+#tartan-main-menu .dl-count-chip {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.14);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+#tartan-main-menu .dl-time-chip {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #7ef2e6;
+  white-space: nowrap;
+}
+
+/* Campaign Mission Cards */
+#tartan-main-menu .dl-drawer.dl-missions {
+  max-height: 76vh;
+  padding: 10px 12px;
+}
+#tartan-main-menu .mm-mission-list {
+  display: grid;
+  gap: 5px;
+}
+#tartan-main-menu .mm-mission {
+  display: grid;
+  grid-template-columns: 32px 1fr 26px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 3px solid #f0a435;
+  color: #f4efe3;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+#tartan-main-menu .mm-mission:hover:not(:disabled) {
+  background: rgba(240, 164, 53, 0.18);
+  transform: translateX(-3px);
+}
+#tartan-main-menu .mm-mission.done { border-right-color: #46e0d4; }
+#tartan-main-menu .mm-mission.locked {
+  opacity: 0.62;
+  border-right-color: rgba(255, 255, 255, 0.25);
+  cursor: not-allowed;
+}
+#tartan-main-menu .mm-m-idx {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: #141008;
+  background: #f0a435;
+}
+#tartan-main-menu .mm-mission.done .mm-m-idx { background: #46e0d4; color: #0a1420; }
+#tartan-main-menu .mm-mission.locked .mm-m-idx { background: rgba(255, 255, 255, 0.12); color: #ccc; font-size: 12px; }
+#tartan-main-menu .mm-m-body b { display: block; font-size: 12.5px; font-weight: 800; color: #fff; }
+#tartan-main-menu .mm-m-body b small { font-size: 10px; font-weight: 600; color: #7ef2e6; }
+#tartan-main-menu .mm-m-body > span { display: block; font-size: 10px; color: #d6d0c2; margin-top: 2px; line-height: 1.4; }
+#tartan-main-menu .mm-m-meta { display: flex; gap: 10px; margin-top: 3px; font-size: 9.5px; color: #ffb85c; }
+#tartan-main-menu .mm-m-meta em { font-style: normal; }
+#tartan-main-menu .mm-m-medal { font-size: 18px; text-align: center; color: #ffd166; }
+
+#tartan-main-menu .mm-res-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: rgba(70, 224, 212, 0.14);
+  border-right: 3px solid #46e0d4;
+}
+#tartan-main-menu .mm-res-head.fail {
+  background: rgba(255, 92, 92, 0.16);
+  border-right-color: #ff6b6b;
+}
+#tartan-main-menu .mm-res-head span { font-size: 28px; }
+#tartan-main-menu .mm-res-head h2 { margin: 0; font-size: 15px; font-weight: 900; color: #fff; }
+#tartan-main-menu .mm-res-head small { display: block; font-size: 11px; color: #ffd166; margin-top: 2px; }
+
+#tartan-main-menu .dl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(244, 238, 224, 0.85);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+#tartan-main-menu .dl-clock {
+  padding: 4px 10px;
+  background: rgba(10, 12, 22, 0.62);
+  border-right: 2px solid #ffb85c;
+  backdrop-filter: blur(6px);
+}
+#tartan-main-menu .dl-ver {
+  direction: ltr;
+  opacity: 0.62;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+/* Smoked-glass sub-drawer docked left so the live 3D hero ALWAYS stays visible right! */
+#tartan-main-menu .dl-drawer {
+  background: rgba(10, 13, 24, 0.84);
+  border: 1px solid rgba(255, 196, 108, 0.25);
+  border-right: 3px solid #f0a435;
+  padding: 14px;
+  backdrop-filter: blur(14px);
+  max-height: 66vh;
+  overflow-y: auto;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+#tartan-main-menu .mm-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#tartan-main-menu .mm-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffe7b8;
+}
+#tartan-main-menu .mm-back {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 700 11px/1 'Vazirmatn', sans-serif;
+  cursor: pointer;
+}
+#tartan-main-menu .mm-back.full { width: 100%; padding: 10px; margin-top: 8px; }
+#tartan-main-menu .mm-resume-row { background: #ef9a25; color: #141008; border-color: #fff2c6; font-weight: 900; }
+#tartan-main-menu .mm-hint { margin: 8px 0 8px; font-size: 11px; line-height: 1.65; color: rgba(226, 220, 206, 0.8); }
+#tartan-main-menu .mm-saved-badge {
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  background: rgba(70, 224, 212, 0.18);
+  border-right: 3px solid #46e0d4;
+  color: #a9fff5;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+#tartan-main-menu .mm-slots { display: grid; gap: 7px; }
+#tartan-main-menu .mm-slot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-right: 2px solid rgba(255, 255, 255, 0.18);
+}
+#tartan-main-menu .mm-slot.filled { border-right-color: #46e0d4; }
+#tartan-main-menu .mm-slot b { display: block; font-size: 12.5px; color: #fff; }
+#tartan-main-menu .mm-slot small { display: block; font-size: 10px; color: #cbc4b6; margin-top: 2px; }
+#tartan-main-menu .mm-slot-btns { display: flex; gap: 4px; flex-shrink: 0; }
+#tartan-main-menu .mm-sbtn {
+  padding: 6px 9px;
+  border: none;
+  font: 700 10.5px/1 'Vazirmatn', sans-serif;
+  cursor: pointer;
+}
+#tartan-main-menu .mm-sbtn.load { background: #46e0d4; color: #0c1724; }
+#tartan-main-menu .mm-sbtn.save { background: #ffb85c; color: #191206; }
+#tartan-main-menu .mm-sbtn.del { background: rgba(255, 90, 95, 0.25); color: #ffb3b5; }
+#tartan-main-menu .mm-muted { color: #8f8a96; font-size: 11px; }
+
+#tartan-main-menu .mm-set-list,
+#tartan-main-menu .mm-confirm-btns { display: grid; gap: 7px; }
+#tartan-main-menu .mm-set-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f6f2e8;
+  font: 700 12.5px/1.2 'Vazirmatn', sans-serif;
+  cursor: pointer;
+  text-align: right;
+}
+#tartan-main-menu .mm-set-row b { color: #ffb85c; white-space: nowrap; }
+#tartan-main-menu .mm-accent-row { border-right: 3px solid #ffb85c; }
+#tartan-main-menu .mm-danger-row { border-right: 3px solid #ff646a; color: #ffc8ca; }
+
+#tartan-main-menu .mm-ctrl-grid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+#tartan-main-menu .mm-ctrl-card { padding: 9px 11px; background: rgba(255, 255, 255, 0.05); }
+#tartan-main-menu .mm-ctrl-card h3 { margin: 0 0 5px; font-size: 12px; color: #ffb85c; }
+#tartan-main-menu .mm-ctrl-card ul { margin: 0; padding: 0 15px 0 0; font-size: 11px; line-height: 1.75; color: #e2dcd0; }
+
+#tartan-main-menu .mm-rec-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 9px; }
+#tartan-main-menu .mm-rec-stats > div { padding: 8px; background: rgba(255, 255, 255, 0.06); text-align: center; }
+#tartan-main-menu .mm-rec-stats b { display: block; font-size: 14px; color: #ffd166; }
+#tartan-main-menu .mm-rec-stats small { font-size: 10px; color: #ccc5b6; }
+#tartan-main-menu .mm-ach-scroll { display: grid; gap: 5px; max-height: 190px; overflow-y: auto; }
+#tartan-main-menu .mm-ach {
+  display: grid; grid-template-columns: 24px 1fr 16px; align-items: center; gap: 7px;
+  padding: 7px 9px; background: rgba(255, 255, 255, 0.04); opacity: 0.62;
+}
+#tartan-main-menu .mm-ach.done { opacity: 1; background: rgba(70, 224, 212, 0.14); border-right: 2px solid #46e0d4; }
+#tartan-main-menu .mm-ach b { display: block; font-size: 11.5px; color: #fff; }
+#tartan-main-menu .mm-ach small { display: block; font-size: 9.5px; color: #d1cab9; }
+#tartan-main-menu .mm-ach em { font-style: normal; color: #46e0d4; font-weight: 900; }
+
+/* Portrait Phone: keep UPPER-RIGHT completely clear for the live orbiting 3D hero! */
+@media (max-width: 600px) and (orientation: portrait) {
+  #tartan-main-menu .dl-scrim {
+    background:
+      linear-gradient(0deg, rgba(8, 10, 18, 0.90) 0%, rgba(10, 11, 20, 0.56) 36%, transparent 62%),
+      linear-gradient(180deg, rgba(8, 10, 18, 0.52) 0%, transparent 22%);
+  }
+  #tartan-main-menu .dl-stage {
+    width: 100%;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom)) 16px;
+  }
+  #tartan-main-menu .dl-brand { align-items: flex-start; }
+  #tartan-main-menu .dl-content {
+    margin: auto 0 6px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  #tartan-main-menu .dl-menu { width: min(292px, 84vw); }
+  #tartan-main-menu .dl-items { min-width: 0; flex: 1; gap: 3px; }
+  #tartan-main-menu .dl-item {
+    padding: 6px 12px 6px 14px;
+    background: rgba(12, 14, 22, 0.42);
+  }
+  #tartan-main-menu .dl-drawer { width: 100%; max-height: 58vh; }
+}
+
+/* Landscape Phone: razor-sharp compact Dying Light left rail beside full-height hero right! */
+@media (max-height: 460px) and (orientation: landscape) {
+  #tartan-main-menu .dl-stage {
+    width: min(350px, 50vw);
+    padding: 10px 14px 10px max(14px, env(safe-area-inset-left));
+  }
+  #tartan-main-menu .dl-brand h1 { font-size: 26px; line-height: 1.05; }
+  #tartan-main-menu .dl-brand p { font-size: 11px; margin-top: 1px; }
+  #tartan-main-menu .dl-kicker { font-size: 8.5px; }
+  #tartan-main-menu .dl-content { padding: 2px 0; margin: 4px 0; }
+  #tartan-main-menu .dl-items { gap: 2px; min-width: 210px; }
+  #tartan-main-menu .dl-item { padding: 4px 11px 4px 14px; }
+  #tartan-main-menu .dl-item .dl-label { font-size: 13px; }
+  #tartan-main-menu .dl-item.primary { padding: 6px 12px 6px 26px; margin-bottom: 2px; }
+  #tartan-main-menu .dl-item.primary .dl-label { font-size: 14.5px; }
+  #tartan-main-menu .dl-item.primary .dl-sub { font-size: 9.5px; }
+  #tartan-main-menu .dl-drawer,
+  #tartan-main-menu .dl-drawer.dl-missions { max-height: 54vh; padding: 8px 10px; overflow-y: auto; }
+  #tartan-main-menu .mm-set-list { gap: 4px; }
+  #tartan-main-menu .mm-set-row { padding: 6px 10px; font-size: 11.5px; border-radius: 7px; }
+  #tartan-main-menu .mm-panel-head { margin-bottom: 5px; }
+  #tartan-main-menu .mm-panel-head h2 { font-size: 14px; }
+  #tartan-main-menu .mm-hint { font-size: 10px; margin-top: 4px; }
+  #tartan-main-menu .dl-footer { font-size: 10px; padding-top: 2px; }
+}

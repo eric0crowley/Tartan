@@ -1,0 +1,31 @@
+
+> swing@1.0.0 test:course
+> node scripts/build-app.mjs --capture && node test/course.mjs
+
+Built multi-file out/capture/ in 1932 ms (index-571143ec.js, index-68dc035f.css, workshop-worker-df6204f7.js)
+novice: left at ring 0/17, stopped at 71,333,236 (سقوط از قله -, فراز رودخانه -, بام‌های غرب -, قلب کلان‌شهر -, پل بزرگ -)
+  splits 
+  after the drop: 0% of the time under 70 m, 0 m above the ground on average
+  moves none
+expert: run at ring 11/17, stopped at -182,91,79 (سقوط از قله 5.7, فراز رودخانه 20.3, بام‌های غرب 36.8, قلب کلان‌شهر 146.4, پل بزرگ -)
+  splits 5.7 14.4 20.3 28.2 36.8 57 75.3 81.6 117.6 135.9 146.4
+  after the drop: 84% of the time under 70 m, 52 m above the ground on average
+  moves zip 4, point 2, launch 2, skid 1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: novice did not finish: it stopped at ring 0
+
+'left' !== 'done'
+
+    at file:///home/user/Tartan/test/course.mjs:176:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'left',
+  expected: 'done',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

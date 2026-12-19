@@ -1,0 +1,87 @@
+--- a/src/game/actionHud.js
++++ b/src/game/actionHud.js
+@@ -45,10 +45,10 @@
+ #tartan-touch-combat{
+   --tt-size:54px;
+   bottom:calc(clamp(84px,17vh,142px) + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));
+-  z-index:42;display:none;grid-template-columns:repeat(3,var(--tt-size));gap:7px;
++  z-index:42;display:none;grid-template-columns:repeat(3,var(--tt-size));gap:7px;pointer-events:none;
+ }
+ .tt-btn{
+-  width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;
++  width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;pointer-events:auto;
+   border-color:rgba(112,224,215,.52);background:rgba(9,16,26,.70);
+   backdrop-filter:blur(7px);box-shadow:0 5px 16px rgba(0,0,0,.37);
+ }
+@@ -134,6 +134,18 @@
+ }
+ @media(max-width:530px) and (pointer:fine){.tc-pill{padding-inline:7px;}.tc-pill .tc-label{display:none;}}
+ @media(max-height:480px){#tartan-touch-combat{--tt-size:46px;gap:6px;bottom:calc(56px + env(safe-area-inset-bottom,0px));}}
++@media (pointer:coarse) and (orientation:portrait){
++  #tartan-touch-combat{bottom:calc(47vh + 2px + env(safe-area-inset-bottom,0px));}
++}
++@media (pointer:coarse) and (orientation:landscape){
++  #tartan-touch-combat{left:calc(47vw + 8px + env(safe-area-inset-left,0px));}
++}
++@media (pointer:coarse) and (orientation:portrait){
++  .hud-stick-right #tartan-touch-combat{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(50vh + 2px + env(safe-area-inset-bottom,0px));}
++}
++@media (pointer:coarse) and (orientation:landscape){
++  .hud-stick-right #tartan-touch-combat{left:auto;right:calc(47vw + 8px + env(safe-area-inset-right,0px));}
++}
+ @media(prefers-reduced-motion:reduce){#tartan-action-toast,#tartan-spar-score,.tc-pill{transition:none;}}
+ @media(pointer:coarse){
+   #tartan-combat-bar{display:none;}
+--- a/src/game/input/hudLayout.js
++++ b/src/game/input/hudLayout.js
+@@ -39,7 +39,7 @@
+     id: 'leftHand',
+     label: 'چپ‌دست',
+     values: {
+-      grip:  { dx: -68, dy: 4, scale: 1.06, opacity: 0.95 },
++      grip:  { dx: -65, dy: 4, scale: 1.06, opacity: 0.95 },
+       jump:  { dx: -72, dy: 0, scale: 1.04, opacity: 0.95 },
+       dive:  { dx: -52, dy: 0, scale: 1.04, opacity: 0.95 },
+       boost: { dx: -70, dy: -16, scale: 1.02, opacity: 0.98 },
+@@ -146,6 +146,7 @@
+ export function applyHudLayout(layout, root = typeof document !== 'undefined' ? document : null) {
+   if (!root) return
+   const norm = normalizeHudLayout(layout)
++  root.documentElement?.classList.toggle('hud-stick-right', norm.stick.dx >= 30)
+   for (const w of HUD_WIDGETS) {
+     const el = root.querySelector(w.selector)
+     if (!el) continue
+@@ -162,6 +163,7 @@
+ 
+ export function clearHudInline(root = typeof document !== 'undefined' ? document : null) {
+   if (!root) return
++  root.documentElement?.classList.remove('hud-stick-right')
+   for (const w of HUD_WIDGETS) {
+     const el = root.querySelector(w.selector)
+     if (!el) continue
+--- a/test/hudEditor.test.mjs
++++ b/test/hudEditor.test.mjs
+@@ -11,6 +11,7 @@
+   getOrientation,
+   extractHudLayout,
+   setHudLayoutForOrientation,
++  applyHudLayout, clearHudInline,
+ } from '../src/game/input/hudLayout.js'
+ 
+ test('clampWidget constrains offset, scale and opacity safely', () => {
+@@ -62,3 +63,15 @@
+   assert.deepEqual(extractHudLayout(updated, 'landscape'), left)
+   assert.deepEqual(extractHudLayout(updated, 'portrait'), compact)
+ })
++
++// The combat grid must follow the same side threshold as the joystick catch zone.
++test('combat placement follows the saved joystick side and clears on reset', () => {
++  const classes = new Set()
++  const root = {documentElement:{classList:{toggle(name,on){on ? classes.add(name) : classes.delete(name)},remove(name){classes.delete(name)}}},querySelector(){return null}}
++  applyHudLayout({stick:{dx:29}},root)
++  assert.equal(classes.has('hud-stick-right'),false)
++  applyHudLayout({stick:{dx:30}},root)
++  assert.equal(classes.has('hud-stick-right'),true)
++  clearHudInline(root)
++  assert.equal(classes.has('hud-stick-right'),false)
++})
