@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تارتن: طلوعی جدید</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#141129">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تارتن">
+<meta name="description" content="تارتن: طلوعی جدید — بازی اکشن و تارافکنی سه‌بعدی WebGL اختصاصی موبایل">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" crossorigin href="./assets/index-fd8738b8.css">
+<link rel="canonical" href="https://example.invalid/">
+<meta property="og:url" content="https://example.invalid/">
+<meta property="og:title" content="تارتن: طلوعی جدید">
+<meta property="og:description" content="A Persian-localized, third-person web-swinging game through a stylized Tehran skyline, with suit selection and aerial style scoring.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://example.invalid/share.jpg?v=ae3bb2d9f4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rook swings on a line over a painted city at sunset, the sun low above the river and its bridge.">
+<meta name="twitter:title" content="تارتن: طلوعی جدید">
+<meta name="twitter:description" content="A Persian-localized, third-person web-swinging game through a stylized Tehran skyline, with suit selection and aerial style scoring.">
+<meta name="twitter:image" content="https://example.invalid/share.jpg?v=ae3bb2d9f4">
+<meta name="twitter:image:alt" content="Rook swings on a line over a painted city at sunset, the sun low above the river and its bridge.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+#poster{position:fixed;inset:0;z-index:20;display:grid;place-items:center;width:100%;border:0;padding:0;cursor:pointer;
+  background:#18152f url(./share.jpg?v=ae3bb2d9f4) center/cover no-repeat}
+#poster span{display:flex;align-items:center;gap:.5em;padding:.55em 1.2em .55em 1em;border-radius:2em;
+  background:#ffce94;color:#18152f;font:700 clamp(16px,3.4vmin,24px)/1 system-ui,sans-serif;
+  box-shadow:0 .2em 1.4em #18152f88}
+#poster span::before{content:"";border-style:solid;border-width:.5em 0 .5em .8em;border-color:transparent #18152f}
+#poster:hover span,#poster:focus-visible span{background:#ffe0a8}
+#open-full{position:fixed;z-index:30;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);
+  display:flex;align-items:center;min-width:44px;height:44px;padding:0 6px;color:#ffedcf;text-decoration:none;
+  font:600 14px/1 system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#open-full>span{display:flex;align-items:center;gap:6px;padding:7px 11px 7px 9px;border-radius:2em;
+  background:#161328c4;box-shadow:0 1px 6px #18152f66}
+#open-full svg{width:16px;height:16px;flex:none;color:#ffbd75}
+#open-full:hover>span,#open-full:focus-visible>span{background:#161328f2}
+@media (max-width:419px){
+  #open-full{width:44px;padding:0;justify-content:center}
+  #open-full>span{padding:7px;gap:0}
+  #open-full .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:419px) and (max-height:260px){#open-full{height:34px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="تارتن: طلوعی جدید"></canvas>
+<div id="dawn" hidden>
+    <div class="dawn-brand">
+      <h1 class="dawn-title">تارتن</h1>
+      <p class="dawn-sub">طلوعی جدید</p>
+    </div>
+  <svg viewBox="0 0 256 112" id="dawn-progress" role="progressbar" aria-label="در حال آماده‌سازی شهر"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <defs>
+      <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#ffe998"/><stop offset=".55" stop-color="#ff8e5e"/><stop offset="1" stop-color="#22c7be"/>
+      </linearGradient>
+      <pattern id="dots" width="4.3" height="4.3" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r=".96" fill="#46e0d4"/>
+      </pattern>
+    </defs>
+    <g class="sun">
+      <circle cx="128" cy="52" r="34" fill="url(#ember)"/>
+      <circle cx="128" cy="52" r="34" fill="url(#dots)" opacity=".22"/>
+    </g>
+    <!-- Clean futuristic city skyline silhouette -->
+    <path fill="#141129" d="M0 112V86h28V68h14v18h8V58h12v28h6V72h10v14h12V54h14v32h10V70h10v16h12V60h16v26h12V48h14v38h10V72h14v14h14V60h12v26h18v26z"/>
+    <path fill="#334c66" d="M18 87l220-2v2l-220 2z"/>
+    <path class="progress" fill="#46e0d4" d="M18 85l220-1v3l-220 1z"/>
+  </svg>
+  <div id="dawn-message" role="status">در حال بیدار کردن شهر…</div>
+  <button type="button" hidden>تلاش دوباره</button>
+  <noscript>برای اجرای «تارتن: طلوعی جدید» جاوااسکریپت را فعال کنید.</noscript>
+</div>
+<script>
+{
+  const start=()=>{
+    const game=document.createElement('script')
+    game.type='module'
+    game.src="./assets/index-a3ceeb94.js"
+    document.head.append(game)
+  }
+  if(true)start()
+  else{
+    document.body.insertAdjacentHTML('afterbegin',"<a id=\"open-full\" href=\"https://example.invalid/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Open full game\"><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.4 4.3 4.4 4.6l-.3 15.3 15.4-.4.3-6\"/><path d=\"m13.7 3.7 6.6-.3-.2 6.6M20.2 3.6l-8.9 8.9\"/></svg><span class=\"label\">Open full game</span></span></a>")
+    const poster=document.createElement('button')
+    poster.type='button'
+    poster.id='poster'
+    poster.innerHTML='<span>برای بازی ضربه بزنید</span>'
+    poster.onclick=()=>{
+      if(self.origin==='null')return void open('/','_blank','noopener')
+      poster.remove()
+      start()
+    }
+    document.body.append(poster)
+  }
+}
+</script>
+</body></html>
