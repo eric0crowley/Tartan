@@ -83,6 +83,7 @@ export function createMainMenu(callbacks = {}) {
       <p class="tl-sub">طلوعی جدید</p>
       <div class="tl-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="tl-bar-head">
+          <span class="tl-spin" aria-hidden="true"></span>
           <span class="tl-stage">در حال آماده‌سازی شهر…</span>
           <b class="tl-pct">۰٪</b>
         </div>
@@ -359,7 +360,7 @@ export function createMainMenu(callbacks = {}) {
             </ul>
           </div>
         </div>
-        <button type="button" class="mm-set-row mm-accent-row" style="margin-top:10px" data-set="hudEditor"><span>شخصی‌سازی چیدمان دکمه‌های موبایل (جابه‌جایی و اندازه)</span><b>ویرایش ✎</b></button>
+
       </div>`
   }
 

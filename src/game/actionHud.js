@@ -237,7 +237,11 @@ export function createActionHud({ onPick, onStrike, onHeavy, onDodge, onDive, on
 
   const toast = node('div')
   toast.id = 'tartan-action-toast'; toast.setAttribute('role', 'status')
-  document.body.append(bar, touchPad, score, drawer, toast, warning)
+  // Combat is currently disabled, so the six combat action buttons
+  // (ضربه / ضربهٔ ویژه / دفع / تمرکز / رقص / ۵۲ حرکت) would be dead clutter.
+  // Keep the sparring score / warning / toast / motion drawer, but do not mount
+  // the action bar or the touch combat pad.
+  document.body.append(score, drawer, toast, warning)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   let toastLife = 0, hidden = true, lastCode, lastPct = -1, lastWarning = -1
 

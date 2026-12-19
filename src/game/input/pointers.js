@@ -17,8 +17,11 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
   const active = new Map()
   const holds = [...ui.pad.querySelectorAll('[data-hold]')]
   const gripButton = holds.find(button=>button.dataset.hold === 'grip')
-  let move, swing, pinch
+  let move, swing
   let x=0, y=0, run=false, dx=0, dy=0, zoom=0
+  // Active touch pointer ids, used to detect a two-finger pinch gesture.
+  const touches = []
+  let pinchPrev = 0, pinching = false
   let aimX=0, aimY=0, whip=0
   // What the swing button's stick has turned the view by over the last few
   // ticks, and what of that is being handed back.
@@ -208,11 +211,12 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
       source.role = 'walk'
       ui.stick(source.x,source.y,0,0,false)
     } else {
-      if (pinch) return
+      if (touches.length >= 2) return
       orbit(source)
     }
     prevent(e)
     active.set(id,source)
+    if (touch) touches.push(id)
     if (e.isTrusted) {
       try { target.setPointerCapture(id) } catch {}
     }
@@ -226,9 +230,6 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
   // A second finger turning the view makes a pinch with the first.
   function orbit(source) {
     source.role = 'orbit'
-    for (const other of active.values()) {
-      if (other !== source && other.role === 'orbit') pinch = [other, source]
-    }
   }
 
   function stick(p) {
@@ -281,16 +282,15 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
       // Swing has one thumb at a time.
       if (to !== on && !(to.role === 'grip' && swing)) return change(p,to)
     }
+    // While two fingers are down we ignore per-finger look/walk and let
+    // look() drive a clean pinch-to-zoom with the camera toward Tartan.
+    if (pinching) return
     if (p === move || p === swing) return stick(p)
     if (p.role === 'tip') {
-      if (pinch || still(p)) return
+      if (still(p)) return
       orbit(p)
     }
-    if (p.role === 'orbit' && pinch) {
-      const other = p === pinch[0] ? pinch[1] : pinch[0]
-      const distance = (x,y)=>Math.hypot(other.x-x, other.y-y)
-      zoom += (distance(oldX,oldY) - distance(p.x,p.y)) * .018
-    } else if (p.role === 'mouse' || p.role === 'orbit') {
+    if (p.role === 'mouse' || p.role === 'orbit') {
       const mouse = p.role === 'mouse'
       if (mouse && captured()) return
       if (mouse && !e.buttons) return up(e)
@@ -301,6 +301,8 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
 
   function release(p) {
     active.delete(p.id)
+    const ti = touches.indexOf(p.id)
+    if (ti !== -1) touches.splice(ti, 1)
     try {
       if (p.target.hasPointerCapture?.(p.id)) p.target.releasePointerCapture(p.id)
     } catch {}
@@ -311,7 +313,7 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
       ui.stick()
     } else if (p.role === 'mouse') {
       canvas.classList.remove('looking')
-    } else if (p.role === 'orbit') pinch = null
+    } else if (p.role === 'orbit') { /* pinch is derived from `touches` */ }
     else if (p.role !== 'tip') {
       if (p === swing) {
         swing = null
@@ -374,6 +376,18 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
     const giveX = Math.abs(backX) < .001 ? backX : backX*.3, giveY = Math.abs(backY) < .001 ? backY : backY*.3
     backX -= giveX
     backY -= giveY
+    // Two-finger pinch: zoom the camera toward Tartan (pinch-in = closer).
+    pinching = touches.length >= 2 &&
+      !!active.get(touches[touches.length-1]) && !!active.get(touches[touches.length-2])
+    if (pinching) {
+      const a = active.get(touches[touches.length-1])
+      const b = active.get(touches[touches.length-2])
+      const d = Math.hypot(a.x-b.x, a.y-b.y)
+      if (pinchPrev > 0) zoom += (pinchPrev - d) * 0.02
+      pinchPrev = d
+    } else {
+      pinchPrev = 0
+    }
     const delta = { dx:dx+aimed-giveX, dy:dy+tilted-giveY, zoom }
     if (captured()) delta.locked = true
     dx = dy = zoom = 0
@@ -383,6 +397,9 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
     for (const p of active.values()) release(p)
     dx = dy = zoom = backX = backY = 0
     spill.length = 0
+    touches.length = 0
+    pinchPrev = 0
+    pinching = false
   }
   return {
     look, reset, get x(){return x}, get y(){return y}, get run(){return run}, get whip(){return whip},

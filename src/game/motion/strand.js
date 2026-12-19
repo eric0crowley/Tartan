@@ -56,7 +56,7 @@ export function strand(geo,body,p,v,action) {
     course.copy(heading)
     axis.subVectors(anchor,origin)
     length = axis.length()
-    action.hand = axis.x*course.z-axis.z*course.x > 0 ? 1 : -1
+    action.hand = axis.x*course.z-axis.z*course.x > 0 ? -1 : 1
     action.anchor = anchor
     catchSpeed()
     return true
