@@ -19,6 +19,9 @@ for (const scene of sceneFiles) {
 assert.match(html, /lang="fa"\s+dir="rtl"/, 'built launcher declares Persian RTL')
 assert.match(html, /طلوعی تازه/, 'built launcher contains the Persian title')
 assert.match(launcher, /e\.origin!==location\.origin/, 'launcher only accepts same-origin iframe messages')
+assert.match(launcher, /'webgl'\|'load'\|'timeout'/, 'launcher distinguishes graphics, load and timeout failures')
+assert.match(launcher, /setLaunchId\(id=>id\+1\)/, 'retry creates a fresh game iframe')
+assert.match(launcher, /key=\{launchId\}/, 'game iframe remounts after retry')
 for (const message of ['progress', 'ready', 'failed', 'home']) {
   assert.ok(game.includes(`tartan:"${message}"`), `game sends the ${message} bridge event`)
 }

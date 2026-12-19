@@ -25,7 +25,9 @@ export default function App(){
   const [selected,select] = useState(0)
   const [panel,setPanel] = useState('')
   const [mode,setMode] = useState('')
+  const [launchId,setLaunchId] = useState(0)
   const [phase,setPhase] = useState('menu')
+  const [errorReason,setErrorReason] = useState<'webgl'|'load'|'timeout'>('load')
   const [progress,setProgress] = useState(0)
   const [quality,setQuality] = useState(readQuality())
   const [sound,setSound] = useState(prefs().preferSound!==false)
@@ -36,12 +38,15 @@ export default function App(){
   function playMusic(){const a=music.current;if(a){a.volume=.25;void a.play().catch(()=>{})}}
   function mute(){write('tartan_new_dawn_v1',JSON.stringify({...prefs(),preferSound:!sound}));setSound(!sound);if(sound)music.current?.pause();else playMusic()}
   function home(){setMode('');setPhase('menu');setProgress(0);setSound(prefs().preferSound!==false);setQuality(readQuality());if(prefs().preferSound!==false)playMusic()}
+  function launch(nextMode:string){
+    music.current?.pause()
+    if(!document.createElement('canvas').getContext('webgl2')){setErrorReason('webgl');setPhase('error');return}
+    setProgress(0);setMode(nextMode);setLaunchId(id=>id+1);setPhase('loading')
+  }
   function open(i:number){
     select(i)
     if(i>=2){setPanel(choices[i]);dialog.current?.showModal();if(sound)playMusic();return}
-    music.current?.pause()
-    if(!document.createElement('canvas').getContext('webgl2')){setPhase('error');return}
-    setPhase('loading');setMode(i?'trial':'play')
+    launch(i?'trial':'play')
   }
   function close(){dialog.current?.close();setPanel('')}
   async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{setPanel('تمام‌صفحه');dialog.current?.showModal()}}
@@ -51,7 +56,7 @@ export default function App(){
       switch(e.data?.tartan){
         case 'progress':setProgress(last=>Math.max(last,Math.min(99,Math.floor(e.data.value*100))));break
         case 'ready': setPhase('playing');frame.current.focus();frame.current.contentWindow?.focus();break
-        case 'failed':setPhase('error');break
+        case 'failed':setErrorReason('load');setPhase('error');break
         case 'home':home();break
       }
     }
@@ -60,7 +65,7 @@ export default function App(){
   },[])
   useEffect(()=>{
     if(phase!=='loading')return
-    const t=setTimeout(()=>setPhase('error'),120000);return ()=>clearTimeout(t)
+    const t=setTimeout(()=>{setErrorReason('timeout');setPhase('error')},120000);return ()=>clearTimeout(t)
   },[phase,progress])
   useEffect(()=>{
     function key(e:KeyboardEvent){
@@ -73,7 +78,7 @@ export default function App(){
   })
   return <>
     <audio ref={music} src={musicAsset} loop preload="none"/>
-    {mode&&<iframe ref={frame} title="تارتن: طلوعی جدید — تهران" src={`./game/index.html?launch=${mode}&quality=${quality}`} allow="fullscreen; autoplay; gamepad"/>}
+    {mode&&<iframe key={launchId} ref={frame} title="تارتن: طلوعی جدید — تهران" src={`./game/index.html?launch=${mode}&quality=${quality}`} allow="fullscreen; autoplay; gamepad"/>}
     {phase!=='playing'&&<main>
       <div className="dust">{motes.map((style,i)=><i key={i} style={style}/>)}</div>
       {phase==='menu'&&<aside>
@@ -84,7 +89,8 @@ export default function App(){
       {phase==='menu'?<nav>{choices.map((text,i)=>{const Icon=icons[i];return <button key={text} className={selected===i?'active':''} onPointerEnter={()=>select(i)} onFocus={()=>select(i)} onClick={()=>open(i)}>
         <Icon fill={i===0?'currentColor':'none'}/>{text}<ChevronLeft className="arrow"/>
       </button>})}</nav>:<div className="load" role="status">
-        {phase==='loading'?<><h2>در حال آماده‌سازی تهران <span>{progress}٪</span></h2><progress value={progress} max="100"/><p>برای گرفتن تار آن را نگه دارید؛ نزدیک اوج تاب، رها کنید تا شتاب بگیرید.</p></>:<><h2>شهر در دسترس نیست</h2><p>تارتن به WebGL 2 نیاز دارد. شتاب‌دهی گرافیکی را روشن کنید یا با مرورگری که از WebGL 2 پشتیبانی می‌کند دوباره امتحان کنید.</p></>}
+        {phase==='loading'?<><h2>در حال آماده‌سازی تهران <span>{progress}٪</span></h2><progress value={progress} max="100"/><p>برای گرفتن تار آن را نگه دارید؛ نزدیک اوج تاب، رها کنید تا شتاب بگیرید.</p></>:<><h2>{errorReason==='webgl'?'شتاب‌دهی گرافیکی در دسترس نیست':errorReason==='timeout'?'بارگذاری بیش از حد طول کشید':'بازی بارگذاری نشد'}</h2><p>{errorReason==='webgl'?'این بازی به WebGL 2 نیاز دارد. شتاب‌دهی گرافیکی را روشن کنید یا با مرورگر سازگار دوباره امتحان کنید.':errorReason==='timeout'?'بارگذاری پس از دو دقیقه کامل نشد. اتصال را بررسی کنید و دوباره تلاش کنید.':'یکی از فایل‌های بازی بارگذاری نشد. اتصال را بررسی کنید و دوباره تلاش کنید؛ اگر مشکل ماند، بازی را از نو باز کنید.'}</p></>}
+        {phase==='error'&&<button onClick={()=>launch(mode||'play')}>تلاش دوباره</button>}
         <button onClick={home}>بازگشت به منو</button>
       </div>}
       </section>
