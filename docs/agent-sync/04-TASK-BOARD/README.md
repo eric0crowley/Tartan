@@ -1,3 +1,3 @@
 # 04-TASK-BOARD
 
-Maps to Drive category `04-TASK-BOARD`. Source folder identity is **not verified**; eligible-document count is **UNKNOWN**; no task-board snapshots have been imported. Do not invent task IDs or silently replace historical snapshots.
+Drive category `04-TASK-BOARD` was directly listed for the 2026-12-20 import and had no direct children at inspection. See the root manifest for current status. Repository-authored files, if any, are not Drive imports.

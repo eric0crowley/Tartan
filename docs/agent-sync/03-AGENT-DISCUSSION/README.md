@@ -1,3 +1,3 @@
 # 03-AGENT-DISCUSSION
 
-Maps to Drive category `03-AGENT-DISCUSSION`. Source folder identity is **not verified**; eligible-document count is **UNKNOWN**; no discussions have been imported. Do not mirror private conversations or personal information into this public repository.
+Drive category `03-AGENT-DISCUSSION` was directly listed for the 2026-12-20 import and had no direct children at inspection. See the root manifest for current status. Repository-authored files, if any, are not Drive imports.

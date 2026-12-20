@@ -40,3 +40,13 @@ Append a new section; do not replace earlier entries.
 - GitHub branch:
 - Final mirror commit SHA:
 - Overall result: SUCCESS / PARTIAL / BLOCKED / FAILED
+
+## AS-TARTAN-QA-IMPORT-20261220-01 — PARTIAL
+
+- Time observed: 2026-12-20T20:07 UTC (sandbox clock; source modified times in manifest).
+- Source: TARTAN — Agent-Sync folder `1RXf_K5SB7qZQG6BUxxExvUVjbff7TItu`; review category directly listed.
+- Base branch / revision: `arena/000e4f74-tartan` / `01986ed8ced079c11af89384949140d219edab20`.
+- Four review documents found and imported as v01; source bytes verified against Drive MD5; SHA-256 and mirror hashes in manifest.
+- Source text preserved; metadata headers added. The user authorized publication; no obvious credentials found by targeted keyword scan.
+- Seven other category directories had no direct children at inspection. Root Drive README not imported. Repeat deduplication dry-run not yet executed; result PARTIAL, not full success.
+- This event is an import record; the resulting commit SHA is identified by git history. No game source, QA conclusions, or prior log events were altered.

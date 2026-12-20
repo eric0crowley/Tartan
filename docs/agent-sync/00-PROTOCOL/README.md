@@ -1,6 +1,6 @@
 # 00-PROTOCOL — Protocol mirror
 
-Maps to Drive category `00-PROTOCOL`. The source category and parent TARTAN workspace are **not verified**; no source protocols have been imported. This index is GitHub-side operating guidance for the mirror, not a replacement for the Drive protocol.
+Maps to Drive category `00-PROTOCOL`. The TARTAN workspace and category were enumerated during the 2026-12-20 import; the source protocol category had no direct children at inspection. This index is GitHub-side operating guidance for the mirror, not a replacement for the Drive protocol.
 
 ## One-way, manual procedure
 

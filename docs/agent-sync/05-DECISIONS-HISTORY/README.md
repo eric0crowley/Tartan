@@ -1,3 +1,3 @@
 # 05-DECISIONS-HISTORY
 
-Maps to Drive category `05-DECISIONS-HISTORY`. Source folder identity is **not verified**; eligible-document count is **UNKNOWN**; no decisions have been imported. Preserve decision records verbatim and append corrections as new records; do not turn recommendations into approved decisions.
+Drive category `05-DECISIONS-HISTORY` was directly listed for the 2026-12-20 import and had no direct children at inspection. See the root manifest for current status. Repository-authored files, if any, are not Drive imports.

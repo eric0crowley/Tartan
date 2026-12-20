@@ -1,3 +1,3 @@
 # 06-HANDOVERS
 
-Maps to Drive category `06-HANDOVERS`. Source folder identity is **not verified**; eligible-document count is **UNKNOWN**; no Drive handovers have been imported. Every future handoff must identify recipient, task/revision, next action, evidence, and mirror status.
+Drive category `06-HANDOVERS` was directly listed for the 2026-12-20 import and had no direct children at inspection. See the root manifest for current status. Repository-authored files, if any, are not Drive imports.
