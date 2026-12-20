@@ -1,3 +1,3 @@
 # 01-ENGINEERING-REPORTS
 
-Drive category `01-ENGINEERING-REPORTS` was directly listed for the 2026-12-20 import and had no direct children at inspection. See the root manifest for current status. Repository-authored files, if any, are not Drive imports.
+The ENG-012 report is a Drive-origin engineering snapshot. The earlier ENG-002 report is repository-authored. See the manifest for hashes, privacy status and sync limitations. Independent QA reports belong in `02-REVIEW-REPORTS`.

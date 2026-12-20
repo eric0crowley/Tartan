@@ -50,3 +50,10 @@ Append a new section; do not replace earlier entries.
 - Source text preserved; metadata headers added. The user authorized publication; no obvious credentials found by targeted keyword scan.
 - Seven other category directories had no direct children at inspection. Root Drive README not imported. Repeat deduplication dry-run not yet executed; result PARTIAL, not full success.
 - This event is an import record; the resulting commit SHA is identified by git history. No game source, QA conclusions, or prior log events were altered.
+
+## TARTAN-ENG-012 — PARTIAL
+
+- Base revision: `3da64b396fa075bf8030135c9e9a5e2690a55dbb`; protocol implementation: `af567782971e9e4cf87e7c3646700ebe407365f8`.
+- Drive engineering report created and read back; source checksum matches Drive metadata. Public copy contains only Tartan-relevant content; no private Drive identifier added.
+- Manifest and category index updated. No previous report or log event removed. The mirror commit is identified by Git history.
+- Workspace-wide status remains PARTIAL: historical public snapshots require privacy review and an authorized remediation decision; Drive root README and repeat dry-run remain pending.

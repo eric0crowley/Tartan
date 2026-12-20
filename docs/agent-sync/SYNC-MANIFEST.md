@@ -5,7 +5,7 @@
 - Repository / branch: `eric0crowley/Tartan` / `arena/000e4f74-tartan`.
 - Source: TARTAN — Agent-Sync, within My Drive / My games / Tartan. Folder ID `1RXf_K5SB7qZQG6BUxxExvUVjbff7TItu`.
 - The user directed the GitHub mirror to use the QA Agent-Sync; the workspace and eight category folders were directly enumerated. The DRIVE-001 addendum reports its creation and coordinator authorization.
-- Direction: Drive → GitHub, manual. Status: **PARTIAL** — four review reports imported; the Drive root README was not imported, and a repeat deduplication dry-run remains outstanding. No automated synchronization is configured.
+- Direction: Drive → GitHub, agent-executed at task completion. Status: **PARTIAL** — review reports and ENG-012 report imported; historical privacy review, Drive root README reconciliation and repeat deduplication dry-run remain outstanding. No background synchronization is configured.
 - Source revision prior to this import: `01986ed8ced079c11af89384949140d219edab20`. The commit containing this import is identified by `git log` rather than a self-referential SHA.
 - Times below are Drive metadata; session system clock reported 2026-12-20 UTC. Historical reports retain their own dates and claims even where later events supersede them.
 
@@ -16,7 +16,7 @@ All eight folders were listed in this scan. The seven categories other than revi
 | Category | Direct Drive files found | Imported this run | Status |
 |---|---:|---:|---|
 | 00-PROTOCOL | 0 | 0 | Empty at inspection |
-| 01-ENGINEERING-REPORTS | 0 | 0 | Empty at inspection |
+| 01-ENGINEERING-REPORTS | 1 | 1 | ENG-012 imported; prior inventory was empty |
 | 02-REVIEW-REPORTS | 4 | 4 | Imported; repeat dry-run pending |
 | 03-AGENT-DISCUSSION | 0 | 0 | Empty at inspection |
 | 04-TASK-BOARD | 0 | 0 | Empty at inspection |
@@ -54,3 +54,11 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 - Reports are evidence of what QA reported at their stated revisions, not a fresh validation of current HEAD. QA-005 itself notes its browser/gameplay test was not independently repeated and reports conflicting Node 22 verification statements.
 - Earlier scaffold provenance: audit baseline `72743c7b954d032269a2c5adeaf46d8c87d865dc`; scaffold `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`; final ENG-002 audited revision `47135a9d201c2a38ac691a989105aa2860bc89d2`. `eda043b` recorded an incorrect scaffold SHA and `47135a9` corrected it; history was not rewritten.
 - No unrelated project's workspace is a source. Drive-001 describes historical discovery and later workspace creation; historical statements should not be interpreted as the current folder state.
+
+## TARTAN-ENG-012 — engineering report
+
+- Public copy: `01-ENGINEERING-REPORTS/2026-12-20__TARTAN-ENG-012__AGENT-SYNC-PROTOCOL__v01.md`; version v01.
+- Source SHA-256: `c6900c3c6c36b960b315d888b712926144cc99d0d04d9381d1576e19389bc7cc`; public mirror SHA-256: `0420cb0d88c646b0b6b2e44ba6288bd88eb1518c23efe2cf926fcd9c96287fbd`.
+- Full source report reviewed; no content redactions necessary. Private Drive identifiers omitted from public metadata. The Drive original remains unchanged.
+- Implementation commit `af567782971e9e4cf87e7c3646700ebe407365f8`; the later mirror commit is identified by Git history, not self-reference.
+- Prior public snapshots were not re-published by this task. Some contain unrelated workspace details, so privacy remediation requires a separately authorized decision; no historical record was rewritten or deleted.
