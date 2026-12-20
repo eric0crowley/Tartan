@@ -2,6 +2,11 @@
 
 High-signal repository rules for coding agents working on **Tartan: New Dawn** (`تارتن: طلوعی جدید`).
 
+## Agent-Sync completion rule (TARTAN-ENG-012)
+- For each completed Tartan task, consult `docs/agent-sync/00-PROTOCOL/README.md`, inspect relevant current Drive Agent-Sync records, and carry out the documented Drive-report and sanitized GitHub-mirror handoff when authorized and available.
+- Preserve task-specific restrictions, including read-only or no-commit instructions; never bypass them to synchronize. If access, authorization, privacy, or task constraints prevent a step, report it as pending or blocked rather than claim success.
+- This is an agent-executed handoff, not a background service: no sync occurs without an agent session. Keep Agent-Sync and Source-Sync status separate.
+
 ## Stack & Commands
 - **3D Engine:** Three.js `0.180.0`, custom procedural city (29 districts) + GLB rigged hero (`TartanHero`).
 - **Bundler:** **esbuild** only (`vite build` hangs in this `1.9Gi` RAM sandbox — never run `vite build`).
