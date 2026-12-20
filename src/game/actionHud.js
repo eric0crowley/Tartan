@@ -44,8 +44,8 @@ function injectStyles() {
 
 #tartan-touch-combat{
   --tt-size:54px;
-  bottom:calc(clamp(84px,17vh,142px) + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px));
-  z-index:42;display:none;grid-template-columns:repeat(3,var(--tt-size));gap:7px;
+  top:50%;bottom:auto;left:calc(12px + env(safe-area-inset-left,0px));transform:translateY(-50%);
+  z-index:42;display:none;grid-template-columns:repeat(2,var(--tt-size));gap:7px;
 }
 .tt-btn{
   width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;
@@ -133,7 +133,7 @@ function injectStyles() {
   #tartan-spar-warning{top:calc(213px + env(safe-area-inset-top,0px));}
 }
 @media(max-width:530px) and (pointer:fine){.tc-pill{padding-inline:7px;}.tc-pill .tc-label{display:none;}}
-@media(max-height:480px){#tartan-touch-combat{--tt-size:46px;gap:6px;bottom:calc(56px + env(safe-area-inset-bottom,0px));}}
+@media(max-height:480px){#tartan-touch-combat{--tt-size:46px;gap:6px;}}
 @media(prefers-reduced-motion:reduce){#tartan-action-toast,#tartan-spar-score,.tc-pill{transition:none;}}
 @media(pointer:coarse){
   #tartan-combat-bar{display:none;}
@@ -177,6 +177,7 @@ export function createActionHud({ onPick, onStrike, onHeavy, onDodge, onDive, on
     bar.append(desk)
     const touch = node('button', `tt-btn ${cls}`, short)
     touch.dataset.combat = action
+    touch.setAttribute('aria-label', label)
     touch.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); fn?.() })
     touch.addEventListener('click', e => { if (e.detail === 0) { e.stopPropagation(); fn?.() } })
     touchPad.append(touch)
@@ -237,11 +238,10 @@ export function createActionHud({ onPick, onStrike, onHeavy, onDodge, onDive, on
 
   const toast = node('div')
   toast.id = 'tartan-action-toast'; toast.setAttribute('role', 'status')
-  // Combat is currently disabled, so the six combat action buttons
-  // (ضربه / ضربهٔ ویژه / دفع / تمرکز / رقص / ۵۲ حرکت) would be dead clutter.
-  // Keep the sparring score / warning / toast / motion drawer, but do not mount
-  // the action bar or the touch combat pad.
-  document.body.append(score, drawer, toast, warning)
+  // Enemy drones remain disabled, but free-roam and summit sparring actions
+  // are live. Keep keyboard/mouse actions along the lower edge and give the
+  // six touch actions their own two-column strip away from the left stick.
+  document.body.append(bar, touchPad, score, drawer, toast, warning)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   let toastLife = 0, hidden = true, lastCode, lastPct = -1, lastWarning = -1
 

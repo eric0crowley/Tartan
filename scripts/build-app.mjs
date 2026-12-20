@@ -228,7 +228,18 @@ let html = readFileSync('index.html', 'utf8')
     game.src=${JSON.stringify(`./assets/${jsName}`)}
     document.head.append(game)
   }
-  start()
+  let isFramed=false
+  try { isFramed=window.top!==window.self } catch { isFramed=true }
+  if(isFramed){
+    document.body.insertAdjacentHTML('beforeend',${JSON.stringify(fullGame(site.origin))})
+    const poster=document.createElement('button')
+    poster.id='poster'
+    poster.type='button'
+    poster.setAttribute('aria-label','برای شروع بازی لمس کنید')
+    poster.innerHTML='<span>برای بازی لمس کنید</span>'
+    document.body.append(poster)
+    poster.addEventListener('click',()=>{poster.remove();start()},{once:true})
+  } else start()
 }
 </script>
 </body>`)

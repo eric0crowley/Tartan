@@ -3,6 +3,14 @@ import { hooks } from './hooks.js'
 
 const { clamp, smoothstep } = MathUtils
 
+// Hands are indexed right-first throughout player.wrists and fiber reels:
+// +1 is the hero's right hand, -1 is the left. Positive is the player's
+// right side of the current heading in the X/Z plane.
+export function handForAnchor(anchor, origin, heading) {
+  const side = (anchor.x - origin.x) * heading.z - (anchor.z - origin.z) * heading.x
+  return side <= 0 ? 1 : -1
+}
+
 // A one-way rope constraint. Take up slack as we approach, pay in line
 // under load, and keep the tangential velocity on release.
 export function strand(geo,body,p,v,action) {
@@ -56,7 +64,7 @@ export function strand(geo,body,p,v,action) {
     course.copy(heading)
     axis.subVectors(anchor,origin)
     length = axis.length()
-    action.hand = axis.x*course.z-axis.z*course.x > 0 ? -1 : 1
+    action.hand = handForAnchor(anchor, origin, course)
     action.anchor = anchor
     catchSpeed()
     return true

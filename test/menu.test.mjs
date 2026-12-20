@@ -109,3 +109,23 @@ test('the menu includes Persian warp controls and HUD editor entry', () => {
   assert.match(html, /data-do="photoMode"/)
   assert.doesNotMatch(html, /More controls|Move into walls/)
 })
+
+test('the main-menu controls guide documents current gameplay bindings, not retired combat controls', () => {
+  const source = readFileSync(new URL('../src/game/mainMenu.js', import.meta.url), 'utf8')
+  const guide = source.slice(source.indexOf('function renderControls()'), source.indexOf('function renderRecords()'))
+  for (const binding of ['WASD', 'Shift', 'Space', 'E (نگه‌داشتن)', 'Q یا Ctrl', 'B یا Z', 'P / Esc', 'Tab']) {
+    assert.ok(guide.includes(binding), `controls guide is missing ${binding}`)
+  }
+  assert.match(guide, /در تمرین قله/)
+  assert.match(guide, /J جاخالی، ⇧J تمرکز زمان/)
+  assert.match(guide, /Q یا Ctrl:<\/b> شیرجه/)
+  assert.doesNotMatch(guide, /Q[^<]{0,12}تمرکز|مبارزه و تمرکز زمان/)
+  const overlay = readFileSync(new URL('../src/game/input/overlay.js', import.meta.url), 'utf8')
+  assert.match(overlay, /key\('Q'\)\} شیرجه/)
+  assert.match(overlay, /touch\('dive','شیرجه','شیرجه'\)/)
+  assert.match(overlay, /key\('B'\)\} جهش شتاب‌دهنده/)
+  const controls = readFileSync(new URL('../src/game/controls.js', import.meta.url), 'utf8')
+  assert.match(controls, /KeyE:'grip', Space:'jump', KeyQ:'dive'/)
+  const boost = readFileSync(new URL('../src/game/acrobatic.js', import.meta.url), 'utf8')
+  assert.match(boost, /e\.code === 'KeyB' \|\| e\.code === 'KeyZ'/)
+})

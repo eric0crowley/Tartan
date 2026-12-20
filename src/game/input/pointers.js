@@ -5,6 +5,7 @@
 import { land, slide } from './cluster.js'
 import { storage } from '../storage.js'
 import { getStickZone, extractHudLayout, getOrientation } from './hudLayout.js'
+import { canPinch, isInPinchZone } from './pinch.js'
 
 const SLOP = 22
 // How far the swing button has to be thrown to ask for a corner, as a
@@ -22,6 +23,9 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
   // Active touch pointer ids, used to detect a two-finger pinch gesture.
   const touches = []
   let pinchPrev = 0, pinching = false
+  // Pinch is an intentional camera gesture only when both fingers began
+  // in the central playfield; edge controls (especially swing + look) never zoom.
+  const inPinchZone = (p) => isInPinchZone(p,innerWidth,innerHeight)
   let aimX=0, aimY=0, whip=0
   // What the swing button's stick has turned the view by over the last few
   // ticks, and what of that is being handed back.
@@ -182,7 +186,8 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
     // drawn edge. It can slide from there onto the others.
     const buttons = touch ? cluster() : null
     const target = (touch ? land(buttons,e.clientX,e.clientY)?.button : e.target.closest('[data-hold]')) ?? canvas
-    const source = { target, id, x:e.clientX, y:e.clientY, ox:e.clientX, oy:e.clientY }
+    const source = { target, id, x:e.clientX, y:e.clientY, ox:e.clientX, oy:e.clientY,
+      pinchStart: touch && inPinchZone({x:e.clientX,y:e.clientY}) }
     const action = target.dataset.hold
     if (e.pointerType === 'mouse' && captured()) return
     if (action) {
@@ -377,8 +382,9 @@ export function pointers(on, canvas, state, held, ui, invoke, feel=()=>{}) {
     backX -= giveX
     backY -= giveY
     // Two-finger pinch: zoom the camera toward Tartan (pinch-in = closer).
-    pinching = touches.length >= 2 &&
-      !!active.get(touches[touches.length-1]) && !!active.get(touches[touches.length-2])
+    const pinchA = active.get(touches[touches.length-1])
+    const pinchB = active.get(touches[touches.length-2])
+    pinching = touches.length >= 2 && canPinch(pinchA, pinchB, innerWidth, innerHeight)
     if (pinching) {
       const a = active.get(touches[touches.length-1])
       const b = active.get(touches[touches.length-2])
