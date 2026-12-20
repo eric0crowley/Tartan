@@ -57,3 +57,8 @@ Append a new section; do not replace earlier entries.
 - Drive engineering report created and read back; source checksum matches Drive metadata. Public copy contains only Tartan-relevant content; no private Drive identifier added.
 - Manifest and category index updated. No previous report or log event removed. The mirror commit is identified by Git history.
 - Workspace-wide status remains PARTIAL: historical public snapshots require privacy review and an authorized remediation decision; Drive root README and repeat dry-run remain pending.
+
+## Reconciliation — 2026-12-18 — PARTIAL
+
+- Re-listed the canonical root and all eight direct categories; existing source downloads match the current Drive metadata checksums.
+- Verified the ENG-012 report at its GitHub mirror commit and added a Drive-origin reconciliation report after full privacy review. Historical privacy review and stale root README reconciliation remain open.

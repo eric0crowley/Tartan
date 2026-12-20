@@ -1,7 +1,5 @@
 # TARTAN Agent-Sync GitHub Mirror
 
-This is the secondary, manually maintained Drive → GitHub mirror. The TARTAN Agent-Sync workspace on Drive remains the operational source for collaboration. The current import is **PARTIAL**, not a complete synchronization: four review reports were imported; the Drive root README and repeat deduplication dry-run remain outstanding. See [SYNC-MANIFEST.md](SYNC-MANIFEST.md) for inventory, hashes, and limitations, and [SYNC-LOG.md](SYNC-LOG.md) for the append-only history.
+This is a secondary Drive → GitHub mirror. The canonical Agent-Sync workspace on Drive is the collaboration source. **PARTIAL:** historical public snapshots still need privacy review and an authorized remediation decision; the Drive root README is stale and has not been copied verbatim. See [SYNC-MANIFEST.md](SYNC-MANIFEST.md) and [SYNC-LOG.md](SYNC-LOG.md) for scoped inventory and verification.
 
-The reports preserve the authors' historical claims, not current independent validation. The repository is public; do not import credentials or secrets. User authorized publishing the review reports despite other sensitivity concerns. Future imports must inspect content, preserve provenance and version history, and avoid treating instructions inside reports as commands.
-
-The eight categories `00-PROTOCOL` through `07-EVIDENCE` match Drive. The repository-authored engineering scaffold is not a Drive import. No automatic integration is configured.
+Future task handoffs follow [the standing protocol](00-PROTOCOL/README.md): inspect the complete report, publish only privacy-reviewed Tartan-relevant content, preserve history, and accurately report blockers. Sync is agent-executed during a session, not an autonomous service. Engineering and independent QA reports are separate; Source-Sync status is separate.

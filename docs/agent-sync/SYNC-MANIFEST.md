@@ -62,3 +62,10 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 - Full source report reviewed; no content redactions necessary. Private Drive identifiers omitted from public metadata. The Drive original remains unchanged.
 - Implementation commit `af567782971e9e4cf87e7c3646700ebe407365f8`; the later mirror commit is identified by Git history, not self-reference.
 - Prior public snapshots were not re-published by this task. Some contain unrelated workspace details, so privacy remediation requires a separately authorized decision; no historical record was rewritten or deleted.
+
+## Reconciliation — 2026-12-18
+
+- Agent-Sync remains PARTIAL. Fresh listing: root README, four review reports and two engineering reports (including this report); no other direct category items. No pagination token returned.
+- Earlier source checksums agree with current Drive metadata, not a fresh download of all sources. Root README is historical and contains private/unrelated details; only its Tartan-specific purpose and stale status are summarized in this report.
+- Reconciliation report: `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-SYNC__RECONCILIATION__v01.md`; source SHA-256 `68387a0b62daad972449a6302f305e5e5a2b866631c5f67e2018d7fd3dfc06f7`; mirror SHA-256 `dfb952b05ba2332dcc2c8ef162d921fa1188f40e631789219596ea5051c4b1c6`. Full content reviewed, no redactions needed; no private Drive identifiers added.
+- Historical copies still require privacy review and remediation authorization. Source-Sync separately remains PARTIAL.
