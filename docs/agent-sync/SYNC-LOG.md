@@ -17,7 +17,7 @@ Do not delete or rewrite prior events. A blocked discovery is not a successful s
 - Security exclusions: no source documents transferred; unrelated RAGE-OF-FIGHT workspace excluded. Candidate private TARTAN team folder was not treated as source.
 - Hash verification: no Drive-source hashes to compare. No Drive document was claimed as mirrored.
 - GitHub branch: `arena/000e4f74-tartan`.
-- Final mirror commit SHA: Recorded in the TARTAN-ENG-002 handoff after commit; this event describes the discovery and scaffold, not a successful sync.
+- Mirror scaffold commit SHA: `2d50faa7f0bb0e3a6f32c8f51d1d08f6d46ff19f` (the repository-authored scaffold; not a successful Drive sync).
 - Result: **BLOCKED**.
 
 ## Future event template

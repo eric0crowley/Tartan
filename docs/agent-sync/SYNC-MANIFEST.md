@@ -13,7 +13,7 @@
 - Last successful synchronization timestamp: **None; no successful source sync has occurred.**
 - Last discovery attempt: 2026-12-18 UTC (time unavailable in session context)
 - Source revision inspected: `72743c7b954d032269a2c5adeaf46d8c87d865dc`
-- Initial mirror-content commit: See TARTAN-ENG-002 implementation report / Git history. This is a GitHub-authored scaffold, not a Drive sync.
+- Initial mirror-content commit: `2d50faa7f0bb0e3a6f32c8f51d1d08f6d46ff19f` (scaffold commit; no Drive documents imported).
 
 ## Source workspace
 
