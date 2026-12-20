@@ -6,6 +6,7 @@
 - Project ID: TARTAN
 - Repository: https://github.com/eric0crowley/Tartan
 - Working branch inspected: `arena/000e4f74-tartan`
+- Current GitHub Mirror HEAD: `316fe70d03ad11c851d440ad17eab286858f505e`
 - Primary operational source: Google Drive Agent-Sync (not verified)
 - Secondary mirror: `docs/agent-sync/`
 - Synchronization direction: Drive → GitHub only
