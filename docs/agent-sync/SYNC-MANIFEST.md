@@ -69,3 +69,10 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 - Earlier source checksums agree with current Drive metadata, not a fresh download of all sources. Root README is historical and contains private/unrelated details; only its Tartan-specific purpose and stale status are summarized in this report.
 - Reconciliation report: `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-SYNC__RECONCILIATION__v01.md`; source SHA-256 `68387a0b62daad972449a6302f305e5e5a2b866631c5f67e2018d7fd3dfc06f7`; mirror SHA-256 `dfb952b05ba2332dcc2c8ef162d921fa1188f40e631789219596ea5051c4b1c6`. Full content reviewed, no redactions needed; no private Drive identifiers added.
 - Historical copies still require privacy review and remediation authorization. Source-Sync separately remains PARTIAL.
+
+## TARTAN-ENG-011 / QA-007 — task handoff
+
+- Agent-Sync workspace-wide: PARTIAL; historical privacy review and stale root README remain pending. Source-Sync independently PARTIAL.
+- Base and tested revision `09af3371d8df359c81dc1e21a3d60b1a6e0e3876`. Both Drive originals read fully and screened before publication; no redactions required and no private Drive IDs included in the new mirror headers. Engineering and independent QA remain separate.
+- `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-011__GAMEPLAY-ACCEPTANCE-PLAN__v01.md`: source SHA-256 `79d960c21759c298b10a195c30b7a07bdeaa5b71b322904f4b1e56b215a8b523`; mirror SHA-256 `56a91162e4422b4339c902e1954005c218f0c090043badd69d4ee08ba0968084`.
+- `02-REVIEW-REPORTS/2026-12-18__TARTAN-QA-007__INDEPENDENT-REVIEW-FA__v01.md`: source SHA-256 `8e6694fd5d6df0968905438f629ba04a600f2efa65b4b77aac2470faadb1a797`; mirror SHA-256 `99516b8b99036dacd3e6b5faffb3897dd887314e218b48663ca7da5c423564a0`.

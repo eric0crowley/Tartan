@@ -62,3 +62,8 @@ Append a new section; do not replace earlier entries.
 
 - Re-listed the canonical root and all eight direct categories; existing source downloads match the current Drive metadata checksums.
 - Verified the ENG-012 report at its GitHub mirror commit and added a Drive-origin reconciliation report after full privacy review. Historical privacy review and stale root README reconciliation remain open.
+
+## TARTAN-ENG-011 — report mirrored; workspace PARTIAL
+
+- Inspected QA-007 and completed clean asset/build/unit feasibility on revision `09af3371d8df359c81dc1e21a3d60b1a6e0e3876`. Browser executable unavailable; gameplay not tested.
+- New engineering report created and verified in Drive; QA-007 preserved and separately mirrored after full privacy review. The final mirror commit is identified by Git history. No test infrastructure or gameplay change was made.
