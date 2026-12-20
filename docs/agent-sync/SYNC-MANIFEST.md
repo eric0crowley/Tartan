@@ -12,8 +12,10 @@
 - Overall synchronization status: **BLOCKED — SOURCE WORKSPACE NOT VERIFIED**
 - Last successful synchronization timestamp: **None; no successful source sync has occurred.**
 - Last discovery attempt: 2026-12-18 UTC (time unavailable in session context)
-- Source revision inspected: `72743c7b954d032269a2c5adeaf46d8c87d865dc`
-- Initial mirror-content commit: `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a` (scaffold commit; no Drive documents imported).
+- Audit baseline: `72743c7b954d032269a2c5adeaf46d8c87d865dc`
+- Initial scaffold commit: `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a` (scaffold commit; no Drive documents imported)
+- Final audited revision: `47135a9d201c2a38ac691a989105aa2860bc89d2`
+- Commit-chain correction: `eda043b` temporarily recorded an incorrect full scaffold SHA; `47135a9` corrected the reference. The original commit remains in history.
 
 ## Source workspace
 

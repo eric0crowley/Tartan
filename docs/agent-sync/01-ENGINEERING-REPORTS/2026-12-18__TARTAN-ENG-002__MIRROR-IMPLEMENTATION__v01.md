@@ -5,7 +5,7 @@
 **Starting branch:** `arena/000e4f74-tartan`.
 **Starting SHA:** `72743c7b954d032269a2c5adeaf46d8c87d865dc`.
 **Source SHA inspected:** Same as starting SHA.
-**Initial scaffold commit SHA:** `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`. **Final branch HEAD:** Provided in the formal handoff (the final metadata update commit cannot embed its own resulting SHA).
+**Initial scaffold commit SHA:** `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`. **Final audited revision for TARTAN-ENG-002:** `47135a9d201c2a38ac691a989105aa2860bc89d2`.
 **Evidence convention:** E0 unsupported; E1 written record/metadata; E2 reproducible or directly inspected technical evidence; E3 independent QA; E4 physical-device/real-world verification.
 
 ## Executive summary
@@ -115,3 +115,16 @@ The exact UTC time was not available in session context. Drive metadata returned
 ## Handoff
 
 The mirror scaffold is ready for independent review as a **blocked bootstrap**, not an operational sync. The coordinator should obtain the canonical Drive folder identity from the CEO, then issue a scoped follow-up task for source inventory and imports. No direct handoff was sent to the independent QA agent.
+
+## Append-only correction — TARTAN-ENG-003 (QA findings)
+
+This correction preserves the earlier history and does not rewrite Git commits. QA found that the manifest lacked a complete baseline-to-audited-revision chain and that the report did not explain an intervening incorrect SHA entry. Git objects and parent relationships were checked directly with `git cat-file` and `git show`:
+
+1. Baseline `72743c7b954d032269a2c5adeaf46d8c87d865dc` — `Improve gameplay HUD and central pinch controls`.
+2. `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`, parent `72743c7b954d032269a2c5adeaf46d8c87d865dc` — `Add blocked GitHub Agent-Sync mirror scaffold`.
+3. `eda043b70b7f5f7bdd7874c1656442f694cd0def`, parent `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a` — `Record Agent-Sync scaffold revision and blocked source status`.
+4. `47135a9d201c2a38ac691a989105aa2860bc89d2`, parent `eda043b70b7f5f7bdd7874c1656442f694cd0def` — `Correct Agent-Sync scaffold commit reference`; this was the final audited HEAD for ENG-002.
+
+The manifest version committed in `eda043b` temporarily recorded `2d50faa7f0bb0e3a6f32c8f51d1d08f6d46ff19f` as the scaffold SHA. That value is incorrect: Git confirms the actual scaffold object is `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`. Commit `47135a9` corrected the manifest, sync log, and report reference. The temporary error is intentionally recorded here rather than hidden; none of these commits was rewritten.
+
+This correction changes documentation only. The operational Drive sync remains **BLOCKED**; no Drive files were imported.
