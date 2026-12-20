@@ -13,7 +13,7 @@
 - Last successful synchronization timestamp: **None; no successful source sync has occurred.**
 - Last discovery attempt: 2026-12-18 UTC (time unavailable in session context)
 - Source revision inspected: `72743c7b954d032269a2c5adeaf46d8c87d865dc`
-- Initial mirror-content commit: `2d50faa7f0bb0e3a6f32c8f51d1d08f6d46ff19f` (scaffold commit; no Drive documents imported).
+- Initial mirror-content commit: `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a` (scaffold commit; no Drive documents imported).
 
 ## Source workspace
 

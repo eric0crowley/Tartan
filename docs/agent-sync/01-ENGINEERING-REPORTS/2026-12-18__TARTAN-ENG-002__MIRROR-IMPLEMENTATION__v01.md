@@ -5,7 +5,7 @@
 **Starting branch:** `arena/000e4f74-tartan`.
 **Starting SHA:** `72743c7b954d032269a2c5adeaf46d8c87d865dc`.
 **Source SHA inspected:** Same as starting SHA.
-**Initial scaffold commit SHA:** `2d50faa7f0bb0e3a6f32c8f51d1d08f6d46ff19f`. **Final branch HEAD:** Provided in the formal handoff (the final metadata update commit cannot embed its own resulting SHA).
+**Initial scaffold commit SHA:** `2d50faa419a3fa5ad3fd8c8efa9dc8252ebca29a`. **Final branch HEAD:** Provided in the formal handoff (the final metadata update commit cannot embed its own resulting SHA).
 **Evidence convention:** E0 unsupported; E1 written record/metadata; E2 reproducible or directly inspected technical evidence; E3 independent QA; E4 physical-device/real-world verification.
 
 ## Executive summary
