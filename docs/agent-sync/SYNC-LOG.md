@@ -67,3 +67,7 @@ Append a new section; do not replace earlier entries.
 
 - Inspected QA-007 and completed clean asset/build/unit feasibility on revision `09af3371d8df359c81dc1e21a3d60b1a6e0e3876`. Browser executable unavailable; gameplay not tested.
 - New engineering report created and verified in Drive; QA-007 preserved and separately mirrored after full privacy review. The final mirror commit is identified by Git history. No test infrastructure or gameplay change was made.
+
+## Offline HTML build handoff — PARTIAL workspace sync
+
+- Clean offline HTML build from `e399668d02b79166833733dfb39f93d5f037dfd4` completed; no gameplay test. Drive report verified and privacy-reviewed before mirroring; no game source or historical reports changed.

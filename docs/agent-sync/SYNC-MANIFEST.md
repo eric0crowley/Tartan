@@ -76,3 +76,8 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 - Base and tested revision `09af3371d8df359c81dc1e21a3d60b1a6e0e3876`. Both Drive originals read fully and screened before publication; no redactions required and no private Drive IDs included in the new mirror headers. Engineering and independent QA remain separate.
 - `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-011__GAMEPLAY-ACCEPTANCE-PLAN__v01.md`: source SHA-256 `79d960c21759c298b10a195c30b7a07bdeaa5b71b322904f4b1e56b215a8b523`; mirror SHA-256 `56a91162e4422b4339c902e1954005c218f0c090043badd69d4ee08ba0968084`.
 - `02-REVIEW-REPORTS/2026-12-18__TARTAN-QA-007__INDEPENDENT-REVIEW-FA__v01.md`: source SHA-256 `8e6694fd5d6df0968905438f629ba04a600f2efa65b4b77aac2470faadb1a797`; mirror SHA-256 `99516b8b99036dacd3e6b5faffb3897dd887314e218b48663ca7da5c423564a0`.
+
+## Offline HTML build handoff
+
+- Source revision `e399668d02b79166833733dfb39f93d5f037dfd4`; gameplay not verified. Full report privacy-reviewed; no private identifiers added.
+- Mirror `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-OFFLINE-BUILD-e399668__v01.md`; source SHA-256 `43abae0c400d51524ee825343e4b6b79bba7ad5948e1edc17c1667864c6a53f5`; mirror SHA-256 `168d36356b42eccfe5fefb562d41148193abe7a793f710fab4f49c50f2dd60f1`. Agent-Sync and Source-Sync remain PARTIAL.
