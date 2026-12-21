@@ -81,3 +81,8 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 
 - Source revision `e399668d02b79166833733dfb39f93d5f037dfd4`; gameplay not verified. Full report privacy-reviewed; no private identifiers added.
 - Mirror `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-OFFLINE-BUILD-e399668__v01.md`; source SHA-256 `43abae0c400d51524ee825343e4b6b79bba7ad5948e1edc17c1667864c6a53f5`; mirror SHA-256 `168d36356b42eccfe5fefb562d41148193abe7a793f710fab4f49c50f2dd60f1`. Agent-Sync and Source-Sync remain PARTIAL.
+
+## Chromium setup handoff
+
+- Source revision `804f766b77dfd0907e37630fe6779ddabd384531`; launch and WebGL2 smoke only, gameplay not tested. Full report privacy reviewed; no private identifiers added.
+- Mirror `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-CHROMIUM-SETUP-804f766__v01.md`; source SHA-256 `75391282f7541f553563c55556a39a7b72c2ade573210ca43b1ddf97c975353f`; mirror SHA-256 `26241c05c71bd95f8ed6a5f95bfba1b5b0122ce2676977c71852fedfc43dd848`. Agent-Sync and Source-Sync remain PARTIAL.

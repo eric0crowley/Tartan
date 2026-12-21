@@ -5,3 +5,5 @@ The ENG-012 report is a Drive-origin engineering snapshot. The earlier ENG-002 r
 - [ENG-011: gameplay acceptance plan](2026-12-18__TARTAN-ENG-011__GAMEPLAY-ACCEPTANCE-PLAN__v01.md) — approval required before implementation.
 
 - [Offline HTML build handoff](2026-12-18__TARTAN-OFFLINE-BUILD-e399668__v01.md) — build evidence, gameplay not tested.
+
+- [Chromium setup handoff](2026-12-18__TARTAN-CHROMIUM-SETUP-804f766__v01.md) — launch smoke only.

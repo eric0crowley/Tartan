@@ -71,3 +71,7 @@ Append a new section; do not replace earlier entries.
 ## Offline HTML build handoff — PARTIAL workspace sync
 
 - Clean offline HTML build from `e399668d02b79166833733dfb39f93d5f037dfd4` completed; no gameplay test. Drive report verified and privacy-reviewed before mirroring; no game source or historical reports changed.
+
+## Chromium setup handoff — workspace sync PARTIAL
+
+- Alternative headless Chromium launched with WebGL2 software rendering; no gameplay test. Drive report verified, privacy reviewed and mirrored; no game source or historical report changed.
