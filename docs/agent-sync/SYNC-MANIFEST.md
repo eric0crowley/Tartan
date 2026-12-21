@@ -92,3 +92,9 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 - Drive root and all direct categories enumerated: 5 engineering and 5 review reports before this handoff; metadata MD5 matched local downloaded sources, each appeared once in existing mirror. No fresh download of all ten was performed; no new report snapshot needed apart from this handoff.
 - Report `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-AGENT-SYNC-CHECK-b6286cf__v01.md`; source SHA-256 `ee8225936621a3a34318f45d232048e12f4a6b60c89dd069ba70aa3f3e017a14`, mirror SHA-256 `78d47e0c7c82ef35dd9973e73565bfd95cec1dee3d442ebfcbee4dd15355c295`. Fully privacy reviewed; no redactions needed.
 - Workspace remains PARTIAL: stale root README and historical privacy review/remediation pending; Source-Sync separately PARTIAL and not checked here.
+
+## Reconciliation at b5dc848 — PARTIAL
+
+- Direct Drive categories inspected; eleven prior reports matched Drive metadata MD5 and prior local downloads, and were already mirrored. One newly discovered historical [task board](04-TASK-BOARD/2026-12-18__TARTAN-LIVE-TASK-BOARD__v01.md) was downloaded, reviewed and mirrored after redacting a Drive ID and a local path; its claims and historical SHA are not independently verified. Source SHA-256 `81ba15abb4b029ffcc8b67fc0f9f5f6fd4b2c4acdd7702a6bf0bdd6bc6b25ceb`; mirror SHA-256 `d4f979db11c22dbfa9bc06d26ad9ad18b8a283541fe3363e62baa3ba6733bf76`.
+- [Engineering check](01-ENGINEERING-REPORTS/2026-12-18__TARTAN-SYNC-CHECK-b5dc848__v01.md) source SHA-256 `351b8cb9ad98fe7238416589caa5a659baf9981e58b8113cb32071e57b62051f`; mirror SHA-256 `065dc64aa931e9911d3cf7109daebec9c4f838a06eccd9a53e8ac1a6954ec025`. Fully reviewed, no redactions.
+- Agent-Sync remains PARTIAL: historical privacy review and stale root README remain unresolved. Source-Sync remains separately PARTIAL; the current `AGENTS.md` differs from the previously compared revision. No gameplay or independent QA performed.

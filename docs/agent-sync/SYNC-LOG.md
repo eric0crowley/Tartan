@@ -79,3 +79,7 @@ Append a new section; do not replace earlier entries.
 ## Agent-Sync mirror check — b6286cf — PARTIAL
 
 - Listed root and eight direct categories; compared Drive checksums with previous local downloads and checked existing mirror coverage. No duplicate imported; engineering handoff added after privacy review. Historical privacy and root README limitations remain.
+
+## Reconciliation at b5dc848 — PARTIAL
+
+- Matched eleven existing report sources by metadata MD5 and prior local copies; added a sanitized historical task-board snapshot and an engineering handoff. Checked canonical source metadata and Git delta; current source parity and independent QA remain unverified.

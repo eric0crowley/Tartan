@@ -9,3 +9,5 @@ The ENG-012 report is a Drive-origin engineering snapshot. The earlier ENG-002 r
 - [Chromium setup handoff](2026-12-18__TARTAN-CHROMIUM-SETUP-804f766__v01.md) — launch smoke only.
 
 - [Agent-Sync mirror check](2026-12-18__TARTAN-AGENT-SYNC-CHECK-b6286cf__v01.md) — direct-category reconciliation.
+
+- [Agent and source synchronization check](2026-12-18__TARTAN-SYNC-CHECK-b5dc848__v01.md).
