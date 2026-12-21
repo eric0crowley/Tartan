@@ -75,3 +75,7 @@ Append a new section; do not replace earlier entries.
 ## Chromium setup handoff — workspace sync PARTIAL
 
 - Alternative headless Chromium launched with WebGL2 software rendering; no gameplay test. Drive report verified, privacy reviewed and mirrored; no game source or historical report changed.
+
+## Agent-Sync mirror check — b6286cf — PARTIAL
+
+- Listed root and eight direct categories; compared Drive checksums with previous local downloads and checked existing mirror coverage. No duplicate imported; engineering handoff added after privacy review. Historical privacy and root README limitations remain.

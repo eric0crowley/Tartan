@@ -86,3 +86,9 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 
 - Source revision `804f766b77dfd0907e37630fe6779ddabd384531`; launch and WebGL2 smoke only, gameplay not tested. Full report privacy reviewed; no private identifiers added.
 - Mirror `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-CHROMIUM-SETUP-804f766__v01.md`; source SHA-256 `75391282f7541f553563c55556a39a7b72c2ade573210ca43b1ddf97c975353f`; mirror SHA-256 `26241c05c71bd95f8ed6a5f95bfba1b5b0122ce2676977c71852fedfc43dd848`. Agent-Sync and Source-Sync remain PARTIAL.
+
+## Agent-Sync mirror check — b6286cf
+
+- Drive root and all direct categories enumerated: 5 engineering and 5 review reports before this handoff; metadata MD5 matched local downloaded sources, each appeared once in existing mirror. No fresh download of all ten was performed; no new report snapshot needed apart from this handoff.
+- Report `01-ENGINEERING-REPORTS/2026-12-18__TARTAN-AGENT-SYNC-CHECK-b6286cf__v01.md`; source SHA-256 `ee8225936621a3a34318f45d232048e12f4a6b60c89dd069ba70aa3f3e017a14`, mirror SHA-256 `78d47e0c7c82ef35dd9973e73565bfd95cec1dee3d442ebfcbee4dd15355c295`. Fully privacy reviewed; no redactions needed.
+- Workspace remains PARTIAL: stale root README and historical privacy review/remediation pending; Source-Sync separately PARTIAL and not checked here.
