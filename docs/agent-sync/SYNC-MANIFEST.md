@@ -108,3 +108,8 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 
 - Implementation revision `4cde31b8fd0bfd5ffa5ec278ee82d5ce72dca19f`; [engineering report](01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-013__PROGRESS__v01.md) was privacy reviewed with no redactions. Source SHA-256 `18cb0ea52bbe71a6e69ca91006b2cf1aaab4447cc5f2e2b6a1f00ec10d2289ad`; mirror SHA-256 `451037385026d0355468c382fa8a1b1aeca9ad675ef988933328e7602653ef8f`.
 - Unit/audit and isolated DOM tests passed; full browser suite failed, safe-area and visual acceptance are incomplete. Agent-Sync and Source-Sync remain separately PARTIAL.
+
+## ENG-014 engineering audit — scoped / limitations
+
+- Audited revision `49750c0ed6f87a9ac4fd1de1662c012907bf89dd`; [read-only engineering audit](01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-014__ENGINEERING-AUDIT__v01.md) created in canonical Drive engineering category and verified via MD5. Entire report privacy reviewed; no redactions. Source SHA-256 `978cd9b1945c901d8519bd72511581ef8719a956283b7323a712dfcd3dce19d9`; mirror SHA-256 `5c38b78a9aa0bccdcfeeca7880dd80916851d2b468a48546608f3bf505b5870c`.
+- Unit/audit passed; current CI failed with unavailable logs. Browser acceptance, current clean build, physical device and independent QA not established. Agent-Sync and Source-Sync remain separately PARTIAL; historical privacy issues and stale root README remain open.

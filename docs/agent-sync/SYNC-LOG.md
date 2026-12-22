@@ -91,3 +91,7 @@ Append a new section; do not replace earlier entries.
 ## ENG-013 implementation progress — INCOMPLETE
 
 - Recorded implementation revision, passing unit/audit and isolated editor harness, failed full browser run, and outstanding safe-area/acceptance work. No QA approval claimed.
+
+## ENG-014 engineering audit — scoped / limitations
+
+- Read-only source investigation at 49750c0; added an engineering report to canonical Drive and a fully screened GitHub snapshot. Existing QA records remain independent and unmodified. No game source, tests, assets or build/workflow changed. Agent-Sync PARTIAL; Source-Sync PARTIAL and not reverified.
