@@ -24,7 +24,7 @@ function injectStyles() {
   border:1px solid rgba(112,224,215,.30);background:rgba(8,14,23,.74);backdrop-filter:blur(9px);
   box-shadow:0 8px 24px rgba(0,0,0,.38);
 }
-.tc-pill,.tt-btn{
+.tc-pill{
   color:#eaf6f8;border:1px solid rgba(255,255,255,.17);white-space:nowrap;cursor:pointer;
   font:800 11px/1.1 Vazirmatn,sans-serif;touch-action:manipulation;
 }
@@ -32,7 +32,7 @@ function injectStyles() {
   display:flex;align-items:center;gap:5px;min-height:32px;padding:4px 9px;border-radius:999px;
   background:rgba(255,255,255,.052);transition:background .12s,border-color .12s;
 }
-.tc-pill:hover,.tt-btn:active{background:rgba(70,224,212,.20);border-color:#73e9dd;}
+.tc-pill:hover{background:rgba(70,224,212,.20);border-color:#73e9dd;}
 .tc-pill.gold,.tt-btn.gold{border-color:rgba(255,209,102,.50);color:#ffedb5;}
 .tc-pill kbd,#tartan-spar-warning kbd{
   font:800 10px/1.15 Vazirmatn,sans-serif;direction:ltr;
@@ -47,11 +47,7 @@ function injectStyles() {
   top:50%;bottom:auto;left:calc(12px + env(safe-area-inset-left,0px));transform:translateY(-50%);
   z-index:42;display:none;grid-template-columns:repeat(2,var(--tt-size));gap:7px;
 }
-.tt-btn{
-  width:var(--tt-size);height:var(--tt-size);border-radius:50%;padding:0;
-  border-color:rgba(112,224,215,.52);background:rgba(9,16,26,.70);
-  backdrop-filter:blur(7px);box-shadow:0 5px 16px rgba(0,0,0,.37);
-}
+.tt-btn{ width:var(--tt-size);height:var(--tt-size); }
 
 #tartan-spar-score{
   top:calc(59px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:42;
@@ -175,6 +171,7 @@ export function createActionHud({ onPick, onStrike, onHeavy, onDodge, onDive, on
     desk.append(node('span', 'tc-label', label), node('kbd', null, key))
     desk.addEventListener('click', e => { e.stopPropagation(); fn?.() })
     bar.append(desk)
+    if (action === 'dive') continue // Focus is the primary right-side touch control.
     const touch = node('button', `tt-btn ${cls}`, short)
     touch.dataset.combat = action
     touch.setAttribute('aria-label', label)
@@ -240,7 +237,7 @@ export function createActionHud({ onPick, onStrike, onHeavy, onDodge, onDive, on
   toast.id = 'tartan-action-toast'; toast.setAttribute('role', 'status')
   // Enemy drones remain disabled, but free-roam and summit sparring actions
   // are live. Keep keyboard/mouse actions along the lower edge and give the
-  // six touch actions their own two-column strip away from the left stick.
+  // five touch actions their own two-column strip away from the left stick.
   document.body.append(bar, touchPad, score, drawer, toast, warning)
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   let toastLife = 0, hidden = true, lastCode, lastPct = -1, lastWarning = -1

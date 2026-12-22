@@ -26,14 +26,13 @@ import { graphics } from './graphics.js'
 import { vitals } from './vitals.js'
 import {
   playThwip, playRelease, playTrickChime, playHeroLanding,
-  playBoost, playAchievement, playWarp,
+  playBoost, playWarp,
   playStrikeWhoosh, playHitImpact, playGuardClang, playBulletTimeDive, playSparringCue,
 } from './sound/tartanAudio.js'
 import { acrobatic } from './game/acrobatic.js'
 import { storage } from './game/storage.js'
 import { createFX } from './game/fx.js'
 
-import { createAchievements } from './game/achievements.js'
 import { renderLocalRecords } from './game/recordsPanel.js'
 import { LANDMARKS } from './game/landmarks.js'
 import { saveManager } from './game/save.js'
@@ -191,7 +190,6 @@ function realtime(ctx, game) {
       if (sound.enabled) sound.effect((audio, out) => playUpdraftSound(audio, out))
       fx.shockwave('#46e0d4', 0.6)
       aerial.refill(0.45)
-      achievements.noteUpdraft()
       ui.rumble?.(0.25, 0.55, 80)
     },
   })
@@ -201,18 +199,11 @@ function realtime(ctx, game) {
       if (sound.enabled) sound.effect((audio, out) => playShutterSound(audio, out))
       if (isNew && spot) {
         fx.shockwave('#ffd166', 0.85)
-        achievements.notePhoto(photoChallenges.capturedCount, photoChallenges.totalCount)
         autoSaveNow()
       }
     },
   })
-  const achievements = createAchievements({
-    onUnlock() {
-      if (sound.enabled) sound.effect((audio, out) => playAchievement(audio, out))
-      fx.shockwave('#ffd166', 0.95)
-      autoSaveNow()
-    },
-  })
+
 
   let menuOpen = !proof
   let photoMode = false
@@ -246,7 +237,6 @@ function realtime(ctx, game) {
     if (!lm?.warp) return
     game.warpTo(lm.warp, lm.warpYaw, lm.warpPitch)
     aerial.refill(1.0)
-    achievements.noteDistrict(id)
     if (sound.enabled) sound.effect((audio, out) => playWarp(audio, out))
     fx.boostPulse(lm.color)
     autoSaveNow()
@@ -329,7 +319,7 @@ function realtime(ctx, game) {
     },
     board() {
       ui.menu.view('panel')
-      renderLocalRecords(ui.menu.panel, achievements, () => ui.menu.view('menu'))
+      renderLocalRecords(ui.menu.panel, () => ui.menu.view('menu'))
     },
     leaderboard() {
       if (menuOpen || photoMode) return
@@ -369,12 +359,10 @@ function realtime(ctx, game) {
     onBoost() {
       if (sound.enabled) sound.effect((audio, out) => playBoost(audio, out))
       fx.boostPulse(TARTAN_ACCENT)
-      achievements.noteBoost()
       ui.rumble?.(0.6, 0.9, 120)
     },
     onStats(s) {
       if (s?.comboPoints && s.comboPoints > missionBestCombo) missionBestCombo = s.comboPoints
-      achievements.noteStats(s)
     },
   })
   let missionBestCombo = 0
@@ -389,6 +377,7 @@ function realtime(ctx, game) {
     },
     onClose() {
       hudEditing = false
+      lastHudOri = getOrientation()
       if (hudEditorReturn === 'menu') {
         menuOpen = true
         state.paused = true
@@ -443,7 +432,6 @@ function realtime(ctx, game) {
       resume()
     },
     startNewGame({ wipeRecords } = {}) {
-      achievements.reload()
       hasEnteredGame = true
       menuOpen = false
       sound.start()
@@ -458,13 +446,11 @@ function realtime(ctx, game) {
     },
     loadAndEnter(slotId) {
       const snap = saveManager.loadSlot(slotId)
-      achievements.reload()
       hasEnteredGame = true
       menuOpen = false
       sound.start()
       if (snap) {
         game.applySnapshot(snap)
-        achievements.noteDistrict(snap.districtId)
       } else {
         game.summit()
       }
@@ -525,7 +511,6 @@ function realtime(ctx, game) {
             completedNight: game.time.isNight,
           })
           if (res.missionId === 'dawn_trial') storage.recordRun(res.time)
-          achievements.noteMissionComplete({ completedNight: game.time.isNight, medal: rec?.medal })
           autoSaveNow()
           card = 0
           state.paused = true
@@ -565,7 +550,6 @@ function realtime(ctx, game) {
           return
         }
         if (res?.time) storage.recordRun(res.time)
-        achievements.noteStats({ raceDone: true, completedNight: game.time.isNight })
         autoSaveNow()
         card = game.t + 0.2
       }
@@ -676,7 +660,7 @@ function realtime(ctx, game) {
         state.paused = true
         stats?.idle()
         ui.menu.view('panel')
-        renderLocalRecords(ui.menu.panel, achievements, () => {
+        renderLocalRecords(ui.menu.panel, () => {
           state.paused = false
           race.roam()
           sync()

@@ -14,6 +14,11 @@ export const HUD_WIDGETS = [
   { id: 'strike', label: 'ضربه تار', selector: '#tartan-strike-btn' },
   { id: 'hp',     label: 'سلامتی',   selector: '#tartan-hp' },
   { id: 'kills',  label: 'پهپاد',    selector: '#tartan-kills' },
+  { id: 'combat-strike', label: 'ضربه', selector: '#tartan-touch-combat [data-combat="strike"]' },
+  { id: 'combat-heavy', label: 'ضربهٔ ویژه', selector: '#tartan-touch-combat [data-combat="heavy"]' },
+  { id: 'combat-guard', label: 'دفع / جاخالی', selector: '#tartan-touch-combat [data-combat="guard"]' },
+  { id: 'combat-emote', label: 'رقص', selector: '#tartan-touch-combat [data-combat="emote"]' },
+  { id: 'combat-moves', label: 'حرکات', selector: '#tartan-touch-combat [data-combat="moves"]' },
 ]
 
 export const DEFAULT_ENTRY = Object.freeze({ dx: 0, dy: 0, scale: 1, opacity: 1 })

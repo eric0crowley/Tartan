@@ -17,7 +17,7 @@ function markup(options) {
           <span>${key('Shift')} دویدن</span>
           <span>${key('E')} تارافکنی</span>
           <span>${key('Space')} پرش</span>
-          <span>${key('Q')} شیرجه</span>
+          <span>${key('Q')} تمرکز</span>
           <span>${key('B')} جهش شتاب‌دهنده</span>
           <span>${key('X')} ضربه</span>
           <span>${key('J')} دفع/جاخالی</span>
@@ -33,7 +33,7 @@ function markup(options) {
       </div>
       <div class="pad" dir="ltr">
         <div class="stick" aria-hidden="true">${ring}<i></i></div>
-        ${touch('jump','پرش','پرش')}${touch('dive','شیرجه','شیرجه')}${touch('grip','نگه‌دار و بکش برای تار','تار')}
+        ${touch('jump','پرش','پرش')}${touch('dive','تمرکز','تمرکز')}${touch('grip','نگه‌دار و بکش برای تار','تار')}
       </div>
       <button class="pause" type="button" data-do="togglePause" aria-label="توقف"
               aria-keyshortcuts="P Escape" aria-haspopup="dialog">${ring}${icon('pause')}</button>

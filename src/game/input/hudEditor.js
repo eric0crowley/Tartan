@@ -21,6 +21,7 @@ body.hud-editing .ink-controls .pad,
 body.hud-editing .ink-controls .play[hidden],
 body.hud-editing .ink-controls .play { display: block !important; opacity: 1 !important; visibility: visible !important; }
 body.hud-editing .ink-route[hidden] { display: block !important; opacity: 1 !important; visibility: visible !important; }
+body.hud-editing #tartan-touch-combat { display: grid !important; visibility: visible !important; z-index: 940 !important; pointer-events: none !important; }
 body.hud-editing .ink-controls .cue,
 body.hud-editing .ink-controls output,
 body.hud-editing .ink-controls dialog,
@@ -328,6 +329,8 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
   let active = false
   let working = null
   let snapshot = null
+  let drafts = {}
+  let originals = {}
   let selectedId = 'grip'
   let snapGrid = true
   let barBottom = false
@@ -335,6 +338,7 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
   let bar = null
   let chips = new Map()
   const phantoms = []  // ghost combat widgets spawned when their real nodes are absent
+  let savedVisibility = null
   let drag = null
   let guideX = null, guideY = null, statusTimer = 0
   const pulse = () => { try { navigator.vibrate?.(10) } catch {} }
@@ -438,7 +442,7 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     const id = e.currentTarget.dataset.hudId
     if (!id || !working) return
     e.preventDefault()
-    e.stopPropagation()
+    e.stopImmediatePropagation()
     selectWidget(id)
     const el = e.currentTarget
     const rect = el.getBoundingClientRect()
@@ -509,9 +513,11 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     if (!active) return
     const nextOri = getOri()
     if (nextOri !== activeOri) {
+      drafts[activeOri] = normalizeHudLayout(working)
       activeOri = nextOri
-      snapshot = normalizeHudLayout(getLayout?.(activeOri))
-      working = normalizeHudLayout(snapshot)
+      if (!originals[activeOri]) originals[activeOri] = normalizeHudLayout(getLayout?.(activeOri))
+      snapshot = originals[activeOri]
+      working = normalizeHudLayout(drafts[activeOri] || snapshot)
       applyAndRefresh()
       flashStatus(activeOri === 'portrait' ? 'چیدمان حالت عمودی بارگذاری شد' : 'چیدمان حالت افقی بارگذاری شد')
       return
@@ -528,7 +534,7 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
       if (!el) continue
       el.classList.remove('hud-editable', 'selected')
       delete el.dataset.hudId
-      el.removeEventListener('pointerdown', onPointerDown)
+      el.removeEventListener('pointerdown', onPointerDown, true)
       el.removeEventListener('pointermove', onPointerMove)
       el.removeEventListener('pointerup', onPointerUp)
       el.removeEventListener('pointercancel', onPointerUp)
@@ -548,12 +554,20 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     guideY = null
     drag = null
     document.body.classList.remove('hud-editing')
+    if (savedVisibility) {
+      const { inkControls, hidden, hudEl, hudHidden, boostEl, boostHidden } = savedVisibility
+      if (inkControls) inkControls.hidden = hidden
+      hudEl?.classList.toggle('hidden', hudHidden)
+      boostEl?.classList.toggle('hidden', boostHidden)
+      savedVisibility = null
+    }
 
     if (commit) {
       pulse()
       const saved = normalizeHudLayout(working)
+      drafts[activeOri] = saved
       applyHudLayout(saved)
-      onSave?.(saved, activeOri)
+      for (const [orientation, layout] of Object.entries(drafts)) onSave?.(layout, orientation)
       onClose?.(true, saved, activeOri)
     } else {
       applyHudLayout(snapshot)
@@ -566,14 +580,17 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     active = true
     activeOri = getOri()
     snapshot = normalizeHudLayout(getLayout?.(activeOri))
+    originals = { [activeOri]: snapshot }
+    drafts = {}
     working = normalizeHudLayout(snapshot)
     document.body.classList.add('hud-editing')
 
     // Ensure touch pad & HUD elements are visible while editing even on desktop
     const inkControls = document.querySelector('.ink-controls')
-    if (inkControls) inkControls.hidden = false
     const hudEl = document.getElementById('tartan-hud')
     const boostEl = document.getElementById('tartan-boost')
+    savedVisibility = { inkControls, hidden: inkControls?.hidden, hudEl, hudHidden: hudEl?.classList.contains('hidden'), boostEl, boostHidden: boostEl?.classList.contains('hidden') }
+    if (inkControls) inkControls.hidden = false
     hudEl?.classList.remove('hidden')
     boostEl?.classList.remove('hidden')
 
@@ -636,6 +653,26 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
     // yet (combat is disabled), so give the editor ghost stand-ins it can
     // position. Their layout is saved like any other widget and applied to the
     // real nodes whenever combat comes back.
+    // If the optional combat system is not mounted, use a matching grid of
+    // stand-ins. Saved positions are replayed when the real system mounts.
+    if (!document.getElementById('tartan-touch-combat')) {
+      const ghostPad = document.createElement('div')
+      ghostPad.id = 'tartan-touch-combat'
+      ghostPad.style.cssText = 'position:fixed;left:12px;top:50%;transform:translateY(-50%);grid-template-columns:repeat(2,54px);gap:7px'
+      ghostPad.style.setProperty('--tt-size', '54px')
+      for (const w of HUD_WIDGETS.filter(w => w.id.startsWith('combat-'))) {
+        const ghost = document.createElement('button')
+        ghost.type = 'button'
+        ghost.className = 'tt-btn'
+        ghost.dataset.combat = w.id.slice(7)
+        ghost.textContent = w.label
+        ghost.setAttribute('aria-label', w.label)
+        ghostPad.append(ghost)
+      }
+      document.body.append(ghostPad)
+      phantoms.push(ghostPad)
+    }
+
     for (const ph of [
       { selector: '#tartan-strike-btn', label: 'ضربه تار' },
       { selector: '#tartan-hp', label: 'سلامتی' },
@@ -655,7 +692,7 @@ export function createHudEditor({ getLayout, onSave, onClose }) {
       if (!el) continue
       el.classList.add('hud-editable')
       el.dataset.hudId = w.id
-      el.addEventListener('pointerdown', onPointerDown)
+      el.addEventListener('pointerdown', onPointerDown, true)
       el.addEventListener('pointermove', onPointerMove)
       el.addEventListener('pointerup', onPointerUp)
       el.addEventListener('pointercancel', onPointerUp)

@@ -665,7 +665,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   color: rgba(244, 247, 251, 0.46);
 }
 
-/* Unified smoked-glass wardrobe, records & achievements panels */
+/* Unified smoked-glass wardrobe, records panels */
 .ink-controls .wardrobe-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -852,7 +852,7 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   .ink-controls .credit { display: none !important; }
 }
 
-/* Quick Tehran Warp strip & Tabbed Achievements — dark glass cyan/gold styling */
+/* Quick Tehran Warp strip & records — dark glass cyan/gold styling */
 .ink-controls .warp-strip {
   display: flex;
   flex-wrap: wrap;
@@ -902,61 +902,30 @@ body:has(>#open-full) .ink-controls .play .pause {top:calc(var(--top) + 50px)}
   color: #fff;
 }
 
-.ink-controls .rec-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin: 10px 0;
-}
 
-.ink-controls .rec-tabs button {
-  padding: 9px 6px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(244, 247, 251, 0.72);
-  font: 800 12px/1 'Vazirmatn', sans-serif;
-  cursor: pointer;
+/* Shared touch-action foundation. Primary SVG rings retain their scale hierarchy. */
+:root {
+  --hud-surface: rgba(9,16,26,.76);
+  --hud-border: rgba(112,224,215,.55);
+  --hud-ink: #eaf6f8;
+  --hud-accent: #73e9dd;
+  --hud-shadow: 0 5px 16px rgba(0,0,0,.37);
+  --hud-radius: 50%;
+  --hud-type: 800 11px/1.1 Vazirmatn,sans-serif;
 }
-
-.ink-controls .rec-tabs button[aria-pressed="true"] {
-  background: rgba(70, 224, 212, 0.2);
-  border-color: #46e0d4;
-  color: #fff;
-  box-shadow: 0 0 12px rgba(70, 224, 212, 0.22);
+#tartan-touch-combat .tt-btn {
+  border:1px solid var(--hud-border); border-radius:var(--hud-radius);
+  color:var(--hud-ink); background:var(--hud-surface); box-shadow:var(--hud-shadow);
+  font:var(--hud-type); padding:0; display:grid; place-items:center;
+  cursor:pointer; touch-action:manipulation; backdrop-filter:blur(7px);
+  transition:background .12s, border-color .12s, transform .12s;
 }
+.ink-controls .pad .rim path:first-child { stroke:var(--hud-border); }
+#tartan-touch-combat .tt-btn:hover { border-color:var(--hud-accent); }
+#tartan-touch-combat .tt-btn:active { background:rgba(70,224,212,.25); transform:scale(1.08); }
+#tartan-touch-combat .tt-btn:disabled { opacity:.45; cursor:not-allowed; }
+#tartan-touch-combat .tt-btn:focus-visible, .ink-controls .pad button:focus-visible { outline:2px solid var(--hud-accent); outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { #tartan-touch-combat .tt-btn { transition:none; } #tartan-touch-combat .tt-btn:active { transform:none; } }
+@media (max-height:420px) { #tartan-touch-combat { --tt-size:clamp(38px,12vh,50px); gap:4px; } }
 
-.ink-controls .ach-list {
-  display: grid;
-  gap: 7px;
-  max-height: 230px;
-  overflow-y: auto;
-  margin: 8px 0 10px;
-  padding-inline-end: 2px;
-}
-
-.ink-controls .ach-item {
-  display: grid;
-  grid-template-columns: 30px 1fr 22px;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(244, 247, 251, 0.56);
-  text-align: right;
-}
-
-.ink-controls .ach-item.done {
-  background: rgba(255, 209, 102, 0.12);
-  border: 1px solid rgba(255, 209, 102, 0.55);
-  box-shadow: 0 0 14px rgba(255, 209, 102, 0.12);
-  color: #fff6e6;
-}
-
-.ink-controls .ach-ico { font-size: 19px; text-align: center; }
-.ink-controls .ach-item b { display: block; font-size: 13px; font-weight: 800; color: #fff6e6; }
-.ink-controls .ach-item small { display: block; font-size: 10px; font-weight: 600; color: rgba(244, 247, 251, 0.65); }
-.ink-controls .ach-item em { font-style: normal; font-weight: 900; font-size: 15px; color: rgba(244, 247, 251, 0.36); text-align: center; }
-.ink-controls .ach-item.done em { color: #5ef2e6; }
+#tartan-touch-combat .tt-btn.parry-ready { border-color:#ffe39a; color:#fff4cb; background:rgba(66,47,16,.93); box-shadow:0 0 17px rgba(255,209,102,.46); }

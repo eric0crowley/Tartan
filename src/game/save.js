@@ -1,5 +1,5 @@
 // Multi-slot Save / Load system (Auto-save + 3 manual slots) for «تارتن: طلوعی جدید».
-// Persists player position, camera view, sky time, stats, runs & achievements cleanly in localStorage.
+// Persists player position, camera view, sky time, stats and runs cleanly in localStorage.
 import { storage } from './storage.js'
 import { nearestDistrict } from './landmarks.js'
 
@@ -71,7 +71,6 @@ function buildSnapshot(gameState) {
     totalSwings: Number(storage.get('totalSwings') || 0),
     totalAirTime: Number(storage.get('totalAirTime') || 0),
     totalBoosts: Number(storage.get('totalBoosts') || 0),
-    achievements: Array.isArray(storage.get('achievements')) ? [...storage.get('achievements')] : [],
     districtsSeen: Array.isArray(storage.get('districtsSeen')) ? [...storage.get('districtsSeen')] : ['summit'],
     runs: Array.isArray(storage.get('runs')) ? [...storage.get('runs')].slice(0, 10) : [],
     missionProgress: (storage.get('missionProgress') && typeof storage.get('missionProgress') === 'object')
@@ -127,7 +126,6 @@ export const saveManager = {
     storage.set('totalSwings', snap.totalSwings || 0)
     storage.set('totalAirTime', snap.totalAirTime || 0)
     storage.set('totalBoosts', snap.totalBoosts || 0)
-    if (Array.isArray(snap.achievements)) storage.set('achievements', snap.achievements)
     if (Array.isArray(snap.districtsSeen)) storage.set('districtsSeen', snap.districtsSeen)
     if (Array.isArray(snap.runs)) storage.set('runs', snap.runs)
     if (snap.missionProgress && typeof snap.missionProgress === 'object') {
@@ -148,7 +146,6 @@ export const saveManager = {
       storage.set('totalSwings', 0)
       storage.set('totalAirTime', 0)
       storage.set('totalBoosts', 0)
-      storage.set('achievements', [])
       storage.set('districtsSeen', ['summit'])
       storage.set('runs', [])
       storage.set('missionProgress', {})

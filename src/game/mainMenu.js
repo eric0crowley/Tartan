@@ -6,7 +6,6 @@
 // the real 3D TartanHero orbits live on the right against the natural 24-hour sky cycle!
 import { saveManager, formatSavedTime } from './save.js'
 import { storage } from './storage.js'
-import { ACHIEVEMENTS } from './achievements.js'
 import { MISSIONS, MEDAL_META, loadMissionProgress, isMissionUnlocked, countCompletedMissions } from './missions.js'
 import { TIME_MODE_LABELS } from './timeOfDay.js'
 
@@ -158,7 +157,6 @@ export function createMainMenu(callbacks = {}) {
     const latest = saveManager.getLatestSave()
     const hasSave = !!latest
     const inGame = canSaveNow() && ready
-    const achCount = (Array.isArray(storage.get('achievements')) ? storage.get('achievements') : []).length
 
     // Primary amber chevron banner (Dying Light "CONTINUE >" signature!)
     let primaryBtn = ''
@@ -199,7 +197,7 @@ export function createMainMenu(callbacks = {}) {
             <em class="dl-count-chip">${fa(doneStages)}/${fa(MISSIONS.length)}</em>
           </button>
           <button type="button" class="dl-item" data-mm="slots"><span class="dl-label">ذخیره / بارگذاری</span></button>
-          <button type="button" class="dl-item" data-mm="records"><span class="dl-label">کارنامه (${fa(achCount)}/${fa(ACHIEVEMENTS.length)})</span></button>
+          <button type="button" class="dl-item" data-mm="records"><span class="dl-label">کارنامه</span></button>
           <button type="button" class="dl-item" data-mm="settings"><span class="dl-label">تنظیمات</span></button>
           <button type="button" class="dl-item" data-mm="controls"><span class="dl-label">کنترل‌ها</span></button>
           <button type="button" class="dl-item dl-time-btn" data-set="time">
@@ -286,12 +284,11 @@ export function createMainMenu(callbacks = {}) {
             </div>
           </div>`
       }
-      const achLen = Array.isArray(s.data.achievements) ? s.data.achievements.length : 0
       return `
         <div class="mm-slot filled">
           <div>
             <b>${s.label} · ${s.data.districtName || 'قله شروع'}</b>
-            <small>کمبو ${fa(s.data.bestTrickPoints)} · سرعت ${fa(s.data.maxSpeedKmh)} · دستاورد ${fa(achLen)}/${fa(ACHIEVEMENTS.length)} · ${formatSavedTime(s.data.savedAt)}</small>
+            <small>کمبو ${fa(s.data.bestTrickPoints)} · سرعت ${fa(s.data.maxSpeedKmh)} · ${formatSavedTime(s.data.savedAt)}</small>
           </div>
           <div class="mm-slot-btns">
             <button type="button" class="mm-sbtn load" data-load="${s.id}">بارگذاری</button>
@@ -342,7 +339,7 @@ export function createMainMenu(callbacks = {}) {
               <li><b>جوستیک چپ:</b> حرکت و هدایت در هوا</li>
               <li><b>دکمهٔ تار:</b> نگه‌دار و رها کن تا میان ساختمان‌ها تاب بخوری</li>
               <li><b>دکمهٔ پرش:</b> پریدن و عبور از موانع</li>
-              <li><b>دکمهٔ شیرجه:</b> شیرجه و فرود سریع</li>
+              <li><b>دکمهٔ تمرکز:</b> تمرکز زمان</li>
               <li><b>کشیدن روی صفحه:</b> چرخاندن دوربین</li>
               <li><b>تمرین قله:</b> راهنمای کنترل‌های ویژهٔ آن حالت هنگام ورود نمایش داده می‌شود.</li>
             </ul>
@@ -352,7 +349,7 @@ export function createMainMenu(callbacks = {}) {
             <ul>
               <li><b>WASD / Shift / Space:</b> حرکت، دویدن و پرش</li>
               <li><b>E (نگه‌داشتن):</b> گرفتن تار و تاب‌خوردن</li>
-              <li><b>Q یا Ctrl:</b> شیرجه و فرود سریع · در موبایل از دکمهٔ شیرجه استفاده کن</li>
+              <li><b>Q یا Ctrl:</b> تمرکز · در موبایل از دکمهٔ تمرکز استفاده کن</li>
               <li><b>B یا Z:</b> جهش شتاب‌دهنده</li>
               <li><b>F:</b> بازمرکزکردن دوربین · <b>R یا V:</b> بازآغاز از قله</li>
               <li><b>P / Esc:</b> مکث · <b>Tab:</b> جدول رکوردها</li>
@@ -366,7 +363,6 @@ export function createMainMenu(callbacks = {}) {
   }
 
   function renderRecords() {
-    const unlocked = new Set(Array.isArray(storage.get('achievements')) ? storage.get('achievements') : [])
     const items = [
       [fa(storage.get('bestTrickPoints') || 0), 'بیشترین کمبو'],
       [fa(storage.get('maxSpeedKmh') || 0) + ' ک‌م/س', 'رکورد سرعت'],
@@ -375,11 +371,9 @@ export function createMainMenu(callbacks = {}) {
     ]
     return `
       <div class="dl-drawer">
-        <div class="mm-panel-head"><h2>کارنامه (${fa(unlocked.size)}/${fa(ACHIEVEMENTS.length)})</h2><button type="button" class="mm-back" data-mm="home">بازگشت</button></div>
+        <div class="mm-panel-head"><h2>کارنامه</h2><button type="button" class="mm-back" data-mm="home">بازگشت</button></div>
         <div class="mm-rec-stats">${items.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>
-        <div class="mm-ach-scroll">
-          ${ACHIEVEMENTS.map(a => `<div class="mm-ach ${unlocked.has(a.id) ? 'done' : ''}"><span>${a.icon}</span><div><b>${a.title}</b><small>${a.desc}</small></div><em>${unlocked.has(a.id) ? '✓' : '○'}</em></div>`).join('')}
-        </div>
+
       </div>`
   }
 
@@ -390,7 +384,7 @@ export function createMainMenu(callbacks = {}) {
         <p class="mm-hint">یک ذخیره قبلی وجود دارد. چگونه شروع کنید؟</p>
         <div class="mm-confirm-btns">
           <button type="button" class="mm-set-row mm-accent-row" data-mm="newKeep">
-            <span>شروع تازه با حفظ رکوردها و دستاوردها</span><b>✦</b>
+            <span>شروع تازه با حفظ رکوردها</span><b>✦</b>
           </button>
           <button type="button" class="mm-set-row mm-danger-row" data-mm="newWipe">
             <span>پاک کردن همه ذخیره‌ها و شروع صفر</span><b>🗑</b>

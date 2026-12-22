@@ -1,6 +1,5 @@
-// Self-contained RTL Persian Records & Achievements panel rendered inside the pause dialog.
+// Self-contained RTL Persian Records panel rendered inside the pause dialog.
 import { storage } from './storage.js'
-import { ACHIEVEMENTS } from './achievements.js'
 
 export const faDigits = n => Math.round(n).toLocaleString('fa-IR')
 
@@ -10,31 +9,17 @@ export const fmtTime = s => {
   return `${mins > 0 ? faDigits(mins) + ':' : ''}${secs.replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])} ثانیه`
 }
 
-export function renderLocalRecords(host, achievements, back) {
+export function renderLocalRecords(host, back) {
   host.dir = 'rtl'
   host.innerHTML = ''
-  let tab = 'stats'
 
   const h2 = document.createElement('h2')
-  h2.textContent = 'کارنامه و دستاوردها'
-
-  const tabs = document.createElement('div')
-  tabs.className = 'rec-tabs'
-  const bStats = document.createElement('button')
-  bStats.type = 'button'
-  bStats.textContent = 'آمار و رکوردها'
-  const bAch = document.createElement('button')
-  bAch.type = 'button'
-  bAch.textContent = `دستاوردها (${faDigits(achievements.count())}/${faDigits(ACHIEVEMENTS.length)})`
-  tabs.append(bStats, bAch)
+  h2.textContent = 'آمار و رکوردها'
 
   const body = document.createElement('div')
 
   function paint() {
-    bStats.setAttribute('aria-pressed', String(tab === 'stats'))
-    bAch.setAttribute('aria-pressed', String(tab === 'ach'))
     body.innerHTML = ''
-    if (tab === 'stats') {
       const stats = document.createElement('div')
       stats.className = 'records-stats'
       const items = [
@@ -69,22 +54,7 @@ export function renderLocalRecords(host, achievements, back) {
         })
       }
       body.append(stats, sub, list)
-    } else {
-      const grid = document.createElement('div')
-      grid.className = 'ach-list'
-      for (const a of ACHIEVEMENTS) {
-        const done = achievements.has(a.id)
-        const card = document.createElement('div')
-        card.className = 'ach-item' + (done ? ' done' : '')
-        card.innerHTML = `<span class="ach-ico">${a.icon}</span><div><b>${a.title}</b><small>${a.desc}</small></div><em>${done ? '✓' : '○'}</em>`
-        grid.append(card)
-      }
-      body.append(grid)
-    }
   }
-
-  bStats.addEventListener('click', () => { tab = 'stats'; paint() })
-  bAch.addEventListener('click', () => { tab = 'ach'; paint() })
 
   const close = document.createElement('button')
   close.type = 'button'
@@ -93,5 +63,5 @@ export function renderLocalRecords(host, achievements, back) {
   close.addEventListener('click', back)
 
   paint()
-  host.append(h2, tabs, body, close)
+  host.append(h2, body, close)
 }

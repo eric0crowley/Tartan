@@ -154,25 +154,6 @@ export function playBoost(ctx, output) {
   playRelease(ctx, output, 48)
 }
 
-export function playAchievement(ctx, output) {
-  const now = ctx.currentTime
-  // Uplifting Persian-flavored golden triad arpeggio
-  const notes = [587.33, 698.46, 880.0, 1174.66]
-  notes.forEach((hz, i) => {
-    const t = now + i * 0.075
-    const osc = ctx.createOscillator()
-    const g = ctx.createGain()
-    osc.type = 'triangle'
-    osc.frequency.setValueAtTime(hz, t)
-    g.gain.setValueAtTime(0.0001, t)
-    g.gain.exponentialRampToValueAtTime(0.09, t + 0.012)
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.48)
-    osc.connect(g).connect(output)
-    osc.start(t)
-    osc.stop(t + 0.5)
-  })
-}
-
 export function playWarp(ctx, output) {
   const now = ctx.currentTime
   const osc = ctx.createOscillator()

@@ -620,40 +620,6 @@ canvas {
   position: relative;
 }
 
-/* Sliding achievement unlock toast — positioned cleanly BELOW combo banner! */
-#tartan-toast {
-  position: fixed;
-  z-index: 30;
-  top: calc(env(safe-area-inset-top, 10px) + 10px);
-  left: 50%;
-  transform: translate(-50%, -8px) scale(0.94);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 190px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(12, 16, 32, 0.88);
-  border: 1px solid rgba(255, 209, 102, 0.55);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .22s ease, transform .26s cubic-bezier(.18, .9, .3, 1.2);
-}
-
-#tartan-toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-}
-
-#tartan-toast .t-ico { font-size: 13px; line-height: 1; }
-#tartan-toast small { display: block; font-size: 8px; color: #ffd166; font-weight: 700; line-height: 1.1; }
-#tartan-toast b { display: block; font-size: 10.5px; color: #fff; font-weight: 800; line-height: 1.2; white-space: nowrap; }
-@media (min-width: 721px) {
-  #tartan-toast { top: calc(env(safe-area-inset-top, 10px) + 10px); }
-}
-
 /* Photo Mode exit pill */
 #tartan-photo-exit {
   position: fixed;
@@ -1289,16 +1255,6 @@ canvas {
 #tartan-main-menu .mm-rec-stats > div { padding: 8px; background: rgba(255, 255, 255, 0.06); text-align: center; }
 #tartan-main-menu .mm-rec-stats b { display: block; font-size: 14px; color: #ffd166; }
 #tartan-main-menu .mm-rec-stats small { font-size: 10px; color: #ccc5b6; }
-#tartan-main-menu .mm-ach-scroll { display: grid; gap: 5px; max-height: 190px; overflow-y: auto; }
-#tartan-main-menu .mm-ach {
-  display: grid; grid-template-columns: 24px 1fr 16px; align-items: center; gap: 7px;
-  padding: 7px 9px; background: rgba(255, 255, 255, 0.04); opacity: 0.62;
-}
-#tartan-main-menu .mm-ach.done { opacity: 1; background: rgba(70, 224, 212, 0.14); border-right: 2px solid #46e0d4; }
-#tartan-main-menu .mm-ach b { display: block; font-size: 11.5px; color: #fff; }
-#tartan-main-menu .mm-ach small { display: block; font-size: 9.5px; color: #d1cab9; }
-#tartan-main-menu .mm-ach em { font-style: normal; color: #46e0d4; font-weight: 900; }
-
 /* Portrait Phone: keep UPPER-RIGHT completely clear for the live orbiting 3D hero! */
 @media (max-width: 600px) and (orientation: portrait) {
   #tartan-main-menu .dl-scrim {

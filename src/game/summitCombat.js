@@ -2,6 +2,8 @@
 // bot telegraphs and the buffer advance on sim ticks; hit-stop and VFX age in
 // real time so a frozen frame always releases, even when the sim does not step.
 import { createActionHud } from './actionHud.js'
+import { applyHudLayout, extractHudLayout } from './input/hudLayout.js'
+import { storage } from './storage.js'
 import { createCombatVfx } from './combatVfx.js'
 import { createSparringBots } from './sparring.js'
 import { combatMove } from './combatMoves.js'
@@ -42,6 +44,9 @@ export function createSummitCombat({ ctx, actor, motor, state, routes }) {
     },
     getSparringEnabled: () => arena.enabled,
   })
+
+  // The combat HUD is created independently of the main HUD; replay saved layout on mount.
+  applyHudLayout(extractHudLayout(storage.get('hudLayout')))
 
   function reset() {
     active = buffer = null

@@ -62,3 +62,14 @@ test('separate landscape and portrait HUD profiles migrate and persist independe
   assert.deepEqual(extractHudLayout(updated, 'landscape'), left)
   assert.deepEqual(extractHudLayout(updated, 'portrait'), compact)
 })
+
+test('all five combat controls are independent persisted widgets', () => {
+  const ids = ['strike', 'heavy', 'guard', 'emote', 'moves'].map(id => `combat-${id}`)
+  const combat = HUD_WIDGETS.filter(w => w.id.startsWith('combat-'))
+  assert.deepEqual(combat.map(w => w.id), ids)
+  assert.equal(new Set(combat.map(w => w.selector)).size, 5)
+  const portrait = normalizeHudLayout(Object.fromEntries(ids.map((id, i) => [id, { dx: i * 3, dy: -i, scale: 1.2, opacity: 0.5 }])))
+  const layouts = setHudLayoutForOrientation(null, 'portrait', portrait)
+  assert.deepEqual(extractHudLayout(layouts, 'portrait'), portrait)
+  assert.equal(extractHudLayout(layouts, 'landscape')['combat-heavy'].dx, 0)
+})
