@@ -95,3 +95,7 @@ Append a new section; do not replace earlier entries.
 ## ENG-014 engineering audit — scoped / limitations
 
 - Read-only source investigation at 49750c0; added an engineering report to canonical Drive and a fully screened GitHub snapshot. Existing QA records remain independent and unmodified. No game source, tests, assets or build/workflow changed. Agent-Sync PARTIAL; Source-Sync PARTIAL and not reverified.
+
+## ENG-014 / QA-008 mirror synchronization — PARTIAL
+
+- Verified ENG-014 already mirrored; retrieved QA-008 and latest board, checked source hashes, screened and mirrored sanitized snapshots while preserving originals and distinct authorship. Logged caveats where claims differ from source/mandate; no tests rerun. Evidence binaries remain on Drive and were not inspected. Source-Sync separately PARTIAL.
