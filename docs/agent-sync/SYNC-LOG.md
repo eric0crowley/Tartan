@@ -87,3 +87,7 @@ Append a new section; do not replace earlier entries.
 ## ENG-013 preflight — INCOMPLETE
 
 - Audited existing HUD, Focus and achievement dependencies and ran baseline unit tests; published a privacy-reviewed engineering preflight. No requested functionality has been implemented or accepted.
+
+## ENG-013 implementation progress — INCOMPLETE
+
+- Recorded implementation revision, passing unit/audit and isolated editor harness, failed full browser run, and outstanding safe-area/acceptance work. No QA approval claimed.

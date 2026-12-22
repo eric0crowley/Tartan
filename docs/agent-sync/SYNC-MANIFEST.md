@@ -103,3 +103,8 @@ All source files were downloaded in full and their bytes matched Drive MD5 metad
 
 - [Engineering preflight](01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-013__PREFLIGHT__v01.md) at base `41c326e771ba48f25135e725d62e28bdd3ccff3b`; privacy reviewed, no redactions. Source SHA-256 `5055388d7b0673bc790dba098a39c2d83830ea6cacbbb7ff1fcb98193747e42b`; mirror SHA-256 `d3cc443c48fc1e29a16c4112993a556eca35bd8c5b777c7e47be0dc56723d05b`.
 - No gameplay changes; baseline unit tests passed. Implementation, new tests, build and visual acceptance remain pending. Agent-Sync and Source-Sync remain separately PARTIAL.
+
+## ENG-013 implementation progress — INCOMPLETE
+
+- Implementation revision `4cde31b8fd0bfd5ffa5ec278ee82d5ce72dca19f`; [engineering report](01-ENGINEERING-REPORTS/2026-12-18__TARTAN-ENG-013__PROGRESS__v01.md) was privacy reviewed with no redactions. Source SHA-256 `18cb0ea52bbe71a6e69ca91006b2cf1aaab4447cc5f2e2b6a1f00ec10d2289ad`; mirror SHA-256 `451037385026d0355468c382fa8a1b1aeca9ad675ef988933328e7602653ef8f`.
+- Unit/audit and isolated DOM tests passed; full browser suite failed, safe-area and visual acceptance are incomplete. Agent-Sync and Source-Sync remain separately PARTIAL.
