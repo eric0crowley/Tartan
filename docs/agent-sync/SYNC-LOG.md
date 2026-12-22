@@ -83,3 +83,7 @@ Append a new section; do not replace earlier entries.
 ## Reconciliation at b5dc848 — PARTIAL
 
 - Matched eleven existing report sources by metadata MD5 and prior local copies; added a sanitized historical task-board snapshot and an engineering handoff. Checked canonical source metadata and Git delta; current source parity and independent QA remain unverified.
+
+## ENG-013 preflight — INCOMPLETE
+
+- Audited existing HUD, Focus and achievement dependencies and ran baseline unit tests; published a privacy-reviewed engineering preflight. No requested functionality has been implemented or accepted.
